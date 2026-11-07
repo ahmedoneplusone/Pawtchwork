@@ -1,0 +1,79 @@
+name: Build iOS IPA (unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ios-ipa.yml'
+      - 'xcode-export/SHA256'
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 150
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Reassemble the Unity Xcode export
+        run: |
+          cat xcode-export/pawtchwork-ios.tgz.part* > pawtchwork-ios.tgz
+          echo "$(cat xcode-export/SHA256)  pawtchwork-ios.tgz" | shasum -a 256 -c -
+          mkdir proj && tar -xzf pawtchwork-ios.tgz -C proj
+          rm pawtchwork-ios.tgz
+          ls -la proj/Pawtchwork
+          df -h .
+
+      - name: Pick the newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XC=$(ls -d /Applications/Xcode_*.app | grep -E 'Xcode_[0-9.]+\.app$' | sort -t_ -k2 -V | tail -1)
+          echo "Using $XC"
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
+
+      - name: Restore executable bits lost on Windows
+        working-directory: proj/Pawtchwork
+        run: |
+          find . -name "*.sh" -exec chmod +x {} +
+          chmod -R +x Il2CppOutputProject/IL2CPP/build
+          file Il2CppOutputProject/IL2CPP/build/deploy_arm64/il2cpp || true
+
+      - name: Build app (no code signing)
+        working-directory: proj/Pawtchwork
+        run: |
+          set +e
+          xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            COMPILER_INDEX_STORE_ENABLE=NO build > xcodebuild.log 2>&1
+          rc=$?
+          grep -E "error:|\*\* BUILD" xcodebuild.log | head -60
+          tail -n 40 xcodebuild.log
+          exit $rc
+
+      - name: Package IPA
+        working-directory: proj/Pawtchwork
+        run: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          echo "App: $APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry Pawtchwork.ipa Payload
+          ls -la Pawtchwork.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pawtchwork-ipa
+          path: proj/Pawtchwork/Pawtchwork.ipa
+          retention-days: 14
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: proj/Pawtchwork/xcodebuild.log
+          retention-days: 7

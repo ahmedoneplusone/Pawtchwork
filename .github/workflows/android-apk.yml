@@ -1,0 +1,127 @@
+name: Android APK
+on:
+  push:
+    branches:
+      - ci/android-apk-pawtchwork-18
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: windows-2022
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    env:
+      NDK_VERSION: "27.2.12479018"
+      GRADLE_VERSION: "9.3.1"
+      UNITY_ANDROID: "C:/Program Files/Unity/Hub/Editor/6000.6.8f1/Editor/Data/PlaybackEngines/AndroidPlayer"
+    steps:
+      - name: Get the Gradle project
+        uses: actions/checkout@v4
+        with:
+          ref: android-gradle-18
+          path: dl
+          lfs: false
+
+      - name: Unpack
+        run: |
+          cat $(ls dl/gradle.tar.gz.part* | sort) > gradle.tar.gz
+          sha256sum gradle.tar.gz
+          mkdir proj
+          tar -xzf gradle.tar.gz -C proj
+          rm -rf dl gradle.tar.gz
+          ls proj
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK pieces (the NDK, CMake, platform and build tools Unity uses)
+        run: |
+          SDK="$(cygpath -u "$ANDROID_SDK_ROOT")"
+          MANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager.bat"
+          yes | "$MANAGER" --licenses > /dev/null 2>&1 || true
+          "$MANAGER" --install "ndk;$NDK_VERSION" "cmake;3.22.1" "platforms;android-36" "build-tools;36.0.0" > sdk.log 2>&1 || { tail -n 40 sdk.log; exit 1; }
+          tail -n 3 sdk.log
+          ls "$SDK/ndk"
+
+      - name: Point the project at this machine (the export names the PC's Unity folders)
+        run: |
+          SDK="$(cygpath -m "$ANDROID_SDK_ROOT")"
+          NDK="$SDK/ndk/$NDK_VERSION"
+          JDK="$(cygpath -m "$JAVA_HOME")"
+          cd proj
+          sed -i "s#$UNITY_ANDROID/NDK#$NDK#g; s#$UNITY_ANDROID/SDK#$SDK#g; s#$UNITY_ANDROID/OpenJDK#$JDK#g; s#^org.gradle.jvmargs=.*#org.gradle.jvmargs=-Xmx3g#" \
+            gradle.properties launcher/build.gradle unityLibrary/build.gradle
+          printf 'sdk.dir=%s\n' "$SDK" > local.properties
+          grep -n "androidSdkPath\|androidNdkPath\|jdkPath\|jvmargs" gradle.properties
+          grep -n "ndkPath" launcher/build.gradle unityLibrary/build.gradle
+          ! grep -rl "Program Files/Unity" gradle.properties local.properties launcher/build.gradle unityLibrary/build.gradle
+
+      - name: Gradle ${{ env.GRADLE_VERSION }}
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      - name: Build the APK (compiles IL2CPP's C++, then packs the app)
+        working-directory: proj
+        shell: pwsh
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace *> build.log
+          if ($LASTEXITCODE -ne 0) {
+            Select-String -Path build.log -Pattern 'error:|FAILED|Exception|What went wrong' | Select-Object -First 60 | ForEach-Object { $_.Line }
+            Get-Content build.log -Tail 80
+            exit 1
+          }
+          Get-Content build.log -Tail 15
+
+      - name: Collect the APK
+        run: |
+          APK="$(ls proj/launcher/build/outputs/apk/release/*.apk | head -n 1)"
+          echo "APK: $APK"
+          test -n "$APK"
+          cp "$APK" Pawtchwork.apk
+          ls -la Pawtchwork.apk
+          sha256sum Pawtchwork.apk
+
+      - name: Keep the APK as a run artifact
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pawtchwork-apk
+          path: Pawtchwork.apk
+          retention-days: 14
+
+      - name: Put the APK on the branch android-apk-<build> (the PC signs it from there)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="android-apk-18"
+          mkdir out && cd out
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan "$BRANCH"
+          cp ../Pawtchwork.apk .
+          printf '# Android APK (build %s)\n\nBuilt in the cloud from android-gradle-%s and signed with a throwaway debug key; the PC re-signs it with the upload key.\nThis branch is only transport and can be deleted afterwards.\n' "18" "18" > README.md
+          git add Pawtchwork.apk README.md
+          git commit -q -m "Android APK build 18 (cloud build, debug key)"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/$BRANCH"
+
+      - name: Keep the build log when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-build-log
+          path: proj/build.log
+          retention-days: 7
+

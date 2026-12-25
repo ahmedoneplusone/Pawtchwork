@@ -54,7 +54,7 @@ jobs:
       - name: Play it
         env:
           # every level only when the commit message says [full] (about 50 minutes)
-          QUICK: ${{ contains(github.event.head_commit.message, '[full]') && '-full' || contains(github.event.head_commit.message, '[few]') && '-few' || '-quick' }}
+          QUICK: ${{ contains(github.event.head_commit.message, '[full]') && '-full' || contains(github.event.head_commit.message, '[few]') && '-few' || contains(github.event.head_commit.message, '[tour]') && '-tour' || '-quick' }}
         run: |
           mkdir -p /tmp/shots
           set +e

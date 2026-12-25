@@ -119,6 +119,101 @@ public sealed class PlayCheck : MonoBehaviour
         Say("OVERLAP " + where + ": " + a.Item1 + " x " + b.Item1 + " " + w.ToString("0") + "x" + h.ToString("0"));
     }
 
+    // ---------------------------------------------------------------- a tour for a design review: no checks, just pictures
+    const System.Reflection.BindingFlags Any = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance;
+    static object Call(object o, string name, params object[] a)
+    {
+        foreach (var mi in o.GetType().GetMethods(Any)) if (mi.Name == name && mi.GetParameters().Length == a.Length) return mi.Invoke(o, a);
+        Say("no method " + name); return null;
+    }
+
+    IEnumerator Open(string shot, string method, params object[] rest)
+    {
+        var a = new List<object> { true }; a.AddRange(rest);
+        Call(U, method, a.ToArray()); yield return W(1.4f); yield return Shot(shot);
+        Call(U, method, a.Count == 1 ? new object[] { false } : new object[] { false, false }); yield return W(0.6f);
+    }
+
+    IEnumerator WaitWin(float most)
+    {
+        for (int i = 0; i < 16 && G.Current == GameController.State.Playing; i++) { G.Hint(); yield return W(0.9f); }
+        yield return W(most);
+    }
+
+    IEnumerator Tour()
+    {
+        yield return Size(1080, 2340);
+        // some progress, so the screens are not empty: five chapters done, some naps and pets, an own cat
+        for (int i = 0; i < 47; i++) SaveData.MarkDone(LevelData.All[i].id, i % 5 == 3 ? 2 : i % 7 == 5 ? 1 : 3);
+        for (int c = 0; c < 15; c++) for (int p = 0; p < (c * 7) % 40; p++) SaveData.AddPet(c);
+        SaveData.OwnCoat = 10; SaveData.OwnName = "Luna"; SaveData.OwnBorn = "20261101"; SaveData.OwnAsked = true;
+        G.GoToTitle(); yield return W(6f); yield return Shot("t00_title");
+        G.GoToLevelSelect(); yield return W(9f); yield return Shot("t01_map");
+        G.GoToTitle(); yield return W(4f);
+        yield return Open("t02_settings", "ShowSettings");
+        yield return Open("t03_album", "ShowAlbum");
+        yield return Open("t04_wallpapers", "ShowWallpapers", true);
+        yield return Open("t05_memory", "ShowMemories");
+        yield return Open("t06_daily", "ShowDaily");
+        yield return Open("t07_show", "ShowCatShow");
+        yield return Open("t08_studio", "ShowStudio");
+        yield return Open("t09_unlock", "ShowUnlock");
+        Call(U, "ShowLetter", 0); yield return W(1.4f); yield return Shot("t10_letter"); U.CloseOpenPanel(); yield return W(0.8f);
+
+        // every place at its different hours
+        var seen = new HashSet<string>();
+        for (int i = 0; i < LevelData.All.Length; i++)
+        {
+            var sc = Setting.ForIndex(i);
+            string key = sc.place + "_" + sc.time;
+            if (!seen.Add(key)) continue;
+            yield return Level(i); yield return W(9.5f); yield return Shot("p_" + key + "_" + G.Level.id);
+        }
+
+        // carrying a cat, over a good spot and over a bad one
+        yield return Level(23); yield return W(9f);
+        var cat = G.Cats[1];
+        Vector2 at = G.Cam.WorldToScreenPoint(cat.Position);
+        Call(G, "BeginDrag", cat, at); yield return W(0.6f);
+        cat.SetRotation(cat.Def.solRot);
+        var mat = MatBox();
+        for (int k = 0; k < 2; k++)
+        {
+            Vector2 to = k == 0 ? new Vector2(mat.center.x, mat.center.y - mat.height * 0.12f) : new Vector2(mat.xMax - mat.width * 0.1f, mat.yMin + mat.height * 0.1f);
+            for (int s2 = 0; s2 < 20; s2++) { Call(G, "UpdateDrag", Vector2.Lerp(at, to, (s2 + 1) / 20f)); yield return null; }
+            for (int s2 = 0; s2 < 25; s2++) { Call(G, "UpdateDrag", to); yield return null; }
+            yield return Shot("d" + k + "_drag"); at = to;
+        }
+        Call(G, "CancelDrag"); yield return W(1f);
+        G.Pause(); yield return W(1.5f); yield return Shot("d2_pause"); G.Resume(); yield return W(0.6f);
+
+        // half solved, then won, with time for everything to come to rest
+        int n = 0;
+        foreach (int i in new[] { 11, 27, 38, 124 })
+        {
+            yield return Level(i); yield return W(2f);
+            for (int h = 0; h < 3; h++) { G.Hint(); yield return W(2.5f); }
+            yield return W(6f); yield return Shot("w" + n + "_half_" + G.Level.id);
+            yield return WaitWin(1.2f); yield return Shot("w" + n + "_win1_" + G.Level.id);
+            yield return W(14f); yield return Shot("w" + n + "_win2_" + G.Level.id);
+            n++;
+        }
+        G.GoHome(); yield return W(10f); yield return Shot("h0_home");
+        yield return Open("h1_decor", "ShowDecor"); G.LeaveHome(); yield return W(3f);
+
+        // how big a square is on a phone, level by level (iPhone 15 shape at a quarter size)
+        yield return Size(590, 1278);
+        for (int i = 0; i < LevelData.All.Length; i++)
+        {
+            yield return Level(i); yield return W(1.6f);
+            var m = MatBox();
+            float cell = Mathf.Abs(G.Cam.WorldToScreenPoint(new Vector3(1f, 0f, G.MatBounds.center.z)).x - G.Cam.WorldToScreenPoint(new Vector3(0f, 0f, G.MatBounds.center.z)).x);
+            Say("size " + G.Level.id + " cats " + G.Cats.Count + " rows " + G.Level.rows.Length + " cols " + G.Level.rows[0].Length + " cellPt " + (cell * 393f / 590f).ToString("0.0") + " matW " + (m.width / Screen.width).ToString("0.00") + " matTop " + (1f - m.yMax / Screen.height).ToString("0.00") + " matBottom " + (1f - m.yMin / Screen.height).ToString("0.00"));
+        }
+        Say("DONE errors " + _errors + " overlaps " + _overlaps);
+        Application.Quit(0);
+    }
+
     // ---------------------------------------------------------------- the run
     IEnumerator Start()
     {
@@ -150,6 +245,8 @@ public sealed class PlayCheck : MonoBehaviour
             Application.Quit(0);
             yield break;
         }
+
+        if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-tour") >= 0) { yield return Tour(); yield break; }
 
         // the first level's notes
         yield return Level(0);

@@ -226,7 +226,7 @@ namespace Pawtchwork
         void TopToast(string text)
         {
             if (_toast != null) _toast.SetAsLastSibling();
-            Toast(text);
+            Toast(text, true);
         }
 
         IEnumerator StudioShake(RectTransform rt)

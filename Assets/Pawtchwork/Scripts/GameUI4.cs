@@ -35,6 +35,7 @@ namespace Pawtchwork
 
             _pawsText = UiKit.Sticker(root, "Text", "Helping Paws", 36, TextAlignmentOptions.Left);
             _pawsText.textWrappingMode = TextWrappingModes.NoWrap;
+            _pawsText.enableAutoSizing = true; _pawsText.fontSizeMin = 20; _pawsText.fontSizeMax = 36;
             UiKit.Place(_pawsText.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(PawBadgePad, 1f), new Vector2(300, PawBadgeH - 12f));
 
             _pawsRow = UiKit.Rect("Tokens", root);
@@ -83,8 +84,13 @@ namespace Pawtchwork
             _pawsRow.sizeDelta = new Vector2(rowW, PawTokenD);
             for (int k = 0; k < shown; k++)
                 UiKit.Place(_pawTokens[k], new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(PawTokenD * 0.5f + k * (PawTokenD + PawTokenGap), 0f), new Vector2(PawTokenD, PawTokenD));
+            _pawsLabelW = Mathf.Min(_pawsLabelW, 340f);     // a long language: the label shrinks
             float w = PawBadgePad + _pawsLabelW + 18f + rowW + PawBadgePad - 8f;
-            _pawsChip.sizeDelta = new Vector2(Mathf.Max(w, 260f), PawBadgeH);
+            w = Mathf.Max(w, 260f);
+            _pawsChip.sizeDelta = new Vector2(w, PawBadgeH);
+            // a wide badge grows away from the cat faces, never under them
+            float px = w > 460f ? 1f - 230f / w : 0.5f;
+            _pawsChip.pivot = new Vector2(_handedNow ? 1f - px : px, 1f);
             _pawsText.rectTransform.sizeDelta = new Vector2(_pawsLabelW + 4f, PawBadgeH - 12f);
 
             // full buttons first, empty ones after; a button that changes pops, and a spent paw puffs away

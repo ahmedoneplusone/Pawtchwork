@@ -167,9 +167,10 @@ namespace Pawtchwork
             bool want = SaveData.LeftHanded;
             if (want == _handedNow || _hud == null) return;
             _handedNow = want;
-            foreach (var n in new[] { "Menu", "Hint", "Undo", "TitleCard", "Tip", "Paws", "CatStrip", "Photo", "Scene" })     // Photo, Scene: the Nap Studio (GameUI15.cs)
+            foreach (var n in new[] { "Menu", "Hint", "Undo", "TitleCard", "Paws", "CatStrip", "Photo", "Scene" })     // Photo, Scene: the Nap Studio (GameUI15.cs)
                 if (_hud.Find(n) is RectTransform rt) Mirror(rt);
             SetupWishStrip();
+            ClaimSlot(null);        // the speech slot is on the other side now
         }
 
         static void Mirror(RectTransform rt)

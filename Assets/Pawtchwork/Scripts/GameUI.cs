@@ -492,13 +492,13 @@ namespace Pawtchwork
             _bonusText.enableAutoSizing = true; _bonusText.fontSizeMin = 20; _bonusText.fontSizeMax = 36;
             _bonusIcon = _bonusChip.Find("Icon").GetComponent<Image>();
 
-            _tipCard = BuildTopTip(out _tipText, out _tipAvatar);     // GameUI5.cs: in the HUD row, off the quilt
+            _tipCard = BuildTopTip("Tip", out _tipText, out _tipAvatar);     // GameUI5.cs; it talks from the speech slot (GameUI17.cs)
             var tipBtn = _tipCard.gameObject.AddComponent<Button>();
             tipBtn.transition = Selectable.Transition.None;
             tipBtn.targetGraphic = _tipCard.Find("Bubble/Outline").GetComponent<Image>();
             tipBtn.onClick.AddListener(TapTip);
 
-            _wishCard = BuildBubble("WishCard", out _cardText, out _wishIcon);
+            _wishCard = BuildTopTip("WishCard", out _cardText, out _wishIcon);
             var cardBtn = _wishCard.gameObject.AddComponent<Button>();
             cardBtn.transition = Selectable.Transition.None;
             cardBtn.targetGraphic = _wishCard.Find("Bubble/Outline").GetComponent<Image>();
@@ -514,33 +514,7 @@ namespace Pawtchwork
             Stitches.Add(_toast, Palette.WithAlpha(Color.white, 0.35f), 22f, 10f, 0.8f);
             _toastText = UiKit.Label(_toast, "Text", "", 38, Palette.Paper, false);
             UiKit.Stretch(_toastText.rectTransform, 44, 10, 44, 10);
-        }
-
-        // speech-bubble card with a round avatar on the left (cat face or wish icon)
-        RectTransform BuildBubble(string name, out TextMeshProUGUI text, out Image avatar)
-        {
-            var root = UiKit.Rect(name, _hud);
-            UiKit.Place(root, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -292), new Vector2(980, 176));
-            // the bubble: a paper note with a little tail on its left
-            var bubble = UiKit.Card(root, "Bubble", Palette.UiPaper, out _, true);
-            UiKit.Stretch(bubble, 158, 0, 0, 0);
-            var tailLine = UiKit.Image(root, "TailLine", UiKit.Line, UiKit.BubbleTail(true));
-            UiKit.Place(tailLine.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(158 + 14, -6), new Vector2(72, 72));
-            var tail = UiKit.Image(root, "Tail", Palette.UiPaper, UiKit.BubbleTail(false));
-            UiKit.Place(tail.rectTransform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(158 + 14, -6), new Vector2(72, 72));
-            // the cat in a round frame beside it
-            var ring = UiKit.Image(root, "Outline", UiKit.Line, UiKit.Circle, true);
-            UiKit.Place(ring.rectTransform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(70, -8), new Vector2(136, 136));
-            var bg = UiKit.Image(ring.transform, "Bg", Palette.Hex("#FFE3C7"), UiKit.Circle);
-            UiKit.Stretch(bg.rectTransform, UiKit.Outline, UiKit.Outline, UiKit.Outline, UiKit.Outline);
-            Stitches.Add(ring.transform, Palette.WithAlpha(Palette.Hex("#D7AE85"), 0.95f), 999f, 12f, 0.6f);
-            avatar = UiKit.Image(ring.transform, "Avatar", Color.white, null);
-            UiKit.Stretch(avatar.rectTransform, 14, 14, 14, 14);
-            avatar.preserveAspect = true;
-            text = UiKit.Label(root, "Text", "", 40, UiKit.Line, false, TextAlignmentOptions.Left);
-            text.font = UiKit.BodyBold;
-            UiKit.Stretch(text.rectTransform, 158 + 38, 16, 34, 16);
-            return root;
+            _toastText.enableAutoSizing = true; _toastText.fontSizeMin = 22; _toastText.fontSizeMax = 38;
         }
 
         // ------------------------------------------------------------------ build: win
@@ -759,12 +733,9 @@ namespace Pawtchwork
             var set = GameController.I != null ? GameController.I.Scene : new Setting(Place.Den, DayTime.Morning);
             _hudId.text = (def.id.StartsWith("D-") ? Loc.T("Daily Level") : def.id.StartsWith("S-") ? Loc.T("Cat Show") : Loc.F("Level {0}", def.id)) + "  ·  " + Loc.T(Setting.PlaceName(set.place));
             _hudTitle.text = def.id.StartsWith("D-") ? System.DateTime.Now.ToString("d MMM", System.Globalization.CultureInfo.InvariantCulture) : Loc.T(def.title);
-            _tipCard.gameObject.SetActive(false);
-            _wishCard.gameObject.SetActive(false);
             HideCoach();
+            ResetSlot();        // GameUI17.cs
             if (_tipLaterCo != null) { StopCoroutine(_tipLaterCo); _tipLaterCo = null; }
-            _titleHiddenByTip = false;
-            _titleCard.gameObject.SetActive(true);
             SetPaws(paws, def.paws);
             for (int i = 0; i < _hudDrop.Count; i++) StartCoroutine(UiFx.DropIn(_hudDrop[i], 0.05f * i, 230f));
             if (_pawsChip.gameObject.activeSelf) StartCoroutine(PawsDrop());
@@ -797,13 +768,14 @@ namespace Pawtchwork
         public void ShowTip(string text)
         {
             if (_tipCo != null) StopCoroutine(_tipCo);
-            _wishCard.gameObject.SetActive(false);
+            _tipAgain = null;
+            ClaimSlot(_tipCard);
             _tipText.text = text;
+            FitSlot(_tipCard, _tipText, text, SlotAvatar + SlotPadR, SlotPadY * 2f);
             int coat = GameController.I != null && GameController.I.Cats.Count > 0 ? GameController.I.Cats[0].Def.coat : 0;
             var face = TexGen.CatFace(coat);
             _tipAvatar.sprite = Sprite.Create(face, new UnityEngine.Rect(0, 0, face.width, face.height), new Vector2(0.5f, 0.5f), 100f);
             _tipCard.gameObject.SetActive(true);
-            HideTitleCardForTip(true);
             _tipCo = StartCoroutine(TipRoutine());
         }
 
@@ -854,17 +826,19 @@ namespace Pawtchwork
             _tipTyping = false;
             _tipText.maxVisibleCharacters = 99999;
             _tipCard.gameObject.SetActive(false);
-            HideTitleCardForTip(false);
         }
 
         public void ShowWishCard(string text, TexGen.Icon icon, bool met)
         {
             HideTip();
+            _tipAgain = null;
+            ClaimSlot(_wishCard);
             if (_cardCo != null) StopCoroutine(_cardCo);
             _cardText.text = text + (met ? "\n<color=#3E9A62>" + Loc.T("Happy!") + "</color>" : "");
             var tex = TexGen.Icons;
             var r = TexGen.IconRect(icon);
             _wishIcon.sprite = Sprite.Create(tex, new UnityEngine.Rect(r.x * tex.width, r.y * tex.height, (r.z - r.x) * tex.width, (r.w - r.y) * tex.height), new Vector2(0.5f, 0.5f), 100f);
+            FitSlot(_wishCard, _cardText, _cardText.text, SlotAvatar + SlotPadR, SlotPadY * 2f);
             _wishCard.gameObject.SetActive(true);
             _cardCo = StartCoroutine(CardRoutine());
         }
@@ -876,10 +850,14 @@ namespace Pawtchwork
             _wishCard.gameObject.SetActive(false);
         }
 
-        public void Toast(string text)
+        public void Toast(string text) => Toast(text, false);
+
+        // bottom: always at the foot of the screen (notes over an open panel)
+        void Toast(string text, bool bottom)
         {
             if (_toastCo != null) StopCoroutine(_toastCo);
             _toastText.text = text;
+            PlaceToast(text, bottom);       // GameUI17.cs
             _toast.gameObject.SetActive(true);
             _toastCo = StartCoroutine(ToastRoutine());
         }
@@ -889,6 +867,8 @@ namespace Pawtchwork
             yield return Pop(_toast, 0.25f, 0.8f);
             yield return new WaitForSecondsRealtime(2.4f);
             _toast.gameObject.SetActive(false);
+            _toastCo = null;
+            AfterToast();
         }
 
         public void ShowWin(LevelDef def, bool hasNext, int catCount, int stars = 3, bool usedHints = false, string bonus = "")

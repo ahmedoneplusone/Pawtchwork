@@ -5,15 +5,13 @@ using UnityEngine.UI;
 
 namespace Pawtchwork
 {
-    // Two kinds of in-level help that never cover the quilt:
-    //  - the level's tip (and other cat tips) sit in the HUD row, in place of the level's title card, for as long as
-    //    they show; the title card comes back when the tip goes;
+    // Two kinds of in-level help:
+    //  - the level's tip (and what a cat wants) talks from the speech slot in the HUD row (GameUI17.cs);
     //  - coach notes for the first level: a small paper note with a tail that points at one cat (and follows it on the
     //    screen) or at a HUD button, with a soft ring pulsing on what to tap. A tap on the note closes it.
     public sealed partial class GameUI
     {
         RectTransform _titleCard;
-        bool _titleHiddenByTip;
         Coroutine _tipLaterCo;
 
         RectTransform _coach, _coachNote, _coachTail, _coachTailLine, _coachRing;
@@ -23,13 +21,13 @@ namespace Pawtchwork
         float _coachUntil, _coachShownAt;
         Renderer[] _coachRenderers;
 
-        const float TopTipW = 624f, TopTipH = 152f, CoachMaxW = 560f;
+        const float CoachMaxW = 560f, CoachTail = 40f;
 
         // ------------------------------------------------------------------ the tip in the HUD row
-        RectTransform BuildTopTip(out TextMeshProUGUI text, out Image avatar)
+        RectTransform BuildTopTip(string name, out TextMeshProUGUI text, out Image avatar)
         {
-            var root = UiKit.Rect("Tip", _hud);
-            UiKit.Place(root, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-70, -22), new Vector2(TopTipW, TopTipH));
+            var root = UiKit.Rect(name, _hud);
+            UiKit.Place(root, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(-70, -SlotTop - SlotRowH * 0.5f), new Vector2(598f, SlotRowH));
             UiKit.Card(root, "Bubble", Palette.UiPaper, out _, true);
             UiKit.Stretch((RectTransform)root.Find("Bubble"));
             // the talking cat in a round frame at the left of the note
@@ -44,7 +42,7 @@ namespace Pawtchwork
             text = UiKit.Label(root, "Text", "", 34, UiKit.Line, false, TextAlignmentOptions.Left);
             text.font = UiKit.BodyBold;
             text.enableAutoSizing = true; text.fontSizeMin = 21; text.fontSizeMax = 34;
-            UiKit.Stretch(text.rectTransform, 16 + 112 + 18, 14, 24, 14);
+            UiKit.Stretch(text.rectTransform, SlotAvatar, SlotPadY, SlotPadR, SlotPadY);
             return root;
         }
 
@@ -60,23 +58,6 @@ namespace Pawtchwork
             yield return new WaitForSecondsRealtime(delay);
             _tipLaterCo = null;
             if (_hud != null && _hud.gameObject.activeInHierarchy) ShowTip(text);
-        }
-
-        void HideTitleCardForTip(bool hide)
-        {
-            if (_titleCard == null) return;
-            if (hide)
-            {
-                if (!_titleCard.gameObject.activeSelf) return;
-                _titleCard.gameObject.SetActive(false);
-                _titleHiddenByTip = true;
-            }
-            else if (_titleHiddenByTip)
-            {
-                _titleHiddenByTip = false;
-                _titleCard.gameObject.SetActive(true);
-                if (_hud != null && _hud.gameObject.activeInHierarchy) StartCoroutine(Pop(_titleCard, 0.35f, 0.6f));
-            }
         }
 
         // progress arrived from the cloud (CloudSave): redraw the screens that show it
@@ -128,13 +109,14 @@ namespace Pawtchwork
             OpenCoach(text, seconds);
         }
 
-        // a note under a HUD button (by its name in the HUD, e.g. "Hint")
+        // a note beside a HUD button (by its name in the HUD, e.g. "Hint"), in the speech slot
         public void CoachButton(string button, string text, float seconds = 7f)
         {
             if (_coach == null) return;
             var b = _hud.Find(button) as RectTransform;
             if (b == null) return;
             HideTip();
+            ClaimSlot(_coachNote);
             _coachCat = null; _coachTarget = b; _coachRenderers = null;
             OpenCoach(text, seconds);
         }
@@ -146,14 +128,17 @@ namespace Pawtchwork
         {
             _coachText.text = text;
             // the note hugs its text: up to CoachMaxW wide, as tall as the lines need
-            Vector2 pref = _coachText.GetPreferredValues(text, CoachMaxW - 56f, 0f);
+            float maxW = CoachMaxW;
+            if (_coachTarget != null) { SlotSpan(false, out float lo, out float hi); maxW = Mathf.Min(maxW, hi - lo - CoachTail); }
+            Vector2 pref = _coachText.GetPreferredValues(text, maxW - 56f, 0f);
             var l = Loc.Current;
             bool plain = l == null || (!l.rtl && !l.shaped);
-            float w = plain ? Mathf.Clamp(pref.x + 60f, 240f, CoachMaxW) : CoachMaxW;
+            float w = plain ? Mathf.Clamp(pref.x + 60f, 240f, maxW) : maxW;
             float h = Mathf.Max(100f, pref.y + 40f + (plain ? 0f : 24f));
             _coachNote.sizeDelta = new Vector2(w, h);
             _coachUntil = seconds > 0f ? Time.unscaledTime + seconds : float.MaxValue;
             _coachShownAt = Time.unscaledTime;
+            _coachPick = -1;
             _coach.gameObject.SetActive(true);
             _coach.SetAsLastSibling();
             UpdateCoach();
@@ -179,20 +164,13 @@ namespace Pawtchwork
         {
             if (_coach == null || !_coach.gameObject.activeInHierarchy) return;
             if (Time.unscaledTime > _coachUntil) { HideCoach(); return; }
-            Vector2 center, top, bottom;
+            Vector2 center, top, bottom, left = default;
             if (_coachCat != null)
             {
                 var cam = GameController.I != null ? GameController.I.Cam : null;
                 if (cam == null || _coachCat == null) { HideCoach(); return; }
                 // the cat's box on screen (the camera looks down, so +z on the floor is up on the screen)
-                Bounds b = new Bounds(_coachCat.Position, Vector3.one * 0.2f);
-                bool any = false;
-                if (_coachRenderers != null)
-                    foreach (var r in _coachRenderers)
-                    {
-                        if (r == null || !r.enabled || !r.gameObject.activeInHierarchy || r is ParticleSystemRenderer) continue;
-                        if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
-                    }
+                Bounds b = CatBounds(_coachCat, _coachRenderers);
                 center = CoachLocal(cam.WorldToScreenPoint(b.center));
                 top = CoachLocal(cam.WorldToScreenPoint(new Vector3(b.center.x, b.max.y, b.max.z)));
                 bottom = CoachLocal(cam.WorldToScreenPoint(new Vector3(b.center.x, b.max.y, b.min.z)));
@@ -203,25 +181,38 @@ namespace Pawtchwork
                 var c = new Vector3[4];
                 _coachTarget.GetWorldCorners(c);      // an overlay canvas: world corners are screen pixels
                 Vector2 a = CoachLocal(c[0]), d = CoachLocal(c[2]);
-                center = (a + d) * 0.5f; top = new Vector2(center.x, d.y); bottom = new Vector2(center.x, a.y);
+                center = (a + d) * 0.5f; top = new Vector2(center.x, d.y); bottom = new Vector2(center.x, a.y); left = new Vector2(a.x, center.y);
                 _coachRing.sizeDelta = Vector2.one * (d.x - a.x) * 1.15f;
             }
             else { HideCoach(); return; }
 
             Rect area = _coach.rect;
             Vector2 size = _coachNote.sizeDelta;
-            const float tailH = 40f, gap = 6f;
-            // above the target when it fits under the HUD row, else below it
-            bool above = _coachTarget == null && top.y + gap + tailH + size.y < area.yMax - 200f;
-            float ny = above ? top.y + gap + tailH + size.y * 0.5f : bottom.y - gap - tailH - size.y * 0.5f;
-            float nx = Mathf.Clamp(center.x, area.xMin + size.x * 0.5f + 20f, area.xMax - size.x * 0.5f - 20f);
-            _coachNote.anchoredPosition = new Vector2(nx, ny);
-            float tx = Mathf.Clamp(center.x, nx - size.x * 0.5f + 46f, nx + size.x * 0.5f - 46f);
-            float ty = above ? ny - size.y * 0.5f + 12f : ny + size.y * 0.5f - 12f;
+            const float gap = 6f;
+            Rect spot; Vector2 tail; float turn;
+            if (_coachTarget != null)
+            {
+                // beside the button, on the title card's side, with the tail pointing sideways at it
+                bool toRight = center.x > _titleCard.localPosition.x + _titleCard.rect.center.x;
+                float half = Mathf.Abs(center.x - left.x);
+                float x = toRight ? center.x - half - gap - CoachTail - size.x : center.x + half + gap + CoachTail;
+                float y = Mathf.Min(center.y - size.y * 0.5f, area.yMax - SlotTop - size.y);
+                spot = new Rect(x, y, size.x, size.y);
+                tail = new Vector2(toRight ? spot.xMax - 12f : spot.xMin + 12f, Mathf.Clamp(center.y, spot.yMin + 46f, spot.yMax - 46f));
+                turn = toRight ? 180f : 0f;     // the tail sprite points left
+            }
+            else
+            {
+                int pick = PickCoachSpot(GameController.I.Cam, center, top, bottom, size, area, gap + CoachTail);
+                spot = CoachSpot(pick, center, top, bottom, size, area, gap + CoachTail, out bool above);
+                tail = new Vector2(Mathf.Clamp(center.x, spot.xMin + 46f, spot.xMax - 46f), above ? spot.yMin + 12f : spot.yMax - 12f);
+                turn = above ? 90f : -90f;
+            }
+            _coachNote.anchoredPosition = spot.center;
             foreach (var t in new[] { _coachTailLine, _coachTail })
             {
-                t.anchoredPosition = new Vector2(tx, ty);
-                t.localRotation = Quaternion.Euler(0f, 0f, above ? 90f : -90f);   // the tail sprite points left
+                t.anchoredPosition = tail;
+                t.localRotation = Quaternion.Euler(0f, 0f, turn);
             }
             // a soft ring pulsing on what to tap
             float k = Mathf.Repeat((Time.unscaledTime - _coachShownAt) * 0.9f, 1f);

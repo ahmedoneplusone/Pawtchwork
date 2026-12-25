@@ -245,6 +245,7 @@ namespace Pawtchwork
         void LateUpdate()
         {
             UpdateCoach();      // GameUI5.cs: the first-level coach note follows its cat
+            UpdateSlot();       // GameUI17.cs: the title card makes room while somebody talks
             if (_mapMarker != null && _mapMarker.gameObject.activeInHierarchy)
             {
                 float tm = Time.unscaledTime;

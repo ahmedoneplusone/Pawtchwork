@@ -26,6 +26,7 @@ namespace Pawtchwork
         public Board Board { get; private set; }
         public IReadOnlyList<CatView> Cats => _cats;
         public Camera Cam => _cam;
+        public Bounds MatBounds => _quilt.QuiltBounds;
         public CatView HeldCat => _held;
 
         // tunables (visible so they can be tweaked live)

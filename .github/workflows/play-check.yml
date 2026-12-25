@@ -72,3 +72,15 @@ jobs:
           name: shots
           path: /tmp/shots
           retention-days: 7
+
+      # the test copy itself, to try code changes without a new Unity build
+      - name: Pack the test copy
+        if: always()
+        run: test -d Builds/Linux && tar -C Builds -czf /tmp/linux-copy.tgz Linux || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-copy
+          path: /tmp/linux-copy.tgz
+          if-no-files-found: ignore
+          retention-days: 5

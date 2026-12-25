@@ -132,6 +132,25 @@ public sealed class PlayCheck : MonoBehaviour
 
         bool quick = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-quick") >= 0;
 
+        if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-few") >= 0)
+        {
+            // just the map and the left-handed bulb note, waited for as long as they need
+            float t0 = Time.realtimeSinceStartup;
+            G.GoToLevelSelect();
+            var fade = (CanvasGroup)typeof(GameUI).GetField("_fade", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(U);
+            yield return W(1f);
+            while (fade.alpha > 0.01f && Time.realtimeSinceStartup - t0 < 120f) yield return null;
+            Say("map open after " + (Time.realtimeSinceStartup - t0).ToString("0.0") + " s, state " + G.Current + ", curtain " + fade.alpha);
+            yield return W(2f); yield return Shot("60_map");
+            SaveData.LeftHanded = true; U.SendMessage("ApplyHanded");
+            yield return Level(11); yield return W(4f);
+            U.CoachButton("Hint", Loc.T("Stuck? Tap the bulb and a cat hops into its spot."), 60f); yield return W(2f);
+            Say("left-handed note showing " + U.CoachShowing); Check("left-handed bulb note"); yield return Shot("61_left_handed_note");
+            Say("DONE errors " + _errors + " overlaps " + _overlaps);
+            Application.Quit(0);
+            yield break;
+        }
+
         // the first level's notes
         yield return Level(0);
         yield return W(2.6f);

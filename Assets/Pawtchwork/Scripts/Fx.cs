@@ -14,6 +14,7 @@ namespace Pawtchwork
             public float life, max, size0, size1, rot, spin, grav, drag, wobble, phase;
             public Color col0, col1;
             public TexGen.Icon icon;
+            public bool twinkle;
         }
 
         readonly List<P> _alpha = new List<P>(256), _add = new List<P>(256);
@@ -42,6 +43,7 @@ namespace Pawtchwork
             mr.sharedMaterial = m;
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             mr.receiveShadows = false;
+            mr.sortingOrder = 2500;     // over the cut-out cats
             return mesh;
         }
 
@@ -88,10 +90,21 @@ namespace Pawtchwork
             }
         }
 
+        // a glint that swells and fades where it is, like light catching something shiny
+        public void Twinkle(Vector3 pos, float size, Color c, float life = 0.7f)
+        {
+            _add.Add(new P
+            {
+                pos = pos, vel = Vector3.zero, life = 0f, max = Mathf.Max(0.1f, life), size0 = size, size1 = size, col0 = c, col1 = c,
+                icon = TexGen.Icon.Sparkle, rot = Random.Range(-0.3f, 0.3f), spin = Random.Range(-1.4f, 1.4f), twinkle = true
+            });
+        }
+
         public void Zzz(Vector3 pos)
         {
-            Emit(pos, new Vector3(0.18f, 0.45f, 0.05f), 2.2f, 0.12f, 0.24f,
-                Palette.WithAlpha(Palette.Paper, 0.95f), Palette.WithAlpha(Palette.Paper, 0f), TexGen.Icon.Zzz, false, 0f, 0.4f, 0.2f, 1.2f);
+            Color z = Palette.Hex("#5C9DFF");
+            Emit(pos, new Vector3(0.18f, 0.45f, 0.05f), 2.2f, 0.14f, 0.28f,
+                Palette.WithAlpha(z, 1f), Palette.WithAlpha(z, 0f), TexGen.Icon.Zzz, false, 0f, 0.4f, 0.2f, 1.2f);
         }
 
         public void Grumble(Vector3 pos)
@@ -152,6 +165,7 @@ namespace Pawtchwork
                 Color col = Color.Lerp(p.col0, p.col1, t * t);
                 if (p.icon == TexGen.Icon.Puff && p.size0 < 0.06f) // motes fade in and out
                     col.a = Mathf.Sin(t * Mathf.PI) * 0.75f;
+                if (p.twinkle) { size = p.size0 * Mathf.Sin(t * Mathf.PI); col = p.col0; }
                 Vector3 pos = p.pos + right * Mathf.Sin(p.phase + p.life * 3f) * p.wobble * 0.05f;
                 float cs = Mathf.Cos(p.rot), sn = Mathf.Sin(p.rot);
                 Vector3 r = (right * cs + up * sn) * size, u = (-right * sn + up * cs) * size;

@@ -1,0 +1,311 @@
+Chơi
+Màn hôm nay
+trò xếp hình mèo ngủ ấm áp
+Cài đặt
+Nhạc
+Âm thanh
+Rung
+Lông xù mềm
+Mèo điềm tĩnh
+Ngôn ngữ
+Xóa tiến trình
+Chạm lần nữa để xác nhận
+Đã xóa tiến trình
+Xong
+Tạm dừng
+Tiếp tục
+Chơi lại từ đầu
+Tất cả các màn
+Hành trình của bạn
+Quay lại
+Chơi màn hôm nay
+Chơi lại
+Số màn tháng này: {0}
+Màn tiếp theo
+Các màn
+Lần nữa
+Tuyệt meo!
+Ấm áp!
+Xong hết rồi!
+Ai cũng tìm được chỗ ưng ý.
+Cả {0} chú mèo đang ngáy vui vẻ.
+Ngủ trưa thành công!
+Không thể ấm hơn nữa.
+Bạn đã đắp chăn cho mọi chú mèo ở mọi màn.\nCảm ơn bạn đã chơi!
+Còn nhiều màn đang chờ bạn!
+Bạn đã xong màn hôm nay. Mai quay lại chơi màn mới nhé!
+Giải không cần gợi ý để nhận ngôi sao thứ hai.
+Ngôi sao thứ ba:
+Chỉ đặt mỗi chú mèo một lần.
+Chân Giúp Đỡ: {0}
+Màn {0}
+Vui rồi!
+Hãy hoàn thành màn trước đó đã!
+Có mèo đang ngủ ở đó.
+Hãy dời mèo khỏi nếp gấp trước.
+Hết Chân Giúp Đỡ. Chạm vào chỗ đã dọn hoặc nếp gấp để lấy lại một cái.
+Không có gì để dọn ở đây.
+<b>{0}</b> muốn ngủ trong tia nắng ấm.
+<b>{0}</b> muốn ngủ trong ánh đèn ấm áp.
+<b>{0}</b> muốn ngủ trong ánh lửa ấm áp.
+<b>{0}</b> không muốn nằm ngoài nắng.
+<b>{0}</b> muốn ngủ trong bóng tối, xa ánh sáng.
+<b>{0}</b> muốn gối đầu lên gối.
+<b>{0}</b> muốn nằm sát bên <b>{1}</b>.
+<b>{0}</b> đang cáu. Giữ <b>{1}</b> tránh xa!
+<b>{0}</b> muốn nằm ngay cạnh cuộn len.
+<b>{0}</b> muốn nằm ấm ở giữa, xa mép.
+Đồ chơi ({0}) đặt ở đâu cũng được.
+Đồ chơi ({0}) không ngại ánh sáng.
+Đồ chơi ({0}) có thể nằm ở mép.
+Đồ chơi ({0}) không được tính.
+Ôm đồ chơi thì không tính.
+Có đồ chơi ở giữa thì không sao.
+Ánh sáng của đèn ngủ cũng được tính.
+Hãy tránh cả ánh sáng của đèn ngủ.
+Cuộn len do mèo khác mang cũng được tính.
+Giường chăn chắp vá
+Phòng khách
+Khăn tắm biển
+Dã ngoại trong vườn
+Phòng tatami
+Nhà gỗ bên lò sưởi
+Lửa trại
+Nắng sớm
+Buổi chiều lười biếng
+Đêm đầy sao
+Hộp đồ chơi
+Ý tưởng sáng chói
+Sáng Chủ nhật
+Giờ vàng
+Ánh đèn lồng
+Nhà chật kín
+Đội trong mơ
+gấu bông
+đèn ngủ
+gối tựa
+chăn ôm
+sách
+chuột
+bánh vòng
+tất
+thỏ bông
+dép
+cá
+hòn đá cưng
+cuộn len
+khăn quàng
+Kéo từng chú mèo lên chăn. Ai cũng cần một chỗ ấm áp!
+Chạm vào mèo để xoay. Khi đang bế mèo, hãy chạm bằng ngón tay khác.
+Sách nặng lắm. Không ai ngủ trên chồng sách.
+Hình mặt trời nghĩa là chú mèo này muốn ngủ trong nắng.
+Đám mây nghĩa là chú mèo này ghét nắng. Hãy để nó trong bóng râm.
+Chú mèo này muốn gối đầu lên gối.
+Trái tim nghĩa là hai chú mèo muốn nằm sát nhau. Hãy cho chúng chạm nhau!
+Cáu kỉnh! Hai chú mèo này không được chạm nhau.
+Chú mèo này muốn chơi với cuộn len. Hãy đặt nó ngay cạnh cuộn len.
+Ai đó để quên chiếc tất! Chạm để dọn. Tốn một Chân Giúp Đỡ.
+Chỉ có một Chân Giúp Đỡ mà có hai chỗ bừa. Nên dọn chỗ nào?
+Mèo thích ấm không muốn chạm mép.
+Chăn đang bị gấp! Chạm vào mép gấp để mở ra. Tốn một Chân Giúp Đỡ.
+Một Chân Giúp Đỡ: mở chăn hay dọn đồ? Chỉ một cách thành công.
+Chú mèo này mang theo đồ chơi. Đồ chơi cũng cần một ô, nhưng chỉ mèo mới để ý đến nắng.
+Mèo thích ấm tránh xa mép chăn. Đồ chơi của nó có thể nằm ở đó.
+Mèo cáu kỉnh không được chạm nhau. Có đồ chơi ở giữa thì không sao.
+Bạn bè phải chạm nhau. Ôm đồ chơi thì không tính.
+Đèn ngủ! Nó chiếu sáng ô của mình và bốn ô xung quanh. Chỗ đó được tính là chỗ ấm.
+Mèo thích bóng tối muốn tránh xa đèn ngủ.
+Chú mèo này mang một cuộn len. Nó được tính là cuộn len cho mọi chú mèo khác.
+Khăn quàng dài chiếm hai ô. Như mọi đồ chơi, nó không được tính là mèo.
+Tất cả các màn
+Thêm {0} màn trong {1} chương
+Mọi chú mèo và món đồ chơi
+Không quảng cáo. Không tính giờ. Trả một lần.
+Chương 1 và Màn hôm nay vẫn miễn phí.
+Mở khóa tất cả
+Khôi phục giao dịch mua
+Để sau
+Mở khóa tất cả các màn
+Đã mở khóa tất cả các màn
+Cảm ơn bạn! Mọi màn đã mở.
+Bản thử nghiệm: chưa kết nối cửa hàng nên miễn phí.
+Cửa hàng hiện không khả dụng.
+Không có gì để khôi phục.
+Giấc ngủ đầu tiên
+Len và tất
+Mở ra vui vẻ
+Góc nhỏ ấm áp
+Mơ mộng
+Ngày và đêm
+Chân Giúp Đỡ dọn chỗ bừa bộn hoặc mở chăn ra, mỗi lần một cái. Chạm vào chỗ đã dọn hoặc nếp gấp để lấy lại.
+Khi tớ nằm trên chăn, chạm vào tớ để xoay nhé!
+Chạm vào tớ để xoay nhé!
+Bí rồi à? Chạm vào bóng đèn, một chú mèo sẽ nhảy vào chỗ của nó.
+Nhấn giữ vào tớ để vuốt ve tớ nhé!
+Những chú mèo của bạn
+Chưa gặp
+một tế bào não, lại còn đi mượn
+sợ bóng tối
+xinh nhất, và biết rõ điều đó
+chưa từng hài lòng lấy một lần
+giật mình vì bánh mì nướng
+một quý ông, ngủ trưa đúng giờ
+mọi thứ đều hiện trên mặt cô ấy
+tròn vo, và quyết giữ vậy
+nhảy cả ngày. và cả đêm, trong giấc ngủ.
+em bé. cái gì cũng nhào
+sự hỗn loạn khoác áo lông
+chỉ nghĩ đến bữa tối
+nhìn thấy gì đó. có khi là ma
+dài hơn bạn tưởng
+lúc nào cũng hơi lạnh
+Lũ mèo của tôi đã được đắp chăn hết rồi! #Nyatto
+Tiếp tục
+Chữ lớn hơn
+Thuận tay trái
+Giới thiệu
+Một trò chơi của {0}
+Phông chữ
+Quyền riêng tư
+Làm bằng cả tấm lòng cho những chú mèo và những người yêu mèo.
+Nyatto không có quảng cáo, không theo dõi và không thu thập thông tin cá nhân nào. Tiến trình của bạn được lưu trên thiết bị và, nếu bạn dùng, trong bản sao lưu iCloud hoặc Google của chính bạn.
+Hình nền
+Hoàn thành chương {0}
+Lưu
+Chúc mừng sinh nhật!
+Hôm nay là sinh nhật của {0}!
+Hôm nay!
+Eid Mubarak!
+Ramadan Kareem!
+Hộp kỷ niệm
+Quà tặng
+Thư
+Quà từ {0}!
+Đã thêm vào Hộp kỷ niệm
+Thư từ {0}!
+Chạm để đọc
+Bạn thân mến,
+Đang chờ bạn ở màn {0}
+{0}, của {1} (màn {2})
+Ba trái tim với {0} sẽ mở lá thư này
+Hoa cúc
+Chiếc tất lẻ
+Vỏ sò
+Cúc áo lấp lánh
+Ruy băng buộc tóc
+Cỏ bốn lá
+Quả thông
+Lông vũ từ gối
+Hạc giấy
+Thủy tinh biển
+Nhãn dán ngôi sao
+Găng tay len
+Quả sồi
+Kẹo dẻo nướng
+Bồ công anh
+Tách trà nhỏ
+Quả bông len
+Dâu tây
+Viên sỏi nhẵn
+Hòn bi
+Mình định viết thư cho bạn, nhưng quên mất chữ là gì rồi. Cảm ơn bạn vì những chỗ êm ái!
+Cảm ơn bạn vì những chỗ đầy nắng. Bóng tối bớt đáng sợ hẳn khi có bạn ở bên.
+Bạn chọn chỗ ngủ rất có gu. Gần bằng bộ ria tuyệt đẹp của mình.
+Giấc ngủ vừa rồi tạm chấp nhận được. Đừng kể với ai là mình đã nói vậy.
+Cảm ơn bạn vì những giấc ngủ yên tĩnh. Không có miếng bánh mì nướng nào. Hoàn hảo.
+Cảm ơn bạn vì luôn đúng giờ. Giấc ngủ lúc hai giờ của tôi thật tuyệt vời.
+Mình có bao nhiêu điều muốn kể với bạn. Quan trọng nhất: cảm ơn. Và nữa: thêm chăn đi.
+Cảm ơn bạn vì những chỗ rộng rãi. Mình to lắm, cần nhiều chỗ.
+Cảm ơn vì những giấc ngủ đầy nhịp điệu! Mình đã nhảy trong mơ suốt đêm.
+Mình đã nhồi nhồi chăn của bạn để cảm ơn. Giờ nó mềm lắm rồi.
+Cảm ơn bạn đã chịu đựng mình. Hôm nay mình chỉ làm đổ có ba thứ thôi!
+Cảm ơn vì những giấc ngủ. Tới giờ ăn tối chưa? Có vẻ là giờ ăn tối rồi đó.
+Cảm ơn bạn vì những chỗ ấm cúng. Con ma ở góc phòng gửi lời chào.
+Cảm ơn bạn đã tìm chỗ cho cả người mình. Mình vẫn đang tới nơi.
+Cảm ơn bạn đã giữ ấm cho mình. Chiếc khăn của mình cũng cảm ơn bạn.
+Những ngày mèo con
+Mèo con bé xíu: mỗi bé một ô. Mèo con muốn ngủ ngay cạnh mẹ.
+Hai mèo con có thể chung một mẹ. Hãy để cả hai nằm cạnh mẹ.
+<b>{0}</b> là mèo con và muốn ngủ ngay cạnh mẹ, <b>{1}</b>.
+Mèo của bạn
+Đặt tên cho mèo
+Chọn ngoại hình
+Để sau
+Chào {0} nào!
+chú mèo của riêng bạn
+Tạo mèo của riêng bạn
+Nội quy trong nhà
+Hộp các-tông! Mèo nằm trong hộp phải lọt hẳn vào trong. Vừa là nằm ngay.
+Túi chườm nóng! Một bé mèo được cả túi: mèo không chia nhau đâu.
+Thủy triều làm ướt mép trên của khăn. Không bé mèo nào gối đầu lên ô ướt.
+Gió nhẹ thổi tung các góc khăn. Chỉ mèo lớn (năm ô) mới giữ được một góc.
+Hai tấm nệm futon đặt cạnh nhau. Không bé mèo nào nằm vắt qua khe giữa chúng.
+Những ô cạnh lò sưởi thật ấm. Có bé mèo rất thích, có bé lại thấy nóng quá.
+Tia lửa bay ra từ đống lửa trại. Không bé mèo nào để đuôi nằm trên ô có tia lửa.
+<b>{0}</b> muốn ngủ trong hộp. Vừa là nằm ngay!
+<b>{0}</b> mê lửa và muốn một ô ấm cạnh lò sưởi.
+<b>{0}</b> thấy lửa nóng quá nên tránh xa các ô ấm.
+Mèo trong hộp phải lọt hẳn vào trong hộp.
+Không bé mèo nào nằm vắt qua khe giữa hai tấm futon.
+Một bé mèo được cả túi chườm nóng. Mèo không chia nhau đâu!
+Chẳng bé mèo nào muốn ướt đầu!
+Để đuôi tránh xa tia lửa nhé!
+Chỉ mèo lớn (năm ô) mới giữ được góc lộng gió.
+Chồng mèo
+Chồng mèo! Mèo con ngủ trên lưng mèo lớn, không bao giờ nằm trên chăn. Thả mèo con lên lưng mẹ nhé.
+Mỗi lưng một mèo con. Mèo con nào cũng muốn mẹ của mình.
+Mèo con nằm trên lưng vẫn cảm nhận nắng hay bóng râm của ô bên dưới.
+<b>{0}</b> là mèo con và muốn ngủ trên lưng mẹ, <b>{1}</b>.
+<b>{0}</b> muốn ngủ trên lưng <b>{1}</b>.
+<b>{0}</b> muốn <b>{1}</b> ngủ trên lưng mình.
+<b>{0}</b> không chịu ngủ trên lưng <b>{1}</b>.
+<b>{0}</b> không cho <b>{1}</b> ngủ trên lưng mình.
+{0} ngủ trên lưng mèo lớn, không nằm trên chăn.
+Mèo con chỉ nằm trên một bé mèo thôi.
+Mỗi lưng một mèo con!
+Hội thi mèo
+Tham gia hội thi
+Thi lại
+{0} chú mèo
+Hội thi mới sẽ mở vào ngày mai.
+Hội thi mới sẽ mở sau {0} ngày.
+Nơ giải thưởng của bạn: {0}
+Thắng hội thi tuần này để nhận nơ giải thưởng đầu tiên!
+Một chiếc nơ cho bộ sưu tập của bạn!
+Xuất sắc nhất hội thi!
+Ruy băng xanh!
+Ruy băng hồng!
+Đã nhận nơ giải thưởng!
+Hội thi mèo mới mở vào mỗi thứ Hai.
+Góc ngủ trưa
+Địa điểm
+Thời gian
+Buổi sáng
+Buổi chiều
+Hoàng hôn
+Ban đêm
+Mèo: {0}
+Đến giờ ngủ!
+Đổi khung cảnh
+Rời góc ngủ trưa
+Không có mong muốn nào ở đây: hãy xếp mèo theo ý bạn.
+Hết chỗ cho thêm mèo rồi!
+Hãy chọn ít nhất một chú mèo!
+Nhà của mèo
+Nhấn giữ một chú mèo để vuốt ve.
+Trang trí
+Sao của bạn: {0}
+Kiếm thêm sao để mở khóa thêm đồ nội thất.
+Số sao cần: {0}
+Ổ nằm cho mèo
+Ghế bành
+Trầu bà lá xẻ
+Chồng sách
+Ghế đôn
+Đèn giấy
+Cây bonsai
+Gấu bông
+Lò sưởi
+Giỏ dã ngoại
+Ghế xếp bãi biển
+Lều nhỏ

@@ -1,0 +1,13 @@
+basket 1.6600
+pitcher 1.2200
+teapot 1.4400
+cupcake_a 0.9200
+cupcake_b 0.8800
+apple_red 0.9600
+apple_green 0.9600
+sunhat 1.4400
+daisies_a 1.0000
+daisies_b 1.0200
+daisies_c 1.0400
+bush_a 1.9400
+bush_b 1.9600

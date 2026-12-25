@@ -1,0 +1,23 @@
+﻿== Daily Level
+== Next level
+== Your Cats
+[es] Nivel del día | Siguiente nivel | Tus gatos
+[pt] Nível do dia | Próximo nível | Seus gatos
+[fr] Niveau du jour | Niveau suivant | Vos chats
+[de] Tageslevel | Nächstes Level | Deine Katzen
+[it] Livello del giorno | Livello successivo | I tuoi gatti
+[id] Level Harian | Level berikutnya | Kucing-kucingmu
+[ms] Tahap Harian | Tahap seterusnya | Kucing anda
+[tr] Günün Seviyesi | Sonraki seviye | Kedilerin
+[pl] Poziom dnia | Następny poziom | Twoje koty
+[ru] Уровень дня | Следующий уровень | Ваши котики
+[vi] Màn hôm nay | Màn tiếp theo | Những chú mèo của bạn
+[zh-Hans] 每日关卡 | 下一关 | 你的猫咪
+[zh-Hant] 每日關卡 | 下一關 | 你的貓咪
+[ja] きょうのステージ | 次のステージ | ねこたち
+[ko] 오늘의 레벨 | 다음 레벨 | 나의 고양이들
+[ar] مرحلة اليوم | المرحلة التالية | قططك
+[ur] آج کا لیول | اگلا لیول | آپ کی بلیاں
+[hi] आज का लेवल | अगला लेवल | आपकी बिल्लियाँ
+[bn] আজকের লেভেল | পরের লেভেল | তোমার বিড়ালেরা
+[th] ด่านประจำวัน | ด่านถัดไป | แมวของคุณ

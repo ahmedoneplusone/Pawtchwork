@@ -1,0 +1,3 @@
+firewood 1.5000
+cocoa 0.9200
+fireplace 3.9000 1.0864

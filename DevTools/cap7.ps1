@@ -1,0 +1,1 @@
+$uc='D:\Unity\_pawtools\uc.ps1'; & $uc script eval --file D:\Unity\_pawtools\gv.cs | Out-Null; & $uc editor.playmode start | Out-Null; Start-Sleep -Seconds 12; $pc='D:\Unity\_pawtools\placecap.ps1'; & $pc -place Cabin -time day -wait 14000; & $pc -place Campfire -time day -wait 9000; & $pc -place Tatami -time day -wait 9000; Set-Content D:\Unity\_pawtools\cap7_done.txt 'done'

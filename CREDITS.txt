@@ -1,0 +1,45 @@
+Meowsaic credits
+==================
+
+MUSIC
+- Title, morning, afternoon and night music: the game owner's own "Meow & Hum" tracks, levelled and looped for the
+  game (matched loudness and tone, each cut on a beat so it loops seamlessly).
+- Win jingle: two bars of the owner's track "Meow Hum 2" with the singing taken out, starting one second in with a
+  short fade-in.
+
+CAT VOICES (all high, cute mews; free to use, no attribution required)
+- Everyday mews (mew_01-08), happy mews (trill_01-03) and the "nope" mews (nope_01-04), trimmed, levelled and some
+  pitched up a little:
+  - BigSoundBank, recordings by Joseph Sardin, CC0 - https://bigsoundbank.com
+    "Mewing kitten, 3 weeks" (mew_01, mew_02, trill_01, trill_02), "Meow cat" #1, #3, #10, #13 (mew_05-08)
+  - Mixkit, "Sweet kitty meow", Mixkit Sound Effects Free License - https://mixkit.co/free-sound-effects/cat/ (mew_03)
+  - OpenGameArt, "Meow" by ignasd, CC0 - https://opengameart.org/content/meow (mew_04)
+  - OpenGameArt, "cat purr meow" by kerzoven, CC0 - https://opengameart.org/content/cat-purr-meow (trill_03)
+  - Wikimedia Commons, "GettingOutImpatient" and "Meow of a pleading cat" by Heismark, public domain (nope_01-04)
+    https://commons.wikimedia.org/wiki/File:GettingOutImpatient.ogg
+    https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga
+
+CAT RECORDINGS: SNORES AND PURRS (CC0 / public domain, via Freesound.org)
+- "Snoring Cat.wav" by lolamadeus - https://freesound.org/people/lolamadeus/sounds/196255/
+- "01 catsnoring.flac" by pushkin - https://freesound.org/people/pushkin/sounds/217577/
+- "catsnores.wav" by moxobna - https://freesound.org/people/moxobna/sounds/77267/
+- "purring happy cat.mp3" by Minscer - https://freesound.org/people/Minscer/sounds/424355/
+- "Loud & Bassy Cat Purr Loop" by odarmonix - https://freesound.org/people/odarmonix/sounds/855008/
+- "cat purring loop" by busukbangak - https://freesound.org/people/busukbangak/sounds/866343/
+- "Cat purring" by cubilon - https://freesound.org/people/cubilon/sounds/130968/
+- "Cat purr" by Richard1052 - https://freesound.org/people/Richard1052/sounds/585775/
+- "kitten purring loop.mp3" by Tairblenn - https://freesound.org/people/Tairblenn/sounds/540149/
+- "purring cat.wav" by skyn production - https://freesound.org/people/skyn production/sounds/86756/
+- "purr.wav" by atakantrcn - https://freesound.org/people/atakantrcn/sounds/624162/
+
+SOUND EFFECTS
+- Plush landings and soft impacts: Kenney (www.kenney.nl), CC0
+- Bubbles, pops and sparkles: synthesized for Meowsaic
+
+ROOMS
+- The props around the quilt in every place were modelled and rendered for Meowsaic in Blender.
+
+FONTS (SIL Open Font License 1.1)
+- Lilita One by Juan Montoreano - https://fonts.google.com/specimen/Lilita+One
+- Fredoka by Milena Brandao and Hafontia - https://fonts.google.com/specimen/Fredoka
+- Sniglet by Haley Fiege - https://fonts.google.com/specimen/Sniglet

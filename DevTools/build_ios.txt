@@ -1,0 +1,1 @@
+iOS: Succeeded · 1114.9 MB · 82s · errors 0 · C:/Games/Unity/Pawtchwork/Builds/iOS/Pawtchwork

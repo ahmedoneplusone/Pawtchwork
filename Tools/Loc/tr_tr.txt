@@ -1,0 +1,311 @@
+Oyna
+Günün Seviyesi
+sıcacık bir kedi şekerlemesi bulmacası
+Ayarlar
+Müzik
+Sesler
+Titreşim
+Pofuduk tüy
+Sakin kediler
+Dil
+İlerlemeyi sıfırla
+Onaylamak için tekrar dokun
+İlerleme silindi
+Tamam
+Duraklatıldı
+Devam et
+Baştan başla
+Tüm seviyeler
+Senin yolculuğun
+Geri
+Bugünün seviyesini oyna
+Tekrar oyna
+Bu ayki seviyeler: {0}
+Sonraki seviye
+Seviyeler
+Tekrar
+Mırrkemmel!
+Sıcacık!
+Hepsi bitti!
+Herkes en güzel yerini buldu.
+{0} kedinin hepsi mutlu mutlu horluyor.
+Şekerleme tamam!
+Bundan rahatı olmaz.
+Her seviyedeki her kediyi yatırdın.\nOynadığın için teşekkürler!
+Seni daha çok seviye bekliyor!
+Bugünün seviyesini bitirdin. Yenisi için yarın yine gel!
+İkinci yıldız için ipucu kullanmadan çöz.
+Üçüncü yıldız:
+Her kediyi yalnızca bir kez yerleştir.
+Yardım Patileri: {0}
+Seviye {0}
+Mutlu!
+Önce bir önceki seviyeyi bitir!
+Orada bir kedi uyuyor.
+Önce kedileri kıvrımdan kaldır.
+Yardım Patisi kalmadı. Birini geri almak için toplanmış bir yere ya da bir kıvrıma dokun.
+Burada toplanacak bir şey yok.
+<b>{0}</b> ılık bir güneş ışığında uyumak istiyor.
+<b>{0}</b> ılık lamba ışığında uyumak istiyor.
+<b>{0}</b> ateşin sıcak ışığında uyumak istiyor.
+<b>{0}</b> güneşte durmak istemiyor.
+<b>{0}</b> karanlıkta, ışıktan uzakta uyumak istiyor.
+<b>{0}</b> başını bir yastığa koymak istiyor.
+<b>{0}</b>, <b>{1}</b> ile yan yana kıvrılmak istiyor.
+<b>{0}</b> huysuz. <b>{1}</b> uzak dursun!
+<b>{0}</b> yün yumağının hemen yanında yatmak istiyor.
+<b>{0}</b> kenardan uzakta, sıcacık yatmak istiyor.
+Oyuncağı ({0}) her yerde durabilir.
+Oyuncağı ({0}) ışıktan rahatsız olmaz.
+Oyuncağı ({0}) kenarda durabilir.
+Oyuncağı ({0}) sayılmaz.
+Oyuncağa sarılmak sayılmaz.
+Arada bir oyuncak olması sorun değil.
+Gece lambasının ışığı da sayılır.
+Gece lambasının ışığından da uzak dur.
+Başka bir kedinin taşıdığı yumak da sayılır.
+Kırkyama Yatak
+Oturma Odası
+Plaj Havlusu
+Bahçede Piknik
+Tatami Odası
+Şömineli Kulübe
+Kamp Ateşi
+Sabah Işığı
+Tembel Öğleden Sonra
+Yıldızlı Gece
+Oyuncak Kutusu
+Parlak Fikirler
+Pazar Sabahı
+Altın Saat
+Fener Işığı
+Dolu Ev
+Rüya Takım
+ayıcık
+gece lambası
+minder
+battaniye
+kitap
+fare
+çörek
+çorap
+tavşan
+terlik
+balık
+evcil taş
+yumak
+atkı
+Her kediyi battaniyeye sürükle. Herkese rahat bir yer lazım!
+Döndürmek için kediye dokun. Bir kedi taşırken başka bir parmakla dokun.
+Kitaplar ağırdır. Kimse kitap yığınında uyumaz.
+Güneş simgesi, bu kedinin güneş ışığında uyumak istediğini gösterir.
+Bulut, bu kedinin güneşi sevmediğini gösterir. Onu gölgede tut.
+Bu kedi başını yastığa koymak istiyor.
+Kalp, iki kedinin sarılmak istediğini gösterir. Birbirlerine değsinler!
+Huysuz! Bu iki kedi birbirine değmemeli.
+Bu kedi yün yumağıyla oynamak istiyor. Onu yumağın hemen yanına koy.
+Biri çorabını bırakmış! Toplamak için dokun. Bir Yardım Patisi harcar.
+Tek bir Yardım Patisi var ama iki dağınıklık. Hangisi gitsin?
+Sıcacık yatmak isteyen kediler kenara değmek istemez.
+Battaniye katlanmış! Açmak için katlı kenara dokun. Bir Yardım Patisi harcar.
+Bir Yardım Patisi: battaniyeyi aç ya da dağınıklığı topla? Yalnızca biri işe yarar.
+Bu kedi oyuncak getirmiş. Oyuncağa da bir kare lazım, ama güneşi yalnızca kedi dert eder.
+Sıcacık yatmak isteyen kedi kenardan uzak durur. Oyuncağı orada durabilir.
+Huysuz kediler birbirine değmemeli. Arada bir oyuncak olması sorun değil.
+Arkadaşlar birbirine değmeli. Oyuncağa sarılmak sayılmaz.
+Gece lambası! Kendi karesini ve çevresindeki dört kareyi aydınlatır. Bu, sıcak yer sayılır.
+Karanlığı seven kediler gece lambasından uzak durmak ister.
+Bu kedi bir yün yumağı taşıyor. Diğer tüm kediler için yumak sayılır.
+Uzun atkı iki kare kaplar. Her oyuncak gibi o da kedi sayılmaz.
+Tüm seviyeler
+{1} bölümde {0} seviye daha
+Bütün kediler ve oyuncaklar
+Reklam yok. Süre yok. Bir kez öde.
+1. bölüm ve Günün Seviyesi ücretsiz kalır.
+Hepsini aç
+Satın almayı geri yükle
+Şimdi değil
+Tüm seviyeleri aç
+Tüm seviyeler açıldı
+Teşekkürler! Bütün seviyeler açık.
+Test sürümü: mağaza bağlı değil, bu yüzden ücretsiz.
+Mağaza şu anda kullanılamıyor.
+Geri yüklenecek bir şey yok.
+İlk Şekerlemeler
+Yün ve Çoraplar
+Aç ve Eğlen
+Sıcacık Köşeler
+Hayaller
+Gece ve Gündüz
+Yardım Patileri bir dağınıklığı toplar ya da battaniyeyi açar, her seferinde bir pati. Geri almak için toplanmış bir yere ya da bir kıvrıma dokun.
+Battaniyeye geçince beni döndürmek için bana dokun!
+Beni döndürmek için bana dokun!
+Takıldın mı? Ampule dokun, bir kedi yerine zıplasın.
+Beni sevmek için parmağını üzerimde basılı tut!
+Kedilerin
+Henüz tanışmadınız
+tek beyin hücresi, o da ödünç
+karanlıktan korkar
+en güzeli, ve bunu biliyor
+bir kez bile memnun olmadı
+kızarmış ekmekten ürker
+tam bir beyefendi, saatinde şekerleme yapar
+her şeyi yüzüyle anlatır
+yuvarlak, ve bundan vazgeçmiyor
+bütün gün dans eder. bütün gece de, uykusunda.
+bebek. her şeyi yoğurur
+kürk giymiş kaos
+tek düşündüğü akşam yemeği
+bir şeyler görüyor. belki hayaletler
+beklenenden daha uzun
+hep biraz üşür
+Kedilerimin hepsi yorganın altında! #Nyatto
+Devam et
+Daha büyük yazı
+Solak
+Hakkında
+{0} tarafından bir oyun
+Yazı tipleri
+Gizlilik
+Kediler ve onları sevenler için sevgiyle yapıldı.
+Nyatto'da reklam ve izleme yoktur, hiçbir kişisel bilgi toplanmaz. İlerlemen cihazında ve kullanıyorsan kendi iCloud veya Google yedeğinde saklanır.
+Duvar kağıtları
+{0}. bölümü bitir
+Kaydet
+İyi ki doğdun!
+Bugün doğum günü: {0}!
+Bugün!
+Bayramınız mübarek olsun!
+Hayırlı Ramazanlar!
+Anı Kutusu
+Hediyeler
+Mektuplar
+{0} sana bir hediye bıraktı!
+Anı Kutuna eklendi
+{0} sana bir mektup yazdı!
+Okumak için dokun
+Sevgili dostum,
+Seni bekliyor: seviye {0}
+{0}, {1} tarafından (seviye {2})
+{0} ile üç kalp bu mektubu açar
+Papatya
+Teki kayıp çorap
+Deniz kabuğu
+Parlak düğme
+Saç kurdelesi
+Dört yapraklı yonca
+Çam kozalağı
+Yastık tüyü
+Kâğıt turna
+Deniz camı
+Yıldız çıkartma
+Eldiven
+Meşe palamudu
+Kızarmış marshmallow
+Karahindiba
+Minik fincan
+Yün ponpon
+Çilek
+Pürüzsüz çakıl
+Bilye
+Sana bir mektup yazmaya çalıştım ama harflerin ne olduğunu unuttum. Rahat yerler için teşekkürler!
+Bütün güneşli yerler için teşekkürler. Sen yanımdayken karanlık çok daha az korkutucu.
+Uyku yeri konusunda zevkin harika. Neredeyse bıyıklarım kadar harika.
+Son şekerleme kabul edilebilirdi. Bunu söylediğimi kimseye söyleme.
+Sessiz şekerlemeler için teşekkürler. Ortada hiç tost yok. Mükemmel.
+Hep dakik olduğun için teşekkürler. Saat ikideki şekerlemem harikaydı.
+Sana anlatacak o kadar çok şeyim var ki. En çok da: teşekkürler. Bir de: daha çok battaniye.
+Geniş yerler için teşekkürler. Sığdırılacak çok fazla ben var.
+Ritimli şekerlemeler için teşekkürler! Bütün gece rüyamda dans ettim.
+Teşekkür etmek için battaniyeni yoğurdum. Artık çok yumuşak.
+Bana katlandığın için teşekkürler. Bugün sadece üç şey devirdim!
+Şekerlemeler için teşekkürler. Akşam yemeği vakti mi? Akşam yemeği vakti gibi geliyor.
+Sıcacık yerler için teşekkürler. Köşedeki hayalet selam söylüyor.
+Bütün bana yer bulduğun için teşekkürler. Hâlâ geliyorum.
+Beni sıcak tuttuğun için teşekkürler. Atkım da teşekkür ediyor.
+Yavru Günleri
+Yavrular minicik: her biri tek kare. Bir yavru, annesinin hemen yanında uyumak ister.
+İki yavrunun annesi aynı olabilir. İkisini de annelerinin yanına koy.
+<b>{0}</b> bir yavru ve annesinin hemen yanında uyumak istiyor: <b>{1}</b>.
+Senin Kedin
+Kedine bir ad ver
+Bir görünüm seç
+Sonra
+Tanış: {0}!
+sana ait bir kedi
+Kendi kedini yap
+Ev Kuralları
+Karton kutular! Kutudaki bir kedi tamamen içine sığmalı. Sığıyorsa oturur.
+Bir sıcak su torbası! Tamamı tek bir kedinin: kediler paylaşmaz.
+Gelgit havlunun üstünü ıslattı. Hiçbir kedi başını ıslak bir kareye koymaz.
+Esinti örtünün köşelerini kaldırıyor. Bir köşeyi ancak büyük bir kedi (beş kare) bastırabilir.
+Yan yana iki futon. Hiçbir kedi aralarındaki boşluğun üstüne yatmaz.
+Ateşin yanındaki kareler sıcacık. Bazı kediler bayılır, bazılarına fazla sıcak gelir.
+Kamp ateşinden kıvılcımlar uçuşuyor. Hiçbir kedi kuyruğunu kıvılcımlı bir kareye bırakmaz.
+<b>{0}</b> bir kutuda uyumak istiyor. Sığıyorsa oturur!
+<b>{0}</b> ateşi çok sever, şöminenin yanında sıcak bir kare istiyor.
+<b>{0}</b> ateşi fazla sıcak buluyor, sıcak karelerden uzak duruyor.
+Kutudaki kedi kutuya tamamen sığmalı.
+Hiçbir kedi futonların arasındaki boşluğun üstüne yatmaz.
+Sıcak su torbasının tamamı tek bir kedinin. Kediler paylaşmaz!
+Hiçbir kedi başının ıslanmasını istemez!
+Kuyruklar kıvılcımlardan uzak!
+Rüzgârlı bir köşeyi ancak büyük bir kedi (beş kare) bastırabilir.
+Kedi Yığını
+Kedi yığını! Yavrular büyük bir kedinin sırtında uyur, asla örtünün üstünde değil. Yavruyu annesinin üstüne bırak.
+Her sırta bir yavru. Her yavru kendi annesini ister.
+Sırttaki yavru, altındaki karenin güneşini ya da gölgesini yine de hisseder.
+<b>{0}</b> bir yavru ve annesi <b>{1}</b> üstünde uyumak istiyor.
+<b>{0}</b>, <b>{1}</b> üstünde uyumak istiyor.
+<b>{0}</b>, <b>{1}</b> sırtında uyusun istiyor.
+<b>{0}</b>, <b>{1}</b> üstünde uyumaz.
+<b>{0}</b>, <b>{1}</b> sırtında uyusun istemiyor.
+{0} büyük bir kedinin sırtında uyur, örtünün üstünde değil.
+Bir yavru tek bir kedinin üstüne yatar.
+Her sırta bir yavru!
+Kedi Yarışması
+Yarışmaya katıl
+Tekrar katıl
+{0} kedi
+Yeni yarışma yarın açılıyor.
+Yeni yarışma {0} gün sonra açılıyor.
+Rozetlerin: {0}
+İlk rozetin için bu haftanın yarışmasını kazan!
+Koleksiyonun için bir rozet!
+Yarışmanın en iyisi!
+Mavi kurdele!
+Pembe kurdele!
+Rozet kazanıldı!
+Her pazartesi yeni bir Kedi Yarışması açılıyor.
+Şekerleme Stüdyosu
+Yer
+Zaman
+Sabah
+Öğleden sonra
+Gün batımı
+Gece
+Kediler: {0}
+Uyku vakti!
+Sahneyi değiştir
+Stüdyodan çık
+Burada dilek yok: kedileri istediğin gibi yatır.
+Daha fazla kedi sığmaz!
+En az bir kedi seç!
+Kedi Evi
+Sevmek için bir kediye basılı tut.
+Dekore et
+Yıldızların: {0}
+Daha fazla mobilya açmak için daha fazla yıldız kazan.
+Gereken yıldız: {0}
+Kedi Yatağı
+Koltuk
+Deve Tabanı
+Kitap Yığını
+Puf
+Kâğıt Fener
+Bonsai
+Oyuncak Ayı
+Şömine
+Piknik Sepeti
+Şezlong
+Küçük Çadır

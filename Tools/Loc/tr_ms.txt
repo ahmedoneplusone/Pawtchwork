@@ -1,0 +1,311 @@
+Main
+Tahap Harian
+teka-teki kucing tidur yang selesa
+Tetapan
+Muzik
+Bunyi
+Getaran
+Bulu gebu
+Kucing tenang
+Bahasa
+Padam kemajuan
+Ketik sekali lagi untuk sahkan
+Kemajuan dipadam
+Selesai
+Jeda
+Sambung
+Mula semula
+Semua tahap
+Perjalanan anda
+Kembali
+Main tahap hari ini
+Main lagi
+Tahap bulan ini: {0}
+Tahap seterusnya
+Tahap
+Lagi
+Purrfek!
+Selesa!
+Semua selesai!
+Semua dapat tempat yang sempurna.
+Kesemua {0} kucing berdengkur gembira.
+Tidur siang berjaya!
+Tak boleh lebih selesa lagi.
+Anda menyelimutkan semua kucing di semua tahap.\nTerima kasih kerana bermain!
+Banyak lagi tahap menanti anda!
+Tahap hari ini selesai. Datang lagi esok untuk yang baharu!
+Selesaikan tanpa petunjuk untuk bintang kedua.
+Bintang ketiga:
+Letak setiap kucing sekali sahaja.
+Tapak Bantuan: {0}
+Tahap {0}
+Gembira!
+Selesaikan tahap sebelumnya dahulu!
+Ada kucing sedang tidur di situ.
+Alihkan kucing dari lipatan dahulu.
+Tapak Bantuan sudah habis. Ketik tempat yang dikemas atau lipatan untuk mengambilnya semula.
+Tiada apa untuk dikemas di sini.
+<b>{0}</b> mahu tidur dalam sinar matahari yang hangat.
+<b>{0}</b> mahu tidur dalam cahaya lampu yang hangat.
+<b>{0}</b> mahu tidur dalam kehangatan cahaya api.
+<b>{0}</b> tidak mahu terkena matahari.
+<b>{0}</b> mahu tidur dalam gelap, jauh dari cahaya.
+<b>{0}</b> mahu meletakkan kepala di atas bantal.
+<b>{0}</b> mahu berbaring rapat di sebelah <b>{1}</b>.
+<b>{0}</b> sedang merajuk. Jauhkan <b>{1}</b>!
+<b>{0}</b> mahu berbaring betul-betul di sebelah bebola benang.
+<b>{0}</b> mahu selesa di tengah, jauh dari tepi.
+Mainannya ({0}) boleh berada di mana-mana.
+Mainannya ({0}) tidak kisah tentang cahaya.
+Mainannya ({0}) boleh berada di tepi.
+Mainannya ({0}) tidak dikira.
+Memeluk mainan tidak dikira.
+Mainan di tengah-tengah tidak mengapa.
+Cahaya lampu tidur juga dikira.
+Jauhi juga cahaya lampu tidur.
+Bebola benang yang dibawa kucing lain juga dikira.
+Katil Tampal
+Ruang Tamu
+Tuala Pantai
+Berkelah di Taman
+Bilik Tatami
+Kabin Pendiangan
+Unggun Api
+Cahaya Pagi
+Petang yang Malas
+Malam Berbintang
+Kotak Mainan
+Idea Cemerlang
+Pagi Ahad
+Waktu Keemasan
+Cahaya Tanglung
+Rumah Penuh
+Pasukan Impian
+anak patung beruang
+lampu tidur
+kusyen
+selimut kesayangan
+buku
+tikus
+donat
+stoking
+arnab
+selipar
+ikan
+batu peliharaan
+bebola benang
+selendang
+Seret setiap kucing ke atas selimut. Semua perlukan tempat yang selesa!
+Ketik kucing untuk memusingkannya. Semasa membawa kucing, ketik dengan jari lain.
+Buku itu berat. Tiada siapa tidur di atas timbunan buku.
+Ikon matahari bermaksud kucing ini mahu tidur dalam sinar matahari.
+Awan bermaksud kucing ini benci matahari. Letak di tempat teduh.
+Kucing ini mahu meletakkan kepala di atas bantal.
+Hati bermaksud dua kucing mahu berpelukan. Biar mereka bersentuhan!
+Merajuk! Dua kucing ini tidak boleh bersentuhan.
+Kucing ini mahu bermain bebola benang. Letak betul-betul di sebelahnya.
+Ada orang tertinggal stoking! Ketik untuk mengemas. Ia guna satu Tapak Bantuan.
+Hanya satu Tapak Bantuan, tetapi dua sepah. Yang mana patut dikemas?
+Kucing yang mahu selesa tidak mahu menyentuh tepi.
+Selimut ini terlipat! Ketik tepi lipatan untuk membukanya. Ia guna satu Tapak Bantuan.
+Satu Tapak Bantuan: buka lipatan, atau kemas sepah? Hanya satu cara berjaya.
+Kucing ini membawa mainan. Mainan juga perlukan satu petak, tetapi hanya kucing yang kisah tentang matahari.
+Kucing yang mahu selesa menjauhi tepi. Mainannya boleh berada di situ.
+Kucing yang merajuk tidak boleh bersentuhan. Mainan di tengah-tengah tidak mengapa.
+Kawan mesti bersentuhan. Memeluk mainan tidak dikira.
+Lampu tidur! Ia menerangi petaknya dan empat petak di sekelilingnya. Itu dikira sebagai tempat hangat.
+Kucing yang suka gelap mahu jauh dari lampu tidur.
+Kucing ini membawa bebola benang. Ia dikira sebagai benang untuk semua kucing lain.
+Selendang panjang perlukan dua petak. Seperti semua mainan, ia tidak dikira sebagai kucing.
+Semua tahap
+{0} lagi tahap dalam {1} bab
+Semua kucing dan mainan
+Tiada iklan. Tiada pemasa. Bayar sekali.
+Bab 1 dan Tahap Harian kekal percuma.
+Buka semuanya
+Pulihkan pembelian
+Bukan sekarang
+Buka semua tahap
+Semua tahap dibuka
+Terima kasih! Semua tahap sudah dibuka.
+Versi ujian: tiada kedai disambungkan, jadi ini percuma.
+Kedai tidak tersedia sekarang.
+Tiada apa untuk dipulihkan.
+Tidur Pertama
+Benang dan Stoking
+Buka Lipatan
+Sudut Selesa
+Angan-angan
+Siang dan Malam
+Tapak Bantuan mengemas sepah atau membuka lipatan selimut, satu tapak setiap kali. Ketik tempat yang dikemas atau lipatan untuk mengambilnya semula.
+Bila saya di atas selimut, ketik saya untuk memusingkan saya!
+Ketik saya untuk memusingkan saya!
+Buntu? Ketik mentol dan seekor kucing melompat ke tempatnya.
+Tekan dan tahan saya untuk membelai saya!
+Kucing anda
+Belum berjumpa
+satu sel otak, itu pun pinjam
+takut gelap
+paling cantik, dan dia tahu
+tak pernah sekali pun gembira
+terkejut dengan roti bakar
+seorang budiman, tidur ikut jadual
+semuanya jelas pada wajahnya
+bulat, dan bangga begitu
+menari sepanjang hari. dan sepanjang malam, dalam tidur.
+si bayi. menguli semuanya
+huru-hara berbulu
+asyik fikir pasal makan malam
+nampak sesuatu. mungkin hantu
+lebih panjang daripada jangkaan
+sentiasa rasa sejuk sikit
+Semua kucing saya sudah tidur lena! #Nyatto
+Teruskan
+Teks lebih besar
+Kidal
+Perihal
+Permainan oleh {0}
+Fon
+Privasi
+Dibuat dengan kasih sayang untuk kucing dan orang yang menyayangi mereka.
+Nyatto tiada iklan dan tiada penjejakan, dan tidak mengumpul sebarang maklumat peribadi. Kemajuan anda disimpan pada peranti anda dan, jika anda menggunakannya, dalam sandaran iCloud atau Google anda sendiri.
+Kertas dinding
+Habiskan bab {0}
+Simpan
+Selamat hari jadi!
+Hari ini hari jadi {0}!
+Hari ini!
+Selamat Hari Raya!
+Salam Ramadan!
+Kotak Kenangan
+Hadiah
+Surat
+Hadiah daripada {0}!
+Disimpan dalam Kotak Kenangan anda
+Surat daripada {0}!
+Ketik untuk baca
+Sahabatku,
+Menanti anda di tahap {0}
+{0}, daripada {1} (tahap {2})
+Tiga hati dengan {0} membuka surat ini
+Bunga daisi
+Stoking sebelah
+Kulit kerang
+Butang berkilat
+Reben rambut
+Semanggi empat daun
+Buah pain
+Bulu bantal
+Burung bangau kertas
+Kaca laut
+Pelekat bintang
+Sarung tangan
+Buah ek
+Marshmallow bakar
+Dandelion
+Cawan kecil
+Pompom bulu
+Strawberi
+Batu licin
+Guli
+Aku cuba menulis surat untukmu, tapi aku terlupa apa itu huruf. Terima kasih atas tempat yang selesa!
+Terima kasih atas semua tempat yang bermentari. Gelap tidak begitu menakutkan bila kau ada.
+Citarasamu tentang tempat tidur memang hebat. Hampir sehebat misaiku.
+Tidur yang terakhir itu boleh tahan. Jangan beritahu sesiapa aku cakap begitu.
+Terima kasih atas tidur yang tenang. Tiada roti bakar langsung. Sempurna.
+Terima kasih kerana sentiasa menepati masa. Tidurku pukul dua sungguh indah.
+Banyak sangat aku nak cerita. Paling utama: terima kasih. Lagi satu: tambah selimut.
+Terima kasih atas tempat yang luas. Banyak bahagian aku yang perlu muat.
+Terima kasih atas tidur yang penuh rentak! Aku menari dalam mimpi sepanjang malam.
+Aku menguli selimutmu tanda terima kasih. Sekarang ia sangat lembut.
+Terima kasih kerana bersabar denganku. Hari ini aku cuma jatuhkan tiga barang!
+Terima kasih atas tidurnya. Dah waktu makan malam ke? Rasa macam waktu makan malam.
+Terima kasih atas tempat yang selesa. Hantu di sudut itu kirim salam.
+Terima kasih kerana memberi ruang untuk seluruh badanku. Aku masih sedang tiba.
+Terima kasih kerana memastikan aku hangat. Selendangku pun berterima kasih.
+Hari Anak Kucing
+Anak kucing sangat kecil: satu petak seekor. Anak kucing mahu tidur betul-betul di sebelah ibunya.
+Dua anak kucing boleh ada ibu yang sama. Letakkan kedua-duanya di sebelah ibu.
+<b>{0}</b> ialah anak kucing dan mahu tidur betul-betul di sebelah ibunya, <b>{1}</b>.
+Kucing Anda
+Namakan kucing anda
+Pilih rupanya
+Nanti
+Kenali {0}!
+kucing anda sendiri
+Cipta kucing anda sendiri
+Peraturan Rumah
+Kotak kadbod! Kucing dalam kotak mesti muat sepenuhnya di dalamnya. Kalau muat, ia duduk.
+Botol air panas! Seekor kucing dapat semuanya: kucing tak berkongsi.
+Air pasang membasahkan bahagian atas tuala. Tiada kucing meletakkan kepalanya di petak basah.
+Angin mengangkat bucu-bucu tikar. Hanya kucing besar (lima petak) boleh menahan bucu.
+Dua futon bersebelahan. Tiada kucing berbaring merentasi celah di antaranya.
+Petak berhampiran api terasa hangat. Ada kucing suka, ada yang rasa terlalu panas.
+Percikan api berterbangan dari unggun api. Tiada kucing membiarkan ekornya di petak berpercikan.
+<b>{0}</b> mahu tidur dalam kotak. Kalau muat, ia duduk!
+<b>{0}</b> suka api dan mahu petak hangat berhampiran pendiang.
+<b>{0}</b> rasa api terlalu panas dan menjauhi petak hangat.
+Kucing dalam kotak mesti muat di dalamnya.
+Tiada kucing berbaring merentasi celah antara futon.
+Seekor kucing dapat seluruh botol air panas. Kucing tak berkongsi!
+Tiada kucing mahu kepalanya basah!
+Jauhkan ekor daripada percikan api!
+Hanya kucing besar (lima petak) boleh menahan bucu berangin.
+Timbunan Kucing
+Timbunan kucing! Anak kucing tidur di belakang kucing besar, bukan di atas selimut. Letakkan anak kucing di atas ibunya.
+Seekor anak kucing setiap belakang. Setiap anak kucing mahu ibunya sendiri.
+Anak kucing di atas belakang masih rasa cahaya matahari atau teduh petak di bawahnya.
+<b>{0}</b> anak kucing dan mahu tidur di atas ibunya, <b>{1}</b>.
+<b>{0}</b> mahu tidur di atas <b>{1}</b>.
+<b>{0}</b> mahu <b>{1}</b> tidur di belakangnya.
+<b>{0}</b> tak mahu tidur di atas <b>{1}</b>.
+<b>{0}</b> tak benarkan <b>{1}</b> tidur di belakangnya.
+{0} tidur di belakang kucing besar, bukan di atas selimut.
+Anak kucing berbaring di atas seekor kucing sahaja.
+Seekor anak kucing setiap belakang!
+Pertandingan Kucing
+Sertai pertandingan
+Sertai semula
+{0} ekor kucing
+Pertandingan baharu dibuka esok.
+Pertandingan baharu dibuka dalam {0} hari.
+Roset anda: {0}
+Menangi pertandingan minggu ini untuk roset pertama anda!
+Satu roset untuk koleksi anda!
+Terbaik dalam Pertandingan!
+Reben biru!
+Reben merah jambu!
+Roset dimenangi!
+Pertandingan Kucing baharu dibuka setiap Isnin.
+Studio Tidur
+Tempat
+Masa
+Pagi
+Petang
+Senja
+Malam
+Kucing: {0}
+Masa tidur!
+Tukar suasana
+Keluar studio
+Tiada hajat di sini: baringkan kucing sesuka hati anda.
+Tiada ruang untuk kucing lagi!
+Pilih sekurang-kurangnya seekor kucing!
+Rumah Kucing
+Tekan dan tahan kucing untuk membelainya.
+Hias
+Bintang anda: {0}
+Kumpul lebih banyak bintang untuk membuka lebih banyak perabot.
+Bintang diperlukan: {0}
+Katil Kucing
+Kerusi Empuk
+Monstera
+Timbunan Buku
+Pouf
+Lampu Kertas
+Bonsai
+Anak Patung Beruang
+Pendiang
+Bakul Berkelah
+Kerusi Pantai
+Khemah Kecil

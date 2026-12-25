@@ -1,0 +1,311 @@
+Graj
+Poziom dnia
+przytulna łamigłówka o kocich drzemkach
+Ustawienia
+Muzyka
+Dźwięki
+Wibracje
+Puszyste futerko
+Spokojne koty
+Język
+Wyzeruj postępy
+Dotknij ponownie, aby potwierdzić
+Postępy usunięte
+Gotowe
+Pauza
+Wznów
+Zacznij od nowa
+Wszystkie poziomy
+Twoja podróż
+Wstecz
+Zagraj w dzisiejszy poziom
+Zagraj ponownie
+Poziomy w tym miesiącu: {0}
+Następny poziom
+Poziomy
+Jeszcze raz
+Mrrrfekcyjnie!
+Przytulnie!
+Wszystko gotowe!
+Każdy znalazł idealne miejsce.
+Wszystkie koty ({0}) chrapią szczęśliwe.
+Drzemka zaliczona!
+Przytulniej się nie da.
+Otuliłeś każdego kota na każdym poziomie.\nDziękujemy za grę!
+Czekają na ciebie kolejne poziomy!
+Dzisiejszy poziom ukończony. Wróć jutro po nowy!
+Rozwiąż bez podpowiedzi, by zdobyć drugą gwiazdkę.
+Trzecia gwiazdka:
+Połóż każdego kota tylko raz.
+Pomocne Łapki: {0}
+Poziom {0}
+Szczęśliwy!
+Najpierw ukończ poprzedni poziom!
+Tam już śpi kot.
+Najpierw zabierz koty z zakładki.
+Brak Pomocnych Łapek. Dotknij posprzątanego miejsca lub zakładki, aby jedną odzyskać.
+Tu nie ma czego sprzątać.
+<b>{0}</b> chce spać w ciepłym promieniu słońca.
+<b>{0}</b> chce spać w ciepłym świetle lampy.
+<b>{0}</b> chce spać w cieple ognia.
+<b>{0}</b> nie chce leżeć na słońcu.
+<b>{0}</b> chce spać w ciemności, z dala od światła.
+<b>{0}</b> chce położyć głowę na poduszce.
+<b>{0}</b> chce się przytulić do: <b>{1}</b>.
+<b>{0}</b> ma zły humor. Trzymaj z daleka: <b>{1}</b>!
+<b>{0}</b> chce leżeć tuż obok kłębka wełny.
+<b>{0}</b> chce leżeć wygodnie, z dala od brzegu.
+Zabawka ({0}) może leżeć gdziekolwiek.
+Zabawce ({0}) światło nie przeszkadza.
+Zabawka ({0}) może leżeć na brzegu.
+Zabawka ({0}) się nie liczy.
+Przytulanie zabawki się nie liczy.
+Zabawka pomiędzy nie przeszkadza.
+Blask lampki nocnej też się liczy.
+Trzymaj się też z dala od blasku lampki nocnej.
+Kłębek niesiony przez innego kota też się liczy.
+Łóżko z łatek
+Salon
+Ręcznik plażowy
+Piknik w ogrodzie
+Pokój z tatami
+Chata z kominkiem
+Ognisko
+Poranne światło
+Leniwe popołudnie
+Gwiaździsta noc
+Pudło z zabawkami
+Jasne pomysły
+Niedzielny poranek
+Złota godzina
+Blask latarni
+Pełna chata
+Drużyna marzeń
+miś
+lampka nocna
+poduszka
+kocyk
+książka
+myszka
+pączek
+skarpetka
+króliczek
+kapeć
+rybka
+kamyk-pupil
+kłębek
+szalik
+Przeciągnij każdego kota na kocyk. Każdy potrzebuje przytulnego miejsca!
+Dotknij kota, by go obrócić. Niosąc kota, dotknij drugim palcem.
+Książki są ciężkie. Nikt nie śpi na stosie książek.
+Słońce oznacza, że ten kot chce spać w promieniu słońca.
+Chmurka oznacza, że ten kot nie lubi słońca. Trzymaj go w cieniu.
+Ten kot chce położyć głowę na poduszce.
+Serce oznacza, że dwa koty chcą się przytulić. Niech się stykają!
+Naburmuszone! Te dwa koty nie mogą się stykać.
+Ten kot chce się bawić kłębkiem wełny. Połóż go tuż obok.
+Ktoś zostawił skarpetkę! Dotknij jej, by posprzątać. Kosztuje to jedną Pomocną Łapkę.
+Tylko jedna Pomocna Łapka, a bałaganu dwa. Który sprzątnąć?
+Koty, które lubią ciepło, nie chcą dotykać brzegu.
+Kocyk jest złożony! Dotknij złożonego brzegu, by go rozłożyć. Kosztuje to jedną Pomocną Łapkę.
+Jedna Pomocna Łapka: rozłożyć kocyk czy posprzątać? Działa tylko jeden sposób.
+Ten kot przyniósł zabawkę. Zabawka też zajmuje pole, ale słońce obchodzi tylko kota.
+Kot, który lubi ciepło, trzyma się z dala od brzegu. Jego zabawka może tam leżeć.
+Naburmuszone koty nie mogą się stykać. Zabawka pomiędzy nie przeszkadza.
+Przyjaciele muszą się stykać. Przytulanie zabawki się nie liczy.
+Lampka nocna! Oświetla swoje pole i cztery wokół. To liczy się jako ciepłe miejsce.
+Koty, które lubią ciemność, chcą być z dala od lampki nocnej.
+Ten kot niesie kłębek wełny. Liczy się on jako kłębek dla wszystkich innych kotów.
+Długi szalik zajmuje dwa pola. Jak każda zabawka, nie liczy się jako kot.
+Wszystkie poziomy
+Jeszcze {0} poziomów w {1} rozdziałach
+Wszystkie koty i zabawki
+Bez reklam. Bez limitu czasu. Płacisz raz.
+Rozdział 1 i Poziom dnia pozostają darmowe.
+Odblokuj wszystko
+Przywróć zakup
+Nie teraz
+Odblokuj wszystkie poziomy
+Wszystkie poziomy odblokowane
+Dziękujemy! Wszystkie poziomy są otwarte.
+Wersja testowa: sklep nie jest podłączony, więc to nic nie kosztuje.
+Sklep jest teraz niedostępny.
+Nie ma czego przywracać.
+Pierwsze drzemki
+Włóczka i skarpetki
+Rozłóż i baw się
+Przytulne kąciki
+Marzenia
+Dzień i noc
+Pomocne Łapki sprzątają bałagan albo rozkładają kocyk, po jednej łapce. Dotknij posprzątanego miejsca lub zakładki, aby ją odzyskać.
+Kiedy będę na kocyku, dotknij mnie, by mnie obrócić!
+Dotknij mnie, by mnie obrócić!
+Utknąłeś? Dotknij żarówki, a kot wskoczy na swoje miejsce.
+Przytrzymaj na mnie palec, żeby mnie pogłaskać!
+Twoje koty
+Jeszcze nie poznany
+jedna szara komórka, i to pożyczona
+boi się ciemności
+najładniejsza i dobrze o tym wie
+jeszcze nigdy nie był zadowolony
+boi się tostów
+dżentelmen, drzemie zgodnie z planem
+wszystko mówi jej mina
+okrągły i całkowicie oddany sprawie
+tańczy cały dzień. i całą noc, przez sen.
+maluch. ugniata wszystko
+chaos w futerku
+myśli tylko o kolacji
+widzi różne rzeczy. może duchy
+dłuższy, niż się wydaje
+zawsze troszkę zmarznięta
+Moje koty są już otulone! #Nyatto
+Kontynuuj
+Większy tekst
+Dla leworęcznych
+O grze
+Gra od {0}
+Czcionki
+Prywatność
+Zrobione z miłością dla kotów i ludzi, którzy je kochają.
+Nyatto nie ma reklam ani śledzenia i nie zbiera żadnych danych osobowych. Twoje postępy są zapisywane na urządzeniu oraz, jeśli z nich korzystasz, w Twojej własnej kopii iCloud lub Google.
+Tapety
+Ukończ rozdział {0}
+Zapisz
+Wszystkiego najlepszego!
+Dziś {0} ma urodziny!
+Dziś!
+Eid Mubarak!
+Ramadan Kareem!
+Pudełko wspomnień
+Prezenty
+Listy
+Prezent od {0}!
+Dodano do pudełka wspomnień
+List od {0}!
+Dotknij, by przeczytać
+Drogi przyjacielu,
+Czeka na ciebie w poziomie {0}
+{0} – od {1} (poziom {2})
+Trzy serduszka przyjaźni z kotem {0} otworzą ten list
+Stokrotka
+Samotna skarpetka
+Muszelka
+Błyszczący guzik
+Wstążka do włosów
+Czterolistna koniczyna
+Szyszka
+Piórko z poduszki
+Papierowy żuraw
+Szkiełko morskie
+Naklejka z gwiazdką
+Rękawiczka
+Żołądź
+Przypieczona pianka
+Dmuchawiec
+Filiżaneczka
+Wełniany pompon
+Truskawka
+Gładki kamyk
+Szklana kulka
+Próbowałem napisać do ciebie list, ale zapomniałem, co to są litery. Dzięki za wygodne miejsca!
+Dziękuję za wszystkie słoneczne miejsca. Ciemność jest o wiele mniej straszna, kiedy jesteś obok.
+Masz doskonały gust, jeśli chodzi o miejsca na drzemkę. Prawie tak doskonały jak moje wąsy.
+Ostatnia drzemka była do przyjęcia. Nie mów nikomu, że to powiedziałam.
+Dziękuję za spokojne drzemki. Nigdzie ani jednego tosta. Idealnie.
+Dziękuję, że zawsze jesteś punktualnie. Moja drzemka o czternastej była wyborna.
+Mam ci tyle do powiedzenia. Przede wszystkim: dziękuję. A poza tym: więcej kocyków.
+Dziękuję za przestronne miejsca. Jest mnie sporo do zmieszczenia.
+Dzięki za rytmiczne drzemki! Tańczyłem w snach całą noc.
+Ugniotłem twój kocyk, żeby podziękować. Teraz jest bardzo mięciutki.
+Dzięki, że ze mną wytrzymujesz. Dziś zrzuciłam tylko trzy rzeczy!
+Dzięki za drzemki. Czy to już pora kolacji? Wygląda na porę kolacji.
+Dziękuję za przytulne miejsca. Duch z kąta cię pozdrawia.
+Dziękuję, że znalazłeś miejsce dla całego mnie. Wciąż jeszcze docieram.
+Dziękuję, że mnie ogrzewasz. Mój szalik też ci dziękuje.
+Kocięce dni
+Kocięta są malutkie: każde zajmuje jedno pole. Kocię chce spać tuż obok swojej mamy.
+Dwa kocięta mogą mieć tę samą mamę. Połóż je obydwa obok niej.
+<b>{0}</b> to kocię i chce spać tuż obok swojej mamy: <b>{1}</b>.
+Twój kot
+Nazwij swojego kota
+Wybierz wygląd
+Później
+Poznaj: {0}!
+twój własny kot
+Stwórz własnego kota
+Zasady domu
+Kartony! Kot w pudełku musi się w nim cały zmieścić. Jak się zmieści, to siedzi.
+Termofor! Jeden kot dostaje go całego: koty się nie dzielą.
+Przypływ zmoczył górę ręcznika. Żaden kot nie kładzie głowy na mokrym polu.
+Wiatr podnosi rogi koca. Tylko duży kot (pięć pól) przytrzyma róg.
+Dwa futony obok siebie. Żaden kot nie leży w poprzek szczeliny między nimi.
+Pola przy ogniu są ciepłe. Niektóre koty je uwielbiają, innym jest za gorąco.
+Z ogniska lecą iskry. Żaden kot nie zostawia ogona na iskrzącym polu.
+<b>{0}</b> chce się zdrzemnąć w pudełku. Jak się zmieści, to siedzi!
+<b>{0}</b> kocha ogień i chce ciepłe pole przy kominku.
+Dla <b>{0}</b> ogień jest za gorący, więc trzyma się z dala od ciepłych pól.
+Kot w pudełku musi się w nim zmieścić.
+Żaden kot nie leży w poprzek szczeliny między futonami.
+Jeden kot dostaje cały termofor. Koty się nie dzielą!
+Żaden kot nie chce mieć mokrej głowy!
+Ogony z dala od iskier!
+Tylko duży kot (pięć pól) przytrzyma wietrzny róg.
+Kocie stosy
+Kocie stosy! Kocięta śpią na grzbiecie dużego kota, nigdy na kocu. Połóż kociaka na mamie.
+Jeden kociak na grzbiet. Każdy kociak chce swoją mamę.
+Kociak na grzbiecie wciąż czuje słońce albo cień pola pod spodem.
+<b>{0}</b> to kociak i chce spać na swojej mamie, <b>{1}</b>.
+<b>{0}</b> chce spać na <b>{1}</b>.
+<b>{0}</b> chce, żeby <b>{1}</b> spał na jego grzbiecie.
+<b>{0}</b> nie będzie spać na <b>{1}</b>.
+<b>{0}</b> nie pozwoli <b>{1}</b> spać na swoim grzbiecie.
+{0} śpi na grzbiecie dużego kota, nie na kocu.
+Kociak leży tylko na jednym kocie.
+Jeden kociak na grzbiet!
+Wystawa kotów
+Weź udział
+Zagraj ponownie
+Kotów: {0}
+Nowa wystawa rusza jutro.
+Nowa wystawa rusza za {0} dni.
+Twoje rozety: {0}
+Wygraj wystawę tego tygodnia, aby zdobyć pierwszą rozetę!
+Rozeta do twojej kolekcji!
+Najlepszy na wystawie!
+Niebieska wstęga!
+Różowa wstęga!
+Rozeta zdobyta!
+Nowa wystawa kotów rusza w każdy poniedziałek.
+Studio drzemek
+Miejsce
+Pora dnia
+Rano
+Popołudnie
+Zachód słońca
+Noc
+Koty: {0}
+Czas na drzemkę!
+Zmień scenę
+Wyjdź ze studia
+Tu nie ma życzeń: ułóż koty, jak chcesz.
+Nie zmieści się więcej kotów!
+Wybierz co najmniej jednego kota!
+Koci dom
+Przytrzymaj kota, aby go pogłaskać.
+Urządzaj
+Twoje gwiazdki: {0}
+Zdobywaj gwiazdki, aby odblokować więcej mebli.
+Potrzebne gwiazdki: {0}
+Legowisko
+Fotel
+Monstera
+Stos książek
+Pufa
+Papierowa lampa
+Bonsai
+Miś pluszowy
+Kominek
+Kosz piknikowy
+Leżak
+Namiocik

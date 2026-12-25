@@ -16,6 +16,7 @@ namespace Pawtchwork
         public static void Medium() => Fire(1);
         public static void Heavy() => Fire(2);
         public static void Success() => Fire(3);
+        public static void Purr() => Fire(4);         // a very soft tick, fired on every beat while a cat is petted
 
         static void Fire(int style)
         {
@@ -28,6 +29,7 @@ namespace Pawtchwork
                 case 0: AndroidVibrate(12, 70); break;
                 case 1: AndroidVibrate(20, 140); break;
                 case 2: AndroidVibrate(35, 255); break;
+                case 4: AndroidVibrate(6, 45); break;
                 default: AndroidVibrate(28, 180); break;
             }
 #endif

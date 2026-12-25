@@ -1,0 +1,21 @@
+quilt-ish keys: 66=Patchwork Bed
+es bom=False crlf=False n=140 | 18: Todos los niveles | 19: Tu Meowsaic | 67: Cama de retales
+pt bom=False crlf=False n=140 | 18: Todos os níveis | 19: Seu Meowsaic | 67: Cama de retalhos
+fr bom=False crlf=False n=140 | 18: Tous les niveaux | 19: Votre Meowsaic | 67: Lit en patchwork
+de bom=False crlf=False n=140 | 18: Alle Level | 19: Dein Meowsaic | 67: Flickenbett
+it bom=False crlf=False n=140 | 18: Tutti i livelli | 19: Il tuo Meowsaic | 67: Letto patchwork
+id bom=False crlf=False n=140 | 18: Semua level | 19: Meowsaic-mu | 67: Kasur Perca
+ms bom=False crlf=False n=140 | 18: Semua tahap | 19: Meowsaic anda | 67: Katil Tampal
+tr bom=False crlf=False n=140 | 18: Tüm seviyeler | 19: Senin Meowsaic'in | 67: Kırkyama Yatak
+pl bom=False crlf=False n=140 | 18: Wszystkie poziomy | 19: Twój Meowsaic | 67: Łóżko z łatek
+ru bom=False crlf=False n=140 | 18: Все уровни | 19: Ваш Meowsaic | 67: Лоскутная кровать
+vi bom=False crlf=False n=140 | 18: Tất cả các màn | 19: Meowsaic của bạn | 67: Giường chăn chắp vá
+zh-Hans bom=False crlf=False n=140 | 18: 全部关卡 | 19: 你的 Meowsaic | 67: 拼布床
+zh-Hant bom=False crlf=False n=140 | 18: 全部關卡 | 19: 你的 Meowsaic | 67: 拼布床
+ja bom=False crlf=False n=140 | 18: ステージ一覧 | 19: あなたの Meowsaic | 67: パッチワークのベッド
+ko bom=False crlf=False n=140 | 18: 모든 레벨 | 19: 나의 Meowsaic | 67: 조각보 침대
+ar bom=False crlf=False n=140 | 18: كل المراحل | 19: لوحتك Meowsaic | 67: سرير الرقع
+ur bom=False crlf=False n=140 | 18: تمام لیولز | 19: آپ کا Meowsaic | 67: پیوند والا بستر
+hi bom=False crlf=False n=140 | 18: सभी लेवल | 19: आपका Meowsaic | 67: पैचवर्क बिस्तर
+bn bom=False crlf=False n=140 | 18: সব লেভেল | 19: আপনার Meowsaic | 67: তালি দেওয়া বিছানা
+th bom=False crlf=False n=140 | 18: ด่านทั้งหมด | 19: Meowsaic ของคุณ | 67: เตียงผ้าปะติด

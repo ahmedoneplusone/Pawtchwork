@@ -1,0 +1,146 @@
+[1] Daily Level
+[36] Solve it without hints for a second star.
+[39] Helping Paws: {0}
+[41] Happy!
+[97] Drag each cat onto the blanket. Everyone needs a cozy spot!
+[98] Tap a cat to turn it around. While carrying one, tap with another finger.
+== es
+  [1] Nivel del día
+  [36] Resuélvela sin pistas para ganar la segunda estrella.
+  [39] Patitas de ayuda: {0}
+  [41] ¡Feliz!
+  [97] Arrastra cada gato a la manta. ¡Todos necesitan un sitio acogedor!
+  [98] Toca un gato para girarlo. Mientras llevas uno, toca con otro dedo.
+== pt
+  [1] Nível do dia
+  [36] Resolva sem dicas para ganhar a segunda estrela.
+  [39] Patinhas de ajuda: {0}
+  [41] Feliz!
+  [97] Arraste cada gato para a manta. Todo mundo precisa de um cantinho aconchegante!
+  [98] Toque em um gato para girá-lo. Enquanto carrega um, toque com outro dedo.
+== fr
+  [1] Niveau du jour
+  [36] Réussissez sans indice pour une deuxième étoile.
+  [39] Coups de patte : {0}
+  [41] Content !
+  [97] Faites glisser chaque chat sur la couverture. Chacun veut un coin douillet !
+  [98] Touchez un chat pour le tourner. Quand vous en portez un, touchez avec un autre doigt.
+== de
+  [1] Tageslevel
+  [36] Löse sie ohne Tipps für einen zweiten Stern.
+  [39] Helfende Pfoten: {0}
+  [41] Glücklich!
+  [97] Ziehe jede Katze auf die Decke. Jede braucht ein gemütliches Plätzchen!
+  [98] Tippe auf eine Katze, um sie zu drehen. Trägst du eine, tippe mit einem anderen Finger.
+== it
+  [1] Livello del giorno
+  [36] Risolvila senza aiuti per la seconda stella.
+  [39] Zampe d'aiuto: {0}
+  [41] Felice!
+  [97] Trascina ogni gatto sulla coperta. Tutti vogliono un posticino comodo!
+  [98] Tocca un gatto per girarlo. Mentre ne porti uno, tocca con un altro dito.
+== id
+  [1] Level Harian
+  [36] Selesaikan tanpa petunjuk untuk bintang kedua.
+  [39] Cakar Bantuan: {0}
+  [41] Senang!
+  [97] Seret tiap kucing ke selimut. Semua butuh tempat yang nyaman!
+  [98] Ketuk kucing untuk memutarnya. Saat membawa kucing, ketuk dengan jari lain.
+== ms
+  [1] Tahap Harian
+  [36] Selesaikan tanpa petunjuk untuk bintang kedua.
+  [39] Tapak Bantuan: {0}
+  [41] Gembira!
+  [97] Seret setiap kucing ke atas selimut. Semua perlukan tempat yang selesa!
+  [98] Ketik kucing untuk memusingkannya. Semasa membawa kucing, ketik dengan jari lain.
+== tr
+  [1] Günün Seviyesi
+  [36] İkinci yıldız için ipucu kullanmadan çöz.
+  [39] Yardım Patileri: {0}
+  [41] Mutlu!
+  [97] Her kediyi battaniyeye sürükle. Herkese rahat bir yer lazım!
+  [98] Döndürmek için kediye dokun. Bir kedi taşırken başka bir parmakla dokun.
+== pl
+  [1] Poziom dnia
+  [36] Rozwiąż bez podpowiedzi, by zdobyć drugą gwiazdkę.
+  [39] Pomocne Łapki: {0}
+  [41] Szczęśliwy!
+  [97] Przeciągnij każdego kota na kocyk. Każdy potrzebuje przytulnego miejsca!
+  [98] Dotknij kota, by go obrócić. Niosąc kota, dotknij drugim palcem.
+== ru
+  [1] Уровень дня
+  [36] Решите без подсказок, чтобы получить вторую звезду.
+  [39] Лапки помощи: {0}
+  [41] Доволен!
+  [97] Перетащите каждого кота на одеяло. Всем нужно уютное местечко!
+  [98] Нажмите на кота, чтобы повернуть. Когда несёте кота, нажмите другим пальцем.
+== vi
+  [1] Màn hôm nay
+  [36] Giải không cần gợi ý để nhận ngôi sao thứ hai.
+  [39] Chân Giúp Đỡ: {0}
+  [41] Vui rồi!
+  [97] Kéo từng chú mèo lên chăn. Ai cũng cần một chỗ ấm áp!
+  [98] Chạm vào mèo để xoay. Khi đang bế mèo, hãy chạm bằng ngón tay khác.
+== zh-Hans
+  [1] 每日关卡
+  [36] 不用提示完成，可得第二颗星。
+  [39] 帮手爪：{0}
+  [41] 开心！
+  [97] 把每只猫拖到被子上。大家都需要一个舒服的位置！
+  [98] 点一下猫可以旋转。抱着猫时，用另一根手指点一下。
+== zh-Hant
+  [1] 每日關卡
+  [36] 不用提示完成，可得第二顆星。
+  [39] 幫手爪：{0}
+  [41] 開心！
+  [97] 把每隻貓拖到被子上。大家都需要一個舒服的位置！
+  [98] 點一下貓可以旋轉。抱著貓時，用另一根手指點一下。
+== ja
+  [1] きょうのステージ
+  [36] ヒントなしでクリアすると2つめの星。
+  [39] おたすけの手：{0}
+  [41] しあわせ！
+  [97] ねこをふとんの上にドラッグしよう。みんなに居心地のいい場所を！
+  [98] ねこをタップすると回転します。運んでいるときは別の指でタップ。
+== ko
+  [1] 오늘의 레벨
+  [36] 힌트 없이 풀면 두 번째 별을 받아요.
+  [39] 도움의 발: {0}
+  [41] 행복해요!
+  [97] 고양이를 이불 위로 끌어다 놓으세요. 모두 포근한 자리가 필요해요!
+  [98] 고양이를 누르면 돌아가요. 들고 있을 때는 다른 손가락으로 누르세요.
+== ar
+  [1] مرحلة اليوم
+  [36] حلّه بلا تلميحات لتحصل على النجمة الثانية.
+  [39] مخالب المساعدة: {0}
+  [41] سعيدة!
+  [97] اسحب كل قطة إلى البطانية. الجميع يحتاج إلى مكان مريح!
+  [98] اضغط على قطة لتديرها. وأنت تحمل قطة اضغط بإصبع آخر.
+== ur
+  [1] آج کا لیول
+  [36] دوسرے ستارے کے لیے اشاروں کے بغیر حل کریں۔
+  [39] مددگار پنجے: {0}
+  [41] خوش!
+  [97] ہر بلی کو گھسیٹ کر رضائی پر لائیں۔ سب کو آرام دہ جگہ چاہیے!
+  [98] بلی کو گھمانے کے لیے اسے دبائیں۔ بلی اٹھائے ہوئے دوسری انگلی سے دبائیں۔
+== hi
+  [1] आज का लेवल
+  [36] दूसरे सितारे के लिए बिना संकेत के हल करें।
+  [39] मददगार पंजे: {0}
+  [41] खुश!
+  [97] हर बिल्ली को खींचकर रज़ाई पर लाएँ। सबको आरामदायक जगह चाहिए!
+  [98] बिल्ली को घुमाने के लिए उस पर टैप करें। बिल्ली उठाए हुए दूसरी उँगली से टैप करें।
+== bn
+  [1] আজকের লেভেল
+  [36] দ্বিতীয় তারার জন্য ইঙ্গিত ছাড়া সমাধান করুন।
+  [39] সাহায্যের থাবা: {0}
+  [41] খুশি!
+  [97] প্রতিটি বিড়ালকে টেনে কাঁথায় আনুন। সবার একটি আরামের জায়গা চাই!
+  [98] বিড়াল ঘোরাতে তাতে ট্যাপ করুন। বিড়াল ধরে থাকলে অন্য আঙুলে ট্যাপ করুন।
+== th
+  [1] ด่านประจำวัน
+  [36] ผ่านโดยไม่ใช้คำใบ้เพื่อรับดาวดวงที่สอง
+  [39] อุ้งเท้าช่วยเหลือ: {0}
+  [41] มีความสุข!
+  [97] ลากแมวแต่ละตัวไปวางบนผ้าห่ม ทุกตัวต้องการที่อุ่นสบาย!
+  [98] แตะแมวเพื่อหมุน ขณะอุ้มแมวอยู่ให้แตะด้วยอีกนิ้ว

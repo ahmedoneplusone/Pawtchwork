@@ -1,0 +1,7 @@
+lowtable 1.7800
+zabuton_a 1.3000
+zabuton_b 1.3000
+bonsai 1.5000
+fan 1.3000
+blossom 1.9200
+andon 1.2000

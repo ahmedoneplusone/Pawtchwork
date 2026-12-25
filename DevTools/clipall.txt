@@ -1,0 +1,2 @@
+levels 0-99: plush cats 215, not both paws 0, arm in plush 0, foot through 0, tail through 0, worst dip 0.020
+levels 1000-1119: plush cats 216, not both paws 0, arm in plush 0, foot through 0, tail through 0, worst dip 0.017

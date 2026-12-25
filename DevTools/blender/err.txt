@@ -1,0 +1,6 @@
+C:\Games\Unity\_pawtools\blender\work\props.py:1548: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world = bpy.data.worlds.new('W'); world.use_nodes = True; scene.world = world
+C:\Games\Unity\_pawtools\blender\work\props.py:35: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+C:\Games\Unity\_pawtools\blender\work\props.py:1274: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('dirt'); m.use_nodes = True

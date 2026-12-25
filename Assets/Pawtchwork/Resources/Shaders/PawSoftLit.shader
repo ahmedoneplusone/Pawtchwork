@@ -52,14 +52,7 @@ Shader "Pawtchwork/SoftLit"
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-
-            // globals pushed by the game (Pawtchwork.Look)
-            half4 _PawShadowTint;
-            half4 _PawAmbSky;
-            half4 _PawAmbEquator;
-            half4 _PawAmbGround;
-            half4 _PawRimColor;
-            half _PawAmbStrength;
+            #include "PawCommon.hlsl"
 
             struct Attributes
             {
@@ -92,18 +85,10 @@ Shader "Pawtchwork/SoftLit"
                 return o;
             }
 
-            half3 Hemi(float3 n)
-            {
-                half up = saturate(n.y);
-                half down = saturate(-n.y);
-                half3 c = lerp(_PawAmbEquator.rgb, _PawAmbSky.rgb, up);
-                return lerp(c, _PawAmbGround.rgb, down);
-            }
-
             half4 frag(Varyings i) : SV_Target
             {
                 half4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv);
-                half3 albedo = tex.rgb * _BaseColor.rgb * i.color.rgb;
+                half3 albedo = PawPop(tex.rgb * _BaseColor.rgb * i.color.rgb);
                 float3 n = normalize(i.normalWS);
                 float3 v = normalize(GetWorldSpaceViewDir(i.positionWS));
 
@@ -114,11 +99,11 @@ Shader "Pawtchwork/SoftLit"
                 half ndl = dot(n, light.direction);
                 half wrapped = saturate((ndl + _Wrap) / (1.0h + _Wrap));
                 half band = smoothstep(0.5h - _Soft * 0.5h, 0.5h + _Soft * 0.5h, wrapped);
-                half lit = band * shadow;
+                half lit = band * shadow * PawLightMask(i.positionWS);
 
                 half3 shadowTint = _PawShadowTint.a > 0 ? _PawShadowTint.rgb : half3(0.52h, 0.47h, 0.62h);
-                half3 lightTerm = lerp(shadowTint, light.color, lit);
-                half3 col = albedo * (lightTerm + Hemi(n) * _PawAmbStrength);
+                half3 lightTerm = lerp(PawShade(albedo, shadowTint), light.color, lit);
+                half3 col = albedo * (lightTerm + PawHemi(n) * _PawAmbStrength);
 
                 half rim = pow(1.0h - saturate(dot(n, v)), _RimPower) * _RimStrength;
                 col += _PawRimColor.rgb * rim * (0.35h + 0.65h * lit) * (0.6h + 0.4h * albedo);
@@ -126,7 +111,9 @@ Shader "Pawtchwork/SoftLit"
                 if (_Gloss > 0.001h)
                 {
                     float3 h = normalize(light.direction + v);
-                    half spec = pow(saturate(dot(n, h)), 80.0h) * _Gloss * shadow;
+                    half ndh = saturate(dot(n, h));
+                    // a crisp glint plus a wider soft sheen, so painted props read as glazed and polished
+                    half spec = (pow(ndh, 80.0h) + smoothstep(0.93h, 0.995h, ndh) * 0.35h) * _Gloss * shadow;
                     col += light.color * spec;
                 }
 

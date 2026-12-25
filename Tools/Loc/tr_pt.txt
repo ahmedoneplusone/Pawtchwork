@@ -1,0 +1,311 @@
+Jogar
+Nível do dia
+um quebra-cabeça aconchegante de sonecas felinas
+Ajustes
+Música
+Sons
+Vibração
+Pelo fofinho
+Gatos calmos
+Idioma
+Apagar progresso
+Toque de novo para confirmar
+Progresso apagado
+Pronto
+Pausa
+Continuar
+Recomeçar
+Todos os níveis
+Sua jornada
+Voltar
+Jogar o nível de hoje
+Jogar de novo
+Níveis neste mês: {0}
+Próximo nível
+Níveis
+De novo
+Purrfeito!
+Que aconchego!
+Tudo pronto!
+Todo mundo achou o lugar perfeito.
+Os {0} gatos estão roncando felizes.
+Soneca conquistada!
+Mais aconchegante, impossível.
+Você cobriu todos os gatos em todos os níveis.\nObrigado por jogar!
+Mais níveis esperam por você!
+Você terminou o nível de hoje. Volte amanhã para um novo!
+Resolva sem dicas para ganhar a segunda estrela.
+Terceira estrela:
+Coloque cada gato uma vez só.
+Patinhas de ajuda: {0}
+Nível {0}
+Feliz!
+Termine antes o nível anterior!
+Já tem um gato dormindo aí.
+Tire os gatos da aba primeiro.
+Acabaram as Patinhas de ajuda. Toque em um lugar arrumado ou em uma aba para recuperar uma.
+Nada para arrumar aqui.
+<b>{0}</b> quer dormir em um raio de sol quentinho.
+<b>{0}</b> quer dormir na luz quentinha do abajur.
+<b>{0}</b> quer dormir no calor do fogo.
+<b>{0}</b> não quer ficar no sol.
+<b>{0}</b> quer dormir no escuro, longe da luz.
+<b>{0}</b> quer apoiar a cabeça em um travesseiro.
+<b>{0}</b> quer se aninhar ao lado de <b>{1}</b>.
+<b>{0}</b> está de mau humor. Mantenha <b>{1}</b> longe!
+<b>{0}</b> quer deitar bem ao lado do novelo.
+<b>{0}</b> quer ficar aconchegado, longe da beira.
+O brinquedo ({0}) pode ficar em qualquer lugar.
+O brinquedo ({0}) não liga para a luz.
+O brinquedo ({0}) pode ficar na beira.
+O brinquedo ({0}) não conta.
+Abraçar um brinquedo não conta.
+Um brinquedo no meio não tem problema.
+O brilho de uma luzinha também conta.
+Fique longe também do brilho da luzinha.
+O novelo que outro gato carrega também conta.
+Cama de retalhos
+Sala de estar
+Toalha de praia
+Piquenique no jardim
+Sala de tatame
+Cabana com lareira
+Fogueira
+Luz da manhã
+Tarde preguiçosa
+Noite estrelada
+Caixa de brinquedos
+Ideias brilhantes
+Manhã de domingo
+Hora dourada
+Luz de lanterna
+Casa cheia
+Time dos sonhos
+ursinho
+luzinha
+almofada
+cobertorzinho
+livro
+ratinho
+rosquinha
+meia
+coelhinho
+chinelo
+peixe
+pedra de estimação
+novelo
+cachecol
+Arraste cada gato para a manta. Todo mundo precisa de um cantinho aconchegante!
+Toque em um gato para girá-lo. Enquanto carrega um, toque com outro dedo.
+Livros são pesados. Ninguém dorme em uma pilha de livros.
+Um sol significa que este gato quer dormir em um raio de sol.
+Uma nuvem significa que este gato detesta sol. Deixe-o na sombra.
+Este gato quer apoiar a cabeça no travesseiro.
+Um coração significa que dois gatos querem se aninhar. Faça com que se toquem!
+Rabugentos! Estes dois gatos não podem se tocar.
+Este gato quer brincar com o novelo. Coloque-o bem ao lado.
+Alguém esqueceu uma meia! Toque para arrumar. Custa uma Patinha de ajuda.
+Só uma Patinha de ajuda, mas duas bagunças. Qual delas sai?
+Gatos aconchegados não querem tocar a beira.
+A manta está dobrada! Toque na beira dobrada para abrir. Custa uma Patinha de ajuda.
+Uma Patinha de ajuda: desdobrar a manta ou arrumar a bagunça? Só um jeito funciona.
+Este gato trouxe um brinquedo. O brinquedo também ocupa um quadrado, mas só o gato liga para o sol.
+Um gato aconchegado fica longe da beira. O brinquedo dele pode ficar lá.
+Gatos rabugentos não podem se tocar. Um brinquedo no meio não tem problema.
+Amigos precisam se tocar. Abraçar o brinquedo não conta.
+Uma luzinha! Ela ilumina o próprio quadrado e os quatro ao redor. Isso conta como lugar quentinho.
+Gatos que gostam do escuro querem ficar longe da luzinha.
+Este gato carrega um novelo. Ele conta como novelo para todos os outros gatos.
+Um cachecol comprido ocupa dois quadrados. Como todo brinquedo, não conta como o gato.
+Todos os níveis
+Mais {0} níveis em {1} capítulos
+Todos os gatos e brinquedos
+Sem anúncios. Sem pressa. Pague uma vez.
+O capítulo 1 e o Nível do dia continuam grátis.
+Desbloquear tudo
+Restaurar compra
+Agora não
+Desbloquear todos os níveis
+Todos os níveis desbloqueados
+Obrigado! Todos os níveis estão abertos.
+Versão de teste: não há loja conectada, então é grátis.
+A loja não está disponível agora.
+Nada para restaurar.
+Primeiras sonecas
+Lã e meias
+Desdobre a diversão
+Cantinhos aconchegantes
+Devaneios
+Dia e noite
+As Patinhas de ajuda arrumam uma bagunça ou desdobram a manta, uma patinha de cada vez. Toque em um lugar arrumado ou em uma aba para recuperá-la.
+Quando eu estiver na manta, toque em mim para me girar!
+Toque em mim para me girar!
+Travou? Toque na lâmpada e um gato pula para o lugar dele.
+Mantenha o dedo em mim para me fazer carinho!
+Seus gatos
+Ainda não conheceu
+um neurônio, e emprestado
+tem medo do escuro
+a mais bonita, e sabe disso
+nunca ficou satisfeito, nem uma vez
+se assusta com torrada
+um cavalheiro, cochila no horário
+diz tudo com a cara
+redondo, e comprometido com isso
+dança o dia todo. e a noite toda, dormindo.
+o bebê. amassa tudo
+o caos de casaco de pele
+só pensa no jantar
+vê coisas. talvez fantasmas
+mais comprido do que se esperava
+sempre com um pouquinho de frio
+Meus gatos já estão aconchegados! #Nyatto
+Continuar
+Texto maior
+Canhoto
+Sobre
+Um jogo de {0}
+Fontes
+Privacidade
+Feito com carinho para os gatos e para quem os ama.
+Nyatto não tem anúncios nem rastreamento e não coleta nenhuma informação pessoal. Seu progresso fica salvo no seu aparelho e, se você usar, no seu próprio backup do iCloud ou do Google.
+Papéis de parede
+Termine o capítulo {0}
+Salvar
+Feliz aniversário!
+Hoje é aniversário de {0}!
+Hoje!
+Eid Mubarak!
+Ramadã Kareem!
+Caixa de lembranças
+Presentes
+Cartas
+Um presente de {0}!
+Guardado na sua caixa de lembranças
+Uma carta de {0}!
+Toque para ler
+Querido amigo,
+Esperando por você no nível {0}
+{0}, de {1} (nível {2})
+Três corações com {0} abrem esta carta
+Margarida
+Meia sem par
+Concha
+Botão brilhante
+Fita de cabelo
+Trevo de quatro folhas
+Pinha
+Pena de travesseiro
+Tsuru de papel
+Vidro do mar
+Adesivo de estrela
+Luva
+Bolota
+Marshmallow tostado
+Dente-de-leão
+Xicrinha
+Pompom de lã
+Morango
+Pedra lisa
+Bolinha de gude
+Tentei escrever uma carta, mas esqueci o que são letras. Obrigado pelos cantinhos confortáveis!
+Obrigado por todos os cantinhos de sol. O escuro dá bem menos medo quando você está por perto.
+Você tem um gosto excelente para lugares de soneca. Quase tão excelente quanto os meus bigodes.
+A última soneca foi aceitável. Não conte a ninguém que eu disse isso.
+Obrigado pelas sonecas tranquilas. Nenhuma torrada à vista. Perfeito.
+Obrigado por ser sempre pontual. Minha soneca das duas foi esplêndida.
+Tenho tanta coisa para te contar. Principalmente: obrigada. E também: mais cobertores.
+Obrigado pelos lugares espaçosos. Tem muito de mim para caber.
+Valeu pelas sonecas animadas! Dancei nos meus sonhos a noite toda.
+Amassei o seu cobertor para agradecer. Agora ele está bem macio.
+Obrigada por me aguentar. Hoje só derrubei três coisas!
+Obrigado pelas sonecas. Já é hora do jantar? Parece hora do jantar.
+Obrigado pelos cantinhos aconchegantes. O fantasma do canto mandou um oi.
+Obrigado por arranjar espaço para mim inteiro. Ainda estou chegando.
+Obrigada por me manter quentinha. Meu cachecol também agradece.
+Dias de filhotes
+Filhotes são pequeninos: um quadrado cada. Um filhote quer dormir bem ao lado da mamãe.
+Dois filhotes podem ter a mesma mamãe. Deixe os dois ao lado dela.
+<b>{0}</b> é um filhote e quer dormir bem ao lado da mamãe, <b>{1}</b>.
+Seu gato
+Dê um nome ao seu gato
+Escolha o visual
+Depois
+Conheça {0}!
+seu gatinho só seu
+Crie seu próprio gato
+Regras da casa
+Caixas de papelão! Um gato numa caixa precisa caber inteirinho lá dentro. Se cabe, ele fica.
+Uma bolsa de água quente! Um gato fica com ela inteirinha: gatos não dividem.
+A maré molhou a parte de cima da toalha. Nenhum gato deita a cabeça num quadrado molhado.
+A brisa levanta os cantos da toalha. Só um gato grande (cinco quadrados) consegue segurar um canto.
+Dois futons lado a lado. Nenhum gato deita por cima do vão entre eles.
+Os quadrados perto do fogo são quentinhos. Alguns gatos adoram; outros acham quente demais.
+Saem faíscas da fogueira. Nenhum gato deixa o rabo num quadrado com faíscas.
+<b>{0}</b> quer cochilar numa caixa. Se cabe, fica!
+<b>{0}</b> adora o fogo e quer um quadrado quentinho perto da lareira.
+<b>{0}</b> acha o fogo quente demais e fica longe dos quadrados quentinhos.
+Um gato numa caixa precisa caber lá dentro.
+Nenhum gato deita por cima do vão entre os futons.
+Um gato fica com a bolsa de água quente inteira. Gatos não dividem!
+Nenhum gato quer a cabeça molhada!
+Rabos longe das faíscas!
+Só um gato grande (cinco quadrados) consegue segurar um canto com vento.
+Pilhas de gatos
+Pilhas de gatos! Os gatinhos cochilam nas costas de um gato grande, nunca na manta. Coloque o gatinho em cima da mãe.
+Um gatinho por costas. Cada gatinho quer a sua própria mãe.
+Um gatinho nas costas de outro ainda sente o sol ou a sombra do quadrado embaixo.
+<b>{0}</b> é um gatinho e quer cochilar em cima da mãe, <b>{1}</b>.
+<b>{0}</b> quer cochilar em cima de <b>{1}</b>.
+<b>{0}</b> quer que <b>{1}</b> cochile nas suas costas.
+<b>{0}</b> não cochila em cima de <b>{1}</b>.
+<b>{0}</b> não deixa <b>{1}</b> cochilar nas suas costas.
+{0} cochila nas costas de um gato grande, não na manta.
+Um gatinho deita em cima de um gato só.
+Um gatinho por costas!
+Exposição de Gatos
+Entrar na exposição
+Repetir a exposição
+{0} gatos
+Uma nova exposição abre amanhã.
+Uma nova exposição abre em {0} dias.
+Suas rosetas: {0}
+Vença a exposição desta semana para ganhar sua primeira roseta!
+Uma roseta para a sua coleção!
+O melhor da exposição!
+Fita azul!
+Fita rosa!
+Roseta conquistada!
+Toda segunda-feira abre uma nova Exposição de Gatos.
+Estúdio da Soneca
+Lugar
+Hora
+Manhã
+Tarde
+Pôr do sol
+Noite
+Gatos: {0}
+Hora da soneca!
+Mudar cenário
+Sair do estúdio
+Aqui não há desejos: deite os gatos do jeito que quiser.
+Não cabem mais gatos!
+Escolha pelo menos um gato!
+Casa dos Gatos
+Toque e segure um gato para fazer carinho.
+Decorar
+Suas estrelas: {0}
+Ganhe mais estrelas para liberar mais móveis.
+Estrelas necessárias: {0}
+Caminha de gato
+Poltrona
+Costela-de-adão
+Pilha de livros
+Pufe
+Luminária de papel
+Bonsai
+Ursinho de pelúcia
+Lareira
+Cesta de piquenique
+Espreguiçadeira
+Barraquinha

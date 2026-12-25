@@ -86,6 +86,7 @@ namespace Pawtchwork
     {
         public delegate float Field(Vector3 p);
         public delegate Color Paint(Vector3 p, Vector3 n);
+        public delegate void Attr(Vector3 p, Vector3 n, out Vector2 uv0, out Vector4 uv1);
 
         static readonly int[,] Edges =
         {
@@ -94,7 +95,7 @@ namespace Pawtchwork
             { 0, 4 }, { 1, 5 }, { 2, 6 }, { 3, 7 },
         };
 
-        public static Mesh Build(Field f, Bounds bounds, float step, Paint paint, string name)
+        public static Mesh Build(Field f, Bounds bounds, float step, Paint paint, string name, Attr attr = null)
         {
             Vector3 min = bounds.min - Vector3.one * (step * 2f);
             Vector3 size = bounds.size + Vector3.one * (step * 4f);
@@ -193,12 +194,20 @@ namespace Pawtchwork
 
             var normals = new Vector3[verts.Count];
             var colors = new Color[verts.Count];
+            var uv0 = attr != null ? new Vector2[verts.Count] : null;
+            var uv1 = attr != null ? new List<Vector4>(verts.Count) : null;
             for (int i = 0; i < verts.Count; i++)
             {
                 Vector3 n = Grad(f, verts[i], step * 0.5f).normalized;
                 normals[i] = n;
                 Color c = paint != null ? paint(verts[i], n) : Color.white;
                 colors[i] = c.linear;
+                if (attr != null)
+                {
+                    attr(verts[i], n, out var a0, out var a1);
+                    uv0[i] = a0;
+                    uv1.Add(a1);
+                }
             }
 
             var mesh = new Mesh { name = name };
@@ -206,6 +215,7 @@ namespace Pawtchwork
             mesh.SetVertices(verts);
             mesh.SetNormals(normals);
             mesh.SetColors(colors);
+            if (attr != null) { mesh.uv = uv0; mesh.SetUVs(1, uv1); }
             mesh.SetTriangles(tris, 0);
             mesh.RecalculateBounds();
             return mesh;

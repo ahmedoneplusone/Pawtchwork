@@ -1,0 +1,21 @@
+kettle 1.3400
+marshmallow 1.4400
+campchair_a 1.5200
+campchair_b 1.5200
+logseat 1.8600
+sleepingbag 1.2200
+backpack 1.1600
+stumpcocoa 1.3600
+pine_a 2.9400
+pine_b 3.1800
+pine_c 2.7400
+fern_a 1.3800
+fern_b 1.4000
+rock_a 1.2600
+rock_b 1.2600
+mushroom_a 0.9800
+mushroom_b 0.9800
+pinecone 0.9000
+firepit 2.0000
+clearing 3.9400
+tent 4.0400 1.0864

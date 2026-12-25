@@ -1,0 +1,22 @@
+keys.json: Your Meowsaic -> Your Journey
+tr_es: Tu Meowsaic -> Tu viaje
+tr_pt: Seu Meowsaic -> Sua jornada
+tr_fr: Votre Meowsaic -> Votre voyage
+tr_de: Dein Meowsaic -> Deine Reise
+tr_it: Il tuo Meowsaic -> Il tuo viaggio
+tr_id: Meowsaic-mu -> Perjalananmu
+tr_ms: Meowsaic anda -> Perjalanan anda
+tr_tr: Senin Meowsaic'in -> Senin yolculuğun
+tr_pl: Twój Meowsaic -> Twoja podróż
+tr_ru: Ваш Meowsaic -> Ваше путешествие
+tr_vi: Meowsaic của bạn -> Hành trình của bạn
+tr_zh-Hans: 你的 Meowsaic -> 你的旅程
+tr_zh-Hant: 你的 Meowsaic -> 你的旅程
+tr_ja: あなたの Meowsaic -> あなたの旅
+tr_ko: 나의 Meowsaic -> 나의 여정
+tr_ar: لوحتك Meowsaic -> رحلتك
+tr_ur: آپ کا Meowsaic -> آپ کا سفر
+tr_hi: आपका Meowsaic -> आपकी यात्रा
+tr_bn: আপনার Meowsaic -> আপনার যাত্রা
+tr_th: Meowsaic ของคุณ -> การเดินทางของคุณ
+LocData.cs: 21 strings replaced, bom=True

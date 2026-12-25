@@ -1,0 +1,15 @@
+armchair 3.1000
+sidetable 1.8200
+succulent 0.9400
+cactus 1.0000
+knitbasket 1.5000
+monstera 4.2000
+catbed 2.1200
+pouf 1.5000
+yarn 1.4600
+mouse 1.3400
+slipper 1.1400
+books 1.1800
+books4 1.1800
+armchair 3.1000
+pouf 1.5000

@@ -1,0 +1,12 @@
+castle 2.4000
+beachball 1.4000
+surfboard 2.4000
+deckchair 2.3400
+crab 1.4200
+starfish_a 1.1400
+starfish_b 1.1400
+starfish_c 1.1400
+shell_a 0.9600
+shell_b 0.9600
+bucket 1.6200
+melon 1.1800

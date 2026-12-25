@@ -1,0 +1,6 @@
+nightstand 1.6200
+teddy 1.6000
+yarnblue 1.4600
+roundrug 4.6400
+pillow_a 1.8800
+pillow_b 1.8800

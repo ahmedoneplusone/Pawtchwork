@@ -1,0 +1,19 @@
+43 5-4 Noodle+Scarf I2 body 0,1 0,0 toy -1,0 toy2 -2,0
+46 5-7 Noodle+BigFish I2 body 0,1 0,0 toy -1,0 toy2 -1,-1
+48 5-9 Noodle+Scarf L3 body 0,1 0,0 1,0 toy 2,0 toy2 3,0
+54 6-5 Noodle+Scarf I3 body 0,1 0,0 0,-1 toy 1,1 toy2 1,0
+55 6-6 Noodle+BigFish I2 body 0,1 0,0 toy 0,2 toy2 1,2
+56 6-7 Noodle+Scarf I2 body 0,1 0,0 toy 1,1 toy2 2,1
+88 9-9 Noodle+BigFish I2 body 0,1 0,0 toy -1,0 toy2 -1,-1
+94 10-5 Noodle+Scarf I2 body 0,1 0,0 toy 1,0 toy2 1,-1
+1000 D-001 Noodle+Scarf L3 body 0,1 0,0 1,0 toy 0,2 toy2 1,2
+1007 D-008 Noodle+BigFish I2 body 0,1 0,0 toy 1,1 toy2 1,2
+1016 D-017 Noodle+Scarf I3 body 0,1 0,0 0,-1 toy -1,1 toy2 -1,0
+1036 D-037 Noodle+BigFish I3 body 0,1 0,0 0,-1 toy -1,0 toy2 -1,1
+1037 D-038 Noodle+Scarf L3 body 0,1 0,0 1,0 toy 2,0 toy2 2,1
+1041 D-042 Noodle+BigFish I3 body 0,1 0,0 0,-1 toy 1,-1 toy2 2,-1
+1078 D-079 Noodle+Scarf I2 body 0,1 0,0 toy 0,2 toy2 0,3
+1080 D-081 Noodle+BigFish I3 body 0,1 0,0 0,-1 toy -1,-1 toy2 -1,-2
+1107 D-108 Noodle+Scarf I3 body 0,1 0,0 0,-1 toy -1,-1 toy2 -1,0
+1116 D-117 Noodle+BigFish I3 body 0,1 0,0 0,-1 toy 0,2 toy2 1,2
+1118 D-119 Noodle+Scarf L3 body 0,1 0,0 1,0 toy -1,0 toy2 -1,1

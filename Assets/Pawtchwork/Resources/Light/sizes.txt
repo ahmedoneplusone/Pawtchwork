@@ -1,0 +1,10 @@
+window 20.000
+plant 6.000
+lattice 8.000
+marumado 8.000
+cabinwindow 8.000
+fireplace 14.000
+firering 18.000
+lantern 8.000
+canopy_a 11.000
+canopy_b 9.000

@@ -1,0 +1,311 @@
+Jouer
+Niveau du jour
+un doux puzzle de siestes de chats
+Réglages
+Musique
+Sons
+Vibrations
+Poil tout doux
+Chats calmes
+Langue
+Effacer la progression
+Touchez encore pour confirmer
+Progression effacée
+OK
+Pause
+Reprendre
+Recommencer
+Tous les niveaux
+Votre voyage
+Retour
+Jouer le niveau du jour
+Rejouer
+Niveaux ce mois-ci : {0}
+Niveau suivant
+Niveaux
+Encore
+Ronronfait !
+Bien au chaud !
+Tout est fini !
+Chacun a trouvé la place idéale.
+Les {0} chats ronflent de bonheur.
+Sieste réussie !
+On ne peut pas être mieux.
+Vous avez bordé tous les chats dans tous les niveaux.\nMerci d'avoir joué !
+D'autres niveaux vous attendent !
+Vous avez fini le niveau du jour. Revenez demain pour un nouveau !
+Réussissez sans indice pour une deuxième étoile.
+Troisième étoile :
+Posez chaque chat une seule fois.
+Coups de patte : {0}
+Niveau {0}
+Content !
+Terminez d'abord le niveau précédent !
+Un chat dort déjà là.
+Enlevez d'abord les chats du rabat.
+Plus de Coups de patte. Touchez un endroit rangé ou un rabat pour en récupérer un.
+Rien à ranger ici.
+<b>{0}</b> veut dormir dans un rayon de soleil bien chaud.
+<b>{0}</b> veut dormir à la douce lumière de la lampe.
+<b>{0}</b> veut dormir à la chaleur du feu.
+<b>{0}</b> ne veut pas être au soleil.
+<b>{0}</b> veut dormir dans le noir, loin de la lumière.
+<b>{0}</b> veut poser sa tête sur un oreiller.
+<b>{0}</b> veut se blottir contre <b>{1}</b>.
+<b>{0}</b> est grognon. Gardez <b>{1}</b> à distance !
+<b>{0}</b> veut s'allonger tout contre la pelote.
+<b>{0}</b> veut être bien au chaud, loin du bord.
+Son jouet ({0}) peut aller n'importe où.
+Son jouet ({0}) ne craint pas la lumière.
+Son jouet ({0}) peut rester au bord.
+Son jouet ({0}) ne compte pas.
+Câliner un jouet ne compte pas.
+Un jouet entre les deux, ça va.
+La lueur d'une veilleuse compte aussi.
+Restez aussi loin de la lueur de la veilleuse.
+La pelote que porte un autre chat compte aussi.
+Lit en patchwork
+Salon
+Serviette de plage
+Pique-nique au jardin
+Pièce à tatamis
+Chalet au coin du feu
+Feu de camp
+Lumière du matin
+Après-midi paresseux
+Nuit étoilée
+Coffre à jouets
+Idées lumineuses
+Dimanche matin
+Heure dorée
+Lueur de lanterne
+Maison pleine
+Équipe de rêve
+nounours
+veilleuse
+coussin
+doudou
+livre
+souris
+beignet
+chaussette
+lapin
+pantoufle
+poisson
+caillou de compagnie
+pelote
+écharpe
+Faites glisser chaque chat sur la couverture. Chacun veut un coin douillet !
+Touchez un chat pour le tourner. Quand vous en portez un, touchez avec un autre doigt.
+Les livres sont lourds. Personne ne dort sur une pile de livres.
+Un soleil signifie que ce chat veut dormir dans un rayon de soleil.
+Un nuage signifie que ce chat déteste le soleil. Gardez-le à l'ombre.
+Ce chat veut poser sa tête sur l'oreiller.
+Un cœur signifie que deux chats veulent se blottir. Faites-les se toucher !
+Grognons ! Ces deux chats ne doivent pas se toucher.
+Ce chat veut jouer avec la pelote. Placez-le juste à côté.
+Quelqu'un a laissé une chaussette ! Touchez-la pour ranger. Cela coûte un Coup de patte.
+Un seul Coup de patte, mais deux bazars. Lequel enlever ?
+Les chats frileux ne veulent pas toucher le bord.
+La couverture est pliée ! Touchez le bord plié pour l'ouvrir. Cela coûte un Coup de patte.
+Un Coup de patte : déplier la couverture ou ranger le bazar ? Une seule solution marche.
+Ce chat a apporté un jouet. Le jouet prend aussi une case, mais seul le chat se soucie du soleil.
+Un chat frileux reste loin du bord. Son jouet peut y être.
+Les chats grognons ne doivent pas se toucher. Un jouet entre les deux, ça va.
+Les amis doivent se toucher. Câliner le jouet ne compte pas.
+Une veilleuse ! Elle éclaire sa case et les quatre autour. Cela compte comme un coin chaud.
+Les chats qui aiment le noir veulent rester loin de la veilleuse.
+Ce chat porte une pelote. Elle compte comme pelote pour tous les autres chats.
+Une longue écharpe prend deux cases. Comme tout jouet, elle ne compte pas comme le chat.
+Tous les niveaux
+{0} niveaux de plus en {1} chapitres
+Tous les chats et tous les jouets
+Sans pub. Sans chrono. Un seul paiement.
+Le chapitre 1 et le Niveau du jour restent gratuits.
+Tout débloquer
+Restaurer l'achat
+Pas maintenant
+Débloquer tous les niveaux
+Tous les niveaux débloqués
+Merci ! Tous les niveaux sont ouverts.
+Version de test : aucune boutique connectée, c'est donc gratuit.
+La boutique n'est pas disponible pour le moment.
+Rien à restaurer.
+Premières siestes
+Pelotes et chaussettes
+Déplie et amuse-toi
+Coins douillets
+Rêveries
+Jour et nuit
+Les Coups de patte rangent un désordre ou déplient la couverture, un à la fois. Touchez un endroit rangé ou un rabat pour le récupérer.
+Une fois sur la couverture, touchez-moi pour me tourner !
+Touchez-moi pour me tourner !
+Coincé ? Touchez l'ampoule et un chat file à sa place.
+Appuyez longuement sur moi pour me caresser !
+Vos chats
+Pas encore rencontré
+un seul neurone, et encore, prêté
+a peur du noir
+la plus jolie, et elle le sait
+n'a jamais été content, pas une fois
+effrayé par les tartines grillées
+un gentleman, sieste à heure fixe
+dit tout avec son visage
+tout rond, et pleinement assumé
+danse toute la journée. et toute la nuit, en dormant.
+le bébé. pétrit tout
+le chaos en manteau de fourrure
+ne pense qu'au dîner
+voit des choses. peut-être des fantômes
+plus long que prévu
+toujours un peu frileuse
+Mes chats sont tous bien bordés ! #Nyatto
+Continuer
+Texte plus grand
+Gaucher
+À propos
+Un jeu de {0}
+Polices
+Confidentialité
+Fait avec amour pour les chats et ceux qui les aiment.
+Nyatto n'a ni publicité ni pistage, et ne collecte aucune donnée personnelle. Votre progression est enregistrée sur votre appareil et, si vous les utilisez, dans votre propre sauvegarde iCloud ou Google.
+Fonds d'écran
+Termine le chapitre {0}
+Enregistrer
+Joyeux anniversaire !
+C'est l'anniversaire de {0} aujourd'hui !
+Aujourd'hui !
+Aïd Moubarak !
+Ramadan Karim !
+Boîte à souvenirs
+Cadeaux
+Lettres
+Un cadeau de {0} !
+Rangé dans ta boîte à souvenirs
+Une lettre de {0} !
+Touche pour lire
+Cher ami,
+T'attend au niveau {0}
+{0}, de {1} (niveau {2})
+Trois cœurs avec {0} ouvrent cette lettre
+Marguerite
+Chaussette orpheline
+Coquillage
+Bouton brillant
+Ruban à cheveux
+Trèfle à quatre feuilles
+Pomme de pin
+Plume d'oreiller
+Grue en papier
+Verre de mer
+Gommette étoile
+Moufle
+Gland
+Guimauve grillée
+Pissenlit
+Petite tasse
+Pompon en laine
+Fraise
+Galet lisse
+Bille
+J'ai essayé de t'écrire une lettre, mais j'ai oublié ce que sont les lettres. Merci pour les coins douillets !
+Merci pour tous les coins ensoleillés. Le noir fait beaucoup moins peur quand tu es là.
+Tu as un goût excellent pour les coins de sieste. Presque aussi excellent que mes moustaches.
+La dernière sieste était acceptable. Ne dis à personne que je l'ai dit.
+Merci pour les siestes au calme. Pas un seul toast en vue. Parfait.
+Merci d'être toujours à l'heure. Ma sieste de quatorze heures était splendide.
+J'ai tellement de choses à te dire. Surtout : merci. Et aussi : plus de couvertures.
+Merci pour les coins spacieux. Il y a beaucoup de moi à caser.
+Merci pour les siestes qui groovent ! J'ai dansé dans mes rêves toute la nuit.
+J'ai pétri ta couverture pour te dire merci. Elle est toute douce maintenant.
+Merci de me supporter. Je n'ai fait tomber que trois choses aujourd'hui !
+Merci pour les siestes. C'est l'heure du dîner ? On dirait l'heure du dîner.
+Merci pour les coins douillets. Le fantôme dans le coin te dit bonjour.
+Merci de faire de la place pour tout moi. Je suis encore en train d'arriver.
+Merci de me tenir au chaud. Mon écharpe te dit merci aussi.
+Jours de chatons
+Les chatons sont tout petits : une case chacun. Un chaton veut dormir juste à côté de sa maman.
+Deux chatons peuvent avoir la même maman. Garde-les tous les deux près d'elle.
+<b>{0}</b> est un chaton et veut dormir juste à côté de sa maman, <b>{1}</b>.
+Ton chat
+Donne un nom à ton chat
+Choisis son look
+Plus tard
+Voici {0} !
+ton chat à toi
+Crée ton propre chat
+Règles de la maison
+Des cartons ! Un chat dans un carton doit y tenir tout entier. S'il rentre, il s'installe.
+Une bouillotte ! Un seul chat la garde tout entière : les chats ne partagent pas.
+La marée a mouillé le haut de la serviette. Aucun chat ne pose la tête sur une case mouillée.
+La brise soulève les coins de la couverture. Seul un grand chat (cinq cases) peut tenir un coin.
+Deux futons côte à côte. Aucun chat ne s'allonge en travers de l'espace entre eux.
+Les cases près du feu sont chaudes. Certains chats adorent, d'autres les trouvent trop chaudes.
+Des étincelles jaillissent du feu de camp. Aucun chat ne laisse sa queue sur une case à étincelles.
+<b>{0}</b> veut faire la sieste dans un carton. S'il rentre, il s'installe !
+<b>{0}</b> adore le feu et veut une case chaude près de la cheminée.
+<b>{0}</b> trouve le feu trop chaud et évite les cases chaudes.
+Un chat dans un carton doit y tenir en entier.
+Aucun chat ne s'allonge en travers de l'espace entre les futons.
+Un seul chat garde toute la bouillotte. Les chats ne partagent pas !
+Aucun chat ne veut la tête mouillée !
+Les queues loin des étincelles !
+Seul un grand chat (cinq cases) peut tenir un coin venteux.
+Tas de chats
+Des tas de chats ! Les chatons font la sieste sur le dos d'un grand chat, jamais sur la couverture. Pose le chaton sur sa maman.
+Un chaton par dos. Chaque chaton veut sa propre maman.
+Un chaton sur un dos sent toujours le soleil ou l'ombre de la case en dessous.
+<b>{0}</b> est un chaton et veut dormir sur sa maman, <b>{1}</b>.
+<b>{0}</b> veut dormir sur <b>{1}</b>.
+<b>{0}</b> veut que <b>{1}</b> dorme sur son dos.
+<b>{0}</b> ne dormira pas sur <b>{1}</b>.
+<b>{0}</b> ne laisse pas <b>{1}</b> dormir sur son dos.
+{0} dort sur le dos d'un grand chat, pas sur la couverture.
+Un chaton s'allonge sur un seul chat.
+Un chaton par dos !
+Exposition féline
+Participer à l'exposition
+Rejouer l'exposition
+{0} chats
+Une nouvelle exposition ouvre demain.
+Une nouvelle exposition ouvre dans {0} jours.
+Vos rosettes : {0}
+Gagnez l'exposition de la semaine pour votre première rosette !
+Une rosette pour votre collection !
+Meilleur de l'exposition !
+Ruban bleu !
+Ruban rose !
+Rosette gagnée !
+Une nouvelle exposition féline ouvre chaque lundi.
+Studio des siestes
+Lieu
+Moment
+Matin
+Après-midi
+Coucher de soleil
+Nuit
+Chats : {0}
+À la sieste !
+Changer de décor
+Quitter le studio
+Pas de souhaits ici : installez les chats comme vous voulez.
+Plus de place pour d'autres chats !
+Choisissez au moins un chat !
+Maison des chats
+Maintenez un chat appuyé pour le caresser.
+Décorer
+Vos étoiles : {0}
+Gagnez plus d'étoiles pour débloquer plus de meubles.
+Étoiles nécessaires : {0}
+Panier pour chat
+Fauteuil
+Monstera
+Pile de livres
+Pouf
+Lampe en papier
+Bonsaï
+Ours en peluche
+Cheminée
+Panier de pique-nique
+Transat
+Petite tente

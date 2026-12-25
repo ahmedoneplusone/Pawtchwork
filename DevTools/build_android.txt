@@ -1,0 +1,1 @@
+Android: Succeeded · 790.9 MB · 123s · errors 0 · C:/Games/Unity/Pawtchwork/Builds/Android/Pawtchwork.apk

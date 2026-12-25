@@ -1,0 +1,311 @@
+Jugar
+Nivel del día
+un acogedor puzle de siestas gatunas
+Ajustes
+Música
+Sonidos
+Vibración
+Pelo esponjoso
+Gatos tranquilos
+Idioma
+Borrar progreso
+Toca otra vez para confirmar
+Progreso borrado
+Listo
+Pausa
+Reanudar
+Empezar de nuevo
+Todos los niveles
+Tu viaje
+Atrás
+Jugar el nivel de hoy
+Jugar otra vez
+Niveles este mes: {0}
+Siguiente nivel
+Niveles
+Otra vez
+¡Purrfecto!
+¡Qué a gusto!
+¡Todo listo!
+Todos encontraron su sitio perfecto.
+Los {0} gatos roncan felices.
+¡Siesta conseguida!
+Más a gusto, imposible.
+Arropaste a todos los gatos en todos los niveles.\n¡Gracias por jugar!
+¡Te esperan más niveles!
+Terminaste el nivel de hoy. ¡Vuelve mañana por otro!
+Resuélvela sin pistas para ganar la segunda estrella.
+Tercera estrella:
+Coloca cada gato una sola vez.
+Patitas de ayuda: {0}
+Nivel {0}
+¡Feliz!
+¡Termina antes el nivel anterior!
+Ahí ya duerme un gato.
+Quita antes los gatos de la solapa.
+No quedan Patitas de ayuda. Toca un sitio ordenado o una pestaña para recuperar una.
+Aquí no hay nada que ordenar.
+<b>{0}</b> quiere dormir en un rayo de sol calentito.
+<b>{0}</b> quiere dormir a la cálida luz de la lámpara.
+<b>{0}</b> quiere dormir al calor del fuego.
+<b>{0}</b> no quiere estar al sol.
+<b>{0}</b> quiere dormir a oscuras, lejos de la luz.
+<b>{0}</b> quiere apoyar la cabeza en una almohada.
+<b>{0}</b> quiere acurrucarse junto a <b>{1}</b>.
+<b>{0}</b> está de mal humor. ¡Que <b>{1}</b> no se acerque!
+<b>{0}</b> quiere tumbarse justo al lado del ovillo.
+<b>{0}</b> quiere estar bien arropado, lejos del borde.
+Su juguete ({0}) puede ir en cualquier sitio.
+A su juguete ({0}) no le molesta la luz.
+Su juguete ({0}) puede quedar en el borde.
+Su juguete ({0}) no cuenta.
+Abrazar un juguete no cuenta.
+Un juguete en medio no pasa nada.
+El brillo de una lamparita también cuenta.
+Aléjate también del brillo de la lamparita.
+El ovillo que lleva otro gato también cuenta.
+Cama de retales
+Salón
+Toalla de playa
+Pícnic en el jardín
+Sala de tatami
+Cabaña junto al fuego
+Hoguera
+Luz de la mañana
+Tarde perezosa
+Noche estrellada
+Caja de juguetes
+Ideas brillantes
+Mañana de domingo
+Hora dorada
+Luz de farol
+Casa llena
+Equipo de ensueño
+osito
+lamparita
+cojín
+mantita
+libro
+ratón
+rosquilla
+calcetín
+conejito
+zapatilla
+pez
+piedra mascota
+ovillo
+bufanda
+Arrastra cada gato a la manta. ¡Todos necesitan un sitio acogedor!
+Toca un gato para girarlo. Mientras llevas uno, toca con otro dedo.
+Los libros pesan. Nadie duerme sobre una pila de libros.
+Un sol significa que este gato quiere dormir en un rayo de sol.
+Una nube significa que este gato odia el sol. Déjalo a la sombra.
+Este gato quiere apoyar la cabeza en la almohada.
+Un corazón significa que dos gatos quieren acurrucarse. ¡Haz que se toquen!
+¡Gruñones! Estos dos gatos no deben tocarse.
+Este gato quiere jugar con el ovillo. Ponlo justo al lado.
+¡Alguien dejó un calcetín! Tócalo para ordenar. Cuesta una Patita de ayuda.
+Solo una Patita de ayuda, pero dos desórdenes. ¿Cuál quitas?
+Los gatos arropados no quieren tocar el borde.
+¡La manta está doblada! Toca el borde doblado para abrirla. Cuesta una Patita de ayuda.
+Una Patita de ayuda: ¿desdoblar la manta u ordenar? Solo una opción funciona.
+Este gato trajo un juguete. El juguete también ocupa una casilla, pero solo al gato le importa el sol.
+Un gato arropado se aleja del borde. Su juguete sí puede estar ahí.
+Los gatos gruñones no deben tocarse. Un juguete en medio no pasa nada.
+Los amigos deben tocarse. Abrazar el juguete no cuenta.
+¡Una lamparita! Ilumina su casilla y las cuatro de alrededor. Eso cuenta como sitio calentito.
+Los gatos que prefieren la oscuridad quieren estar lejos de la lamparita.
+Este gato lleva un ovillo. Cuenta como ovillo para todos los demás gatos.
+Una bufanda larga ocupa dos casillas. Como todo juguete, no cuenta como el gato.
+Todos los niveles
+{0} niveles más en {1} capítulos
+Todos los gatos y juguetes
+Sin anuncios. Sin prisas. Un solo pago.
+El capítulo 1 y el Nivel del día siguen gratis.
+Desbloquear todo
+Restaurar compra
+Ahora no
+Desbloquear todos los niveles
+Todos los niveles desbloqueados
+¡Gracias! Todos los niveles están abiertos.
+Versión de prueba: no hay tienda conectada, así que es gratis.
+La tienda no está disponible ahora.
+No hay nada que restaurar.
+Primeras siestas
+Lana y calcetines
+Despliega la diversión
+Rincones acogedores
+Ensueños
+Día y noche
+Las Patitas de ayuda ordenan un desorden o despliegan la manta, una patita cada vez. Toca un sitio ordenado o una pestaña para recuperarla.
+Cuando esté en la manta, ¡tócame para girarme!
+¡Tócame para girarme!
+¿Atascado? Toca la bombilla y un gato saltará a su sitio.
+¡Mantén el dedo sobre mí para acariciarme!
+Tus gatos
+Aún no lo conoces
+una neurona, y prestada
+le da miedo la oscuridad
+la más guapa, y lo sabe
+nunca ha estado contento ni una vez
+se asusta con las tostadas
+todo un caballero, siesta puntual
+lo dice todo con la cara
+redondo, y orgulloso de serlo
+baila todo el día. y toda la noche, dormido.
+el bebé. amasa todo
+el caos con abrigo de piel
+solo piensa en la cena
+ve cosas. quizá fantasmas
+más largo de lo esperado
+siempre un poquito friolera
+¡Mis gatos ya están arropados! #Nyatto
+Continuar
+Texto más grande
+Para zurdos
+Acerca de
+Un juego de {0}
+Fuentes
+Privacidad
+Hecho con cariño para los gatos y quienes los quieren.
+Nyatto no tiene anuncios ni rastreo, y no recoge ningún dato personal. Tu progreso se guarda en tu dispositivo y, si los usas, en tu propia copia de iCloud o de Google.
+Fondos de pantalla
+Termina el capítulo {0}
+Guardar
+¡Feliz cumpleaños!
+¡Hoy es el cumpleaños de {0}!
+¡Hoy!
+¡Eid Mubarak!
+¡Ramadán Kareem!
+Caja de recuerdos
+Regalos
+Cartas
+¡Un regalo de {0}!
+Guardado en tu caja de recuerdos
+¡Una carta de {0}!
+Toca para leer
+Querido amigo:
+Te espera en el nivel {0}
+{0}, de {1} (nivel {2})
+Tres corazones con {0} abren esta carta
+Margarita
+Calcetín suelto
+Concha
+Botón brillante
+Lazo para el pelo
+Trébol de cuatro hojas
+Piña
+Pluma de almohada
+Grulla de papel
+Vidrio de mar
+Pegatina de estrella
+Manopla
+Bellota
+Malvavisco tostado
+Diente de león
+Tacita
+Pompón de lana
+Fresa
+Piedra lisa
+Canica
+Intenté escribirte una carta, pero olvidé qué son las letras. ¡Gracias por los sitios cómodos!
+Gracias por todos los rincones soleados. La oscuridad da mucho menos miedo cuando estás cerca.
+Tienes un gusto excelente para los sitios de siesta. Casi tan excelente como mis bigotes.
+La última siesta fue aceptable. No le digas a nadie que lo dije.
+Gracias por las siestas tranquilas. Ni una tostada a la vista. Perfecto.
+Gracias por ser siempre puntual. Mi siesta de las dos fue espléndida.
+Tengo tantas cosas que contarte. Sobre todo: gracias. Y también: más mantas.
+Gracias por los sitios tan amplios. Hay mucho de mí que acomodar.
+¡Gracias por las siestas con ritmo! Bailé en mis sueños toda la noche.
+Amasé tu manta para darte las gracias. Ahora está muy suave.
+Gracias por aguantarme. ¡Hoy solo tiré tres cosas!
+Gracias por las siestas. ¿Ya es hora de cenar? Parece hora de cenar.
+Gracias por los rincones acogedores. El fantasma de la esquina te saluda.
+Gracias por hacerme sitio a mí entero. Todavía estoy llegando.
+Gracias por mantenerme calentita. Mi bufanda también te da las gracias.
+Días de gatitos
+Los gatitos son diminutos: una casilla cada uno. Un gatito quiere dormir justo al lado de su mamá.
+Dos gatitos pueden tener la misma mamá. Mantén a los dos junto a ella.
+<b>{0}</b> es un gatito y quiere dormir justo al lado de su mamá, <b>{1}</b>.
+Tu gato
+Ponle nombre a tu gato
+Elige su aspecto
+Más tarde
+¡Te presento a {0}!
+tu propio gato
+Crea tu propio gato
+Reglas de la casa
+¡Cajas de cartón! Un gato en una caja tiene que caber entero dentro. Si cabe, se queda.
+¡Una bolsa de agua caliente! Un solo gato se la queda entera: los gatos no comparten.
+La marea mojó la parte de arriba de la toalla. Ningún gato apoya la cabeza en una casilla mojada.
+La brisa levanta las esquinas de la manta. Solo un gato grande (cinco casillas) puede sujetar una esquina.
+Dos futones uno al lado del otro. Ningún gato se tumba sobre el hueco entre ellos.
+Las casillas junto al fuego están calentitas. A algunos gatos les encantan; a otros les dan demasiado calor.
+Saltan chispas de la fogata. Ningún gato deja la cola en una casilla con chispas.
+<b>{0}</b> quiere echarse la siesta en una caja. ¡Si cabe, se queda!
+A <b>{0}</b> le encanta el fuego y quiere una casilla calentita junto a la chimenea.
+A <b>{0}</b> el fuego le da demasiado calor y se aleja de las casillas calentitas.
+Un gato en una caja tiene que caber dentro.
+Ningún gato se tumba sobre el hueco entre los futones.
+Un solo gato se queda con toda la bolsa de agua caliente. ¡Los gatos no comparten!
+¡Ningún gato quiere la cabeza mojada!
+¡Las colas, lejos de las chispas!
+Solo un gato grande (cinco casillas) puede sujetar una esquina con viento.
+Montones de gatos
+¡Montones de gatos! Los gatitos duermen sobre el lomo de un gato grande, nunca en la manta. Deja al gatito sobre su mamá.
+Un gatito por lomo. Cada gatito quiere a su propia mamá.
+Un gatito sobre un lomo sigue sintiendo el sol o la sombra de la casilla de debajo.
+<b>{0}</b> es un gatito y quiere dormir sobre su mamá, <b>{1}</b>.
+<b>{0}</b> quiere dormir encima de <b>{1}</b>.
+<b>{0}</b> quiere que <b>{1}</b> duerma sobre su lomo.
+<b>{0}</b> no quiere dormir encima de <b>{1}</b>.
+<b>{0}</b> no deja que <b>{1}</b> duerma sobre su lomo.
+{0} duerme sobre el lomo de un gato grande, no en la manta.
+Un gatito se tumba sobre un solo gato.
+¡Un gatito por lomo!
+Exposición felina
+Entrar en la exposición
+Repetir la exposición
+{0} gatos
+Mañana abre una nueva exposición.
+Una nueva exposición abre en {0} días.
+Tus rosetas: {0}
+¡Gana la exposición de esta semana para conseguir tu primera roseta!
+¡Una roseta para tu colección!
+¡El mejor de la exposición!
+¡Cinta azul!
+¡Cinta rosa!
+¡Roseta ganada!
+Cada lunes abre una nueva exposición felina.
+Estudio de siestas
+Lugar
+Hora
+Mañana
+Tarde
+Atardecer
+Noche
+Gatos: {0}
+¡A dormir!
+Cambiar escena
+Salir del estudio
+Aquí no hay deseos: acomoda a los gatos como quieras.
+¡No caben más gatos!
+¡Elige al menos un gato!
+Casa de los gatos
+Mantén pulsado un gato para acariciarlo.
+Decorar
+Tus estrellas: {0}
+Gana más estrellas para desbloquear más muebles.
+Estrellas necesarias: {0}
+Cama de gato
+Sillón
+Monstera
+Pila de libros
+Puf
+Farol de papel
+Bonsái
+Osito de peluche
+Chimenea
+Cesta de pícnic
+Tumbona
+Tiendita

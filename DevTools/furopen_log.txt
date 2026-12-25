@@ -1,0 +1,4 @@
+start 13:08:48
+opening Meowsaic in Unity
+ready 13:09:45
+captured 13:10:41

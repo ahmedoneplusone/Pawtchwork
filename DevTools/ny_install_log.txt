@@ -1,0 +1,16 @@
+start 21:52:53
+opening the project in Unity
+ready 21:54:05
+recompile:
+severity	code	file	line	column	message
+icons: output: 
+diagnostics: []
+success: true
+result: icons: adaptive 6 (Unity 6.6 builds round/legacy launcher icons from the adaptive layers) | ios 19 AppIcon 1024x1024 | adaptive slots 6, layers: AppIconBackground 1024, AppIconForeground 1024
+logo: output: 
+diagnostics: []
+success: true
+result: name Nyatto | logo 1408x641 RGBA32 max 2048 npot None | box 1099 162 1318 295 1408 641
+shot: FAILED ny2_title
+shot: saved C:\Games\Unity\Pawtchwork\Screenshots\ny2_title_b.png
+done 21:54:41

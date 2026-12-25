@@ -1,0 +1,311 @@
+Gioca
+Livello del giorno
+un tenero puzzle di pisolini felini
+Impostazioni
+Musica
+Suoni
+Vibrazione
+Pelo soffice
+Gatti tranquilli
+Lingua
+Azzera i progressi
+Tocca di nuovo per confermare
+Progressi azzerati
+Fatto
+Pausa
+Riprendi
+Ricomincia
+Tutti i livelli
+Il tuo viaggio
+Indietro
+Gioca il livello di oggi
+Gioca ancora
+Livelli questo mese: {0}
+Livello successivo
+Livelli
+Ancora
+Purrfetto!
+Che calduccio!
+Tutto fatto!
+Tutti hanno trovato il posto perfetto.
+Tutti e {0} i gatti russano felici.
+Pisolino riuscito!
+Più comodi di così non si può.
+Hai rimboccato le coperte a ogni gatto in ogni livello.\nGrazie per aver giocato!
+Ti aspettano altri livelli!
+Hai finito il livello di oggi. Torna domani per uno nuovo!
+Risolvila senza aiuti per la seconda stella.
+Terza stella:
+Posa ogni gatto una volta sola.
+Zampe d'aiuto: {0}
+Livello {0}
+Felice!
+Finisci prima il livello precedente!
+Lì dorme già un gatto.
+Togli prima i gatti dal lembo.
+Zampe d'aiuto finite. Tocca un punto riordinato o un lembo per riprenderne una.
+Qui non c'è niente da riordinare.
+<b>{0}</b> vuole dormire in un caldo raggio di sole.
+<b>{0}</b> vuole dormire alla calda luce della lampada.
+<b>{0}</b> vuole dormire al calore del fuoco.
+<b>{0}</b> non vuole stare al sole.
+<b>{0}</b> vuole dormire al buio, lontano dalla luce.
+<b>{0}</b> vuole appoggiare la testa su un cuscino.
+<b>{0}</b> vuole accoccolarsi accanto a <b>{1}</b>.
+<b>{0}</b> è di cattivo umore. Tieni lontano <b>{1}</b>!
+<b>{0}</b> vuole sdraiarsi proprio accanto al gomitolo.
+<b>{0}</b> vuole stare al calduccio, lontano dal bordo.
+Il suo giocattolo ({0}) può stare ovunque.
+Al suo giocattolo ({0}) la luce non dà fastidio.
+Il suo giocattolo ({0}) può stare sul bordo.
+Il suo giocattolo ({0}) non conta.
+Abbracciare un giocattolo non conta.
+Un giocattolo in mezzo va bene.
+Anche il bagliore di una lucina conta.
+Stai lontano anche dal bagliore della lucina.
+Anche il gomitolo portato da un altro gatto conta.
+Letto patchwork
+Soggiorno
+Telo da spiaggia
+Picnic in giardino
+Stanza con tatami
+Baita con camino
+Falò
+Luce del mattino
+Pomeriggio pigro
+Notte stellata
+Scatola dei giochi
+Idee luminose
+Domenica mattina
+Ora dorata
+Luce di lanterna
+Casa piena
+Squadra da sogno
+orsetto
+lucina
+cuscino
+copertina
+libro
+topolino
+ciambella
+calzino
+coniglietto
+pantofola
+pesce
+sasso da compagnia
+gomitolo
+sciarpa
+Trascina ogni gatto sulla coperta. Tutti vogliono un posticino comodo!
+Tocca un gatto per girarlo. Mentre ne porti uno, tocca con un altro dito.
+I libri pesano. Nessuno dorme su una pila di libri.
+Un sole significa che questo gatto vuole dormire in un raggio di sole.
+Una nuvola significa che questo gatto odia il sole. Tienilo all'ombra.
+Questo gatto vuole appoggiare la testa sul cuscino.
+Un cuore significa che due gatti vogliono le coccole. Falli toccare!
+Brontoloni! Questi due gatti non devono toccarsi.
+Questo gatto vuole giocare con il gomitolo. Mettilo proprio accanto.
+Qualcuno ha lasciato un calzino! Toccalo per riordinare. Costa una Zampa d'aiuto.
+Una sola Zampa d'aiuto, ma due disordini. Quale togliere?
+I gatti freddolosi non vogliono toccare il bordo.
+La coperta è piegata! Tocca il bordo piegato per aprirla. Costa una Zampa d'aiuto.
+Una Zampa d'aiuto: aprire la coperta o riordinare? Funziona solo un modo.
+Questo gatto ha portato un giocattolo. Anche lui occupa una casella, ma solo al gatto importa del sole.
+Un gatto freddoloso sta lontano dal bordo. Il suo giocattolo può starci.
+I gatti brontoloni non devono toccarsi. Un giocattolo in mezzo va bene.
+Gli amici devono toccarsi. Abbracciare il giocattolo non conta.
+Una lucina! Illumina la sua casella e le quattro intorno. Conta come posto caldo.
+I gatti che amano il buio vogliono stare lontani dalla lucina.
+Questo gatto porta un gomitolo. Conta come gomitolo per tutti gli altri gatti.
+Una sciarpa lunga occupa due caselle. Come ogni giocattolo, non conta come il gatto.
+Tutti i livelli
+Altri {0} livelli in {1} capitoli
+Tutti i gatti e i giocattoli
+Niente pubblicità. Niente timer. Paghi una volta.
+Il capitolo 1 e il Livello del giorno restano gratis.
+Sblocca tutto
+Ripristina acquisto
+Non ora
+Sblocca tutti i livelli
+Tutti i livelli sbloccati
+Grazie! Tutti i livelli sono aperti.
+Versione di prova: nessuno store collegato, quindi è gratis.
+Lo store non è disponibile in questo momento.
+Niente da ripristinare.
+Primi pisolini
+Lana e calzini
+Apri e divertiti
+Angolini accoglienti
+Sogni a occhi aperti
+Giorno e notte
+Le Zampe d'aiuto riordinano un pasticcio o aprono la coperta, una zampa alla volta. Tocca un punto riordinato o un lembo per riprenderla.
+Quando sono sulla coperta, toccami per girarmi!
+Toccami per girarmi!
+Bloccato? Tocca la lampadina e un gatto salta al suo posto.
+Tieni premuto su di me per accarezzarmi!
+I tuoi gatti
+Non ancora incontrato
+un solo neurone, e pure in prestito
+ha paura del buio
+la più bella, e lo sa
+non è mai stato contento, nemmeno una volta
+si spaventa per un toast
+un gentiluomo, pisolino a orario fisso
+dice tutto con la faccia
+rotondo, e convinto di esserlo
+balla tutto il giorno. e tutta la notte, nel sonno.
+il piccolo. impasta tutto
+il caos in pelliccia
+pensa solo alla cena
+vede cose. forse fantasmi
+più lungo del previsto
+sempre un pochino freddolosa
+I miei gatti sono tutti al calduccio! #Nyatto
+Continua
+Testo più grande
+Mancino
+Informazioni
+Un gioco di {0}
+Caratteri
+Privacy
+Fatto con amore per i gatti e per chi li ama.
+Nyatto non ha pubblicità né tracciamento e non raccoglie dati personali. I tuoi progressi vengono salvati sul dispositivo e, se li usi, nel tuo backup iCloud o Google.
+Sfondi
+Finisci il capitolo {0}
+Salva
+Buon compleanno!
+Oggi è il compleanno di {0}!
+Oggi!
+Eid Mubarak!
+Ramadan Kareem!
+Scatola dei ricordi
+Regali
+Lettere
+Un regalo da {0}!
+Aggiunto alla tua scatola dei ricordi
+Una lettera da {0}!
+Tocca per leggere
+Caro amico,
+Ti aspetta nel livello {0}
+{0}, da {1} (livello {2})
+Tre cuori con {0} aprono questa lettera
+Margherita
+Calzino spaiato
+Conchiglia
+Bottone lucido
+Fiocco per capelli
+Quadrifoglio
+Pigna
+Piuma di cuscino
+Gru di carta
+Vetro di mare
+Adesivo a stella
+Muffola
+Ghianda
+Marshmallow tostato
+Soffione
+Tazzina
+Pompon di lana
+Fragola
+Sasso liscio
+Biglia
+Ho provato a scriverti una lettera, ma ho dimenticato cosa sono le lettere. Grazie per i posticini comodi!
+Grazie per tutti i posti al sole. Il buio fa molta meno paura quando ci sei tu.
+Hai un gusto eccellente per i posti da pisolino. Quasi eccellente quanto i miei baffi.
+L'ultimo pisolino è stato accettabile. Non dire a nessuno che l'ho detto.
+Grazie per i pisolini tranquilli. Nessun toast in giro. Perfetto.
+Grazie per essere sempre puntuale. Il mio pisolino delle due è stato splendido.
+Ho tantissime cose da dirti. Soprattutto: grazie. E poi: più coperte.
+Grazie per i posti spaziosi. C'è un sacco di me da sistemare.
+Grazie per i pisolini a ritmo! Ho ballato nei miei sogni tutta la notte.
+Ho impastato la tua coperta per dirti grazie. Ora è morbidissima.
+Grazie per sopportarmi. Oggi ho fatto cadere solo tre cose!
+Grazie per i pisolini. È ora di cena? Sembra proprio ora di cena.
+Grazie per i posti accoglienti. Il fantasma nell'angolo ti saluta.
+Grazie per aver trovato posto per tutto me. Sto ancora arrivando.
+Grazie per tenermi al caldo. Anche la mia sciarpa ti ringrazia.
+Giorni da gattini
+I gattini sono piccolissimi: una casella ciascuno. Un gattino vuole dormire proprio accanto alla sua mamma.
+Due gattini possono avere la stessa mamma. Tienili entrambi vicino a lei.
+<b>{0}</b> è un gattino e vuole dormire proprio accanto alla sua mamma, <b>{1}</b>.
+Il tuo gatto
+Dai un nome al tuo gatto
+Scegli il suo aspetto
+Più tardi
+Ecco {0}!
+il tuo gattino tutto tuo
+Crea il tuo gatto
+Regole di casa
+Scatole di cartone! Un gatto in una scatola deve starci tutto dentro. Se ci sta, si accomoda.
+Una borsa dell'acqua calda! Un solo gatto se la prende tutta: i gatti non condividono.
+La marea ha bagnato la parte alta dell'asciugamano. Nessun gatto appoggia la testa su una casella bagnata.
+La brezza solleva gli angoli della coperta. Solo un gatto grande (cinque caselle) può tenerne giù uno.
+Due futon uno accanto all'altro. Nessun gatto si sdraia a cavallo dello spazio tra loro.
+Le caselle vicino al fuoco sono calde. Alcuni gatti le adorano, altri le trovano troppo calde.
+Dal falò volano scintille. Nessun gatto lascia la coda su una casella con le scintille.
+<b>{0}</b> vuole fare un pisolino in una scatola. Se ci sta, si accomoda!
+<b>{0}</b> adora il fuoco e vuole una casella calda vicino al camino.
+<b>{0}</b> trova il fuoco troppo caldo e sta lontano dalle caselle calde.
+Un gatto in una scatola deve starci dentro tutto.
+Nessun gatto si sdraia a cavallo dello spazio tra i futon.
+Un solo gatto si prende tutta la borsa dell'acqua calda. I gatti non condividono!
+Nessun gatto vuole la testa bagnata!
+Code lontane dalle scintille!
+Solo un gatto grande (cinque caselle) può tenere giù un angolo ventoso.
+Mucchi di gatti
+Mucchi di gatti! I gattini dormono sulla schiena di un gatto grande, mai sulla coperta. Metti il gattino sulla sua mamma.
+Un gattino per schiena. Ogni gattino vuole la sua mamma.
+Un gattino sulla schiena di un gatto sente ancora il sole o l'ombra della casella sotto.
+<b>{0}</b> è un gattino e vuole dormire sulla sua mamma, <b>{1}</b>.
+<b>{0}</b> vuole dormire sopra <b>{1}</b>.
+<b>{0}</b> vuole che <b>{1}</b> dorma sulla sua schiena.
+<b>{0}</b> non dorme sopra <b>{1}</b>.
+<b>{0}</b> non lascia dormire <b>{1}</b> sulla sua schiena.
+{0} dorme sulla schiena di un gatto grande, non sulla coperta.
+Un gattino si sdraia su un solo gatto.
+Un gattino per schiena!
+Mostra felina
+Partecipa alla mostra
+Rigioca la mostra
+{0} gatti
+Domani apre una nuova mostra.
+Una nuova mostra apre tra {0} giorni.
+Le tue coccarde: {0}
+Vinci la mostra di questa settimana per la tua prima coccarda!
+Una coccarda per la tua collezione!
+Il migliore della mostra!
+Nastro blu!
+Nastro rosa!
+Coccarda vinta!
+Ogni lunedì apre una nuova mostra felina.
+Studio dei pisolini
+Luogo
+Ora
+Mattina
+Pomeriggio
+Tramonto
+Notte
+Gatti: {0}
+A nanna!
+Cambia scena
+Esci dallo studio
+Qui niente desideri: sistema i gatti come preferisci.
+Non c'è posto per altri gatti!
+Scegli almeno un gatto!
+Casa dei gatti
+Tieni premuto un gatto per accarezzarlo.
+Arreda
+Le tue stelle: {0}
+Guadagna più stelle per sbloccare altri mobili.
+Stelle necessarie: {0}
+Cuccia
+Poltrona
+Monstera
+Pila di libri
+Pouf
+Lampada di carta
+Bonsai
+Orsacchiotto
+Camino
+Cesto da picnic
+Sdraio
+Tendina

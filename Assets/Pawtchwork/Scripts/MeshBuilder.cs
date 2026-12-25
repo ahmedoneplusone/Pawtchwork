@@ -171,8 +171,37 @@ namespace Pawtchwork
         }
 
         // ---------------------------------------------------------------- tube along a polyline
+        // A path drawn through a few hand-placed points bends in visible straight pieces. This runs a smooth curve
+        // (Catmull-Rom, through every point) along it. Paths with a sharp corner are meant to be angular (frames,
+        // poles) and are left alone; so are all paths on low-memory phones.
+        public static IList<Vector3> SmoothPath(IList<Vector3> pts)
+        {
+            int np = pts.Count;
+            if (np < 3 || Perf.Lite) return pts;
+            for (int i = 1; i < np - 1; i++)
+            {
+                Vector3 a = pts[i] - pts[i - 1], b = pts[i + 1] - pts[i];
+                if (a.sqrMagnitude < 1e-10f || b.sqrMagnitude < 1e-10f || Vector3.Angle(a, b) > 80f) return pts;
+            }
+            var res = new List<Vector3>(np * 5);
+            for (int i = 0; i < np - 1; i++)
+            {
+                Vector3 p0 = pts[Mathf.Max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Mathf.Min(np - 1, i + 2)];
+                float bend = Mathf.Max(i > 0 ? Vector3.Angle(p1 - p0, p2 - p1) : 0f, i + 2 < np ? Vector3.Angle(p2 - p1, p3 - p2) : 0f);
+                int sub = bend < 4f ? 1 : bend < 20f ? 3 : bend < 45f ? 5 : 7;      // more rings where it turns more
+                for (int k = 0; k < sub; k++)
+                {
+                    float t = (float)k / sub, t2 = t * t, t3 = t2 * t;
+                    res.Add(0.5f * ((2f * p1) + (-p0 + p2) * t + (2f * p0 - 5f * p1 + 4f * p2 - p3) * t2 + (-p0 + 3f * p1 - 3f * p2 + p3) * t3));
+                }
+            }
+            res.Add(pts[np - 1]);
+            return res;
+        }
+
         public void Tube(IList<Vector3> pts, float r0, float r1, Color col, int sides = 8, bool roundEnds = true, System.Func<float, Color> paintAlong = null)
         {
+            pts = SmoothPath(pts);
             int np = pts.Count;
             if (np < 2) return;
             Vector3 prevNormal = Vector3.zero;

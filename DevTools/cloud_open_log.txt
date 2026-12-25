@@ -1,0 +1,14 @@
+start 15:36:31
+opening the project in Unity
+ready 15:37:26
+recompile:
+severity	code	file	line	column	message
+test: output: 
+diagnostics: []
+success: true
+result: export len 69 head nyatto1|r=0|L=1-1:3,1-2:3,1-3:1,1-4:2,1-5:2,2-4:1|D=20261111 || notDone=1-6 done=1-1 stars(done)=3 || merge1 changed=True -> done=True stars=2 day=3 tip=True || merge2 changed=False || merge3 changed=False stars=2 || export has level=True day=True || merge5 (newer reset) changed=True doneCount=1 first=True || merge6 (stale) changed=False notDone done=False || junk changed=False,False || restored doneCount=6
+api: output: 
+diagnostics: []
+success: true
+result: UnityEditor.iOS.Extensions.Xcode | ctors: String pbxProjectPath,String entitlementFilePath,String targetName,String targetGuid | AddiCloud: Boolean enableKeyValueStorage,Boolean enableiCloudDocument,String[] customContainers ; Boolean enableKeyValueStorage,Boolean enableiCloudDocument,Boolean enablecloudKit,Boolean addDefaultContainers,String[] customContainers | GetUnityMainTargetGuid=True
+done 15:37:37

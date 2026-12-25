@@ -1,0 +1,17 @@
+output: 
+diagnostics: [{"severity":"warning","message":"'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'","line":7,"column":53,"id":"CS0618","source":"foreach (var cv in Object.FindObjectsByType<CatView>(FindObjectsSortMode.None))"},{"severity":"warning","message":"'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'","line":7,"column":19,"id":"CS0618","source":"foreach (var cv in Object.FindObjectsByType<CatView>(FindObjectsSortMode.None))"}]
+success: true
+result: Waffle coat 8 Sock mesh Toy_Sock cols 525 main #0C42D2 x360 dE 101.0
+        Miso coat 5 Book mesh Toy_Book cols 1036 main #FF520C x519 dE 101.0
+        Mochi coat 0 Teddy mesh Toy_Teddy_dyed cols 2192 main #1A57A4 x1196 dE 86.5
+        Nutmeg coat 11 Fish mesh Toy_Fish cols 1030 main #078DAB x382 dE 56.1
+        Toffee coat 10 Slipper mesh Toy_Slipper cols 1119 main #0D36A1 x468 dE 69.4
+        Bean coat 4 Blanket mesh Toy_Blanket_dyed cols 1021 main #FF1B50 x555 dE 83.3
+        Juniper coat 6 Mouse mesh Toy_Mouse_dyed cols 1488 main #E9526F x816 dE 57.5
+        Sesame coat 3 YarnBall mesh Toy_YarnBall cols 858 main #FF325C x669 dE 79.1
+        Muffin coat 12 Rock mesh Toy_Rock_dyed cols 1098 main #1F76E9 x825 dE 89.3
+        Tofu coat 9 Bunny mesh Toy_Bunny_dyed cols 2291 main #FF4378 x1196 dE 76.9
+        Biscuit coat 1 NightLight mesh Toy_NightLight cols 713 main #FFC841 x189 dE 99.9
+        Pepper coat 2 Cushion mesh Toy_Cushion cols 906 main #FF325C x741 dE 55.0
+        Plum coat 7 Doughnut mesh Toy_Doughnut cols 2870 main #CC641B x1275 dE 79.1
+

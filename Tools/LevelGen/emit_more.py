@@ -1,0 +1,144 @@
+"""Writes LevelDataMore.cs (chapters 5 to 10) and LevelDataDaily.cs (the Daily Quilt pool) from ch*.json and
+daily_*.json. Every stored solution is checked again here, with the toys' powers in play."""
+import json, random, glob
+import levelgen as G
+
+CAST = ['Mochi', 'Biscuit', 'Pepper', 'Sesame', 'Bean', 'Miso', 'Juniper', 'Plum', 'Waffle', 'Tofu', 'Toffee', 'Nutmeg', 'Muffin', 'Noodle']
+NO_TOY = {1, 3, 13}
+WT = G.WCS
+USED = [0] * len(CAST)
+
+
+def esc(s):
+    return s.replace('\\', '\\\\').replace('"', '\\"')
+
+
+def check(k, L):
+    B = G.Board(L['rows'])
+    cats, til = L['cats'], L['tiling']
+    cover, bodies, pieces = [], [], []
+    for c, t in zip(cats, til):
+        sh, anc, rot, cells = t[0], tuple(t[1]), t[2], [tuple(x) for x in t[3]]
+        piece = [(anc[0] + x, anc[1] + z) for (x, z) in (G.rot(s, rot) for s in G.piece_cells(c))]
+        assert piece == cells, (k, sh, piece, cells)
+        cover += piece
+        bodies.append(piece[:len(G.SHAPES[sh])])
+        pieces.append(tuple(piece))
+    assert len(cover) == len(set(cover)), (k, 'overlap')
+    used = set(cover)
+    assert not (used - set(B.cells)), (k, 'off the quilt')
+    folded = set()
+    opened = 0
+    for f in B.flaps:
+        if not (used & f):
+            folded |= f
+        else:
+            opened += 1
+    tidied = sum(1 for c in used if B.cells[c] in 'cC')
+    assert opened + tidied <= L['paws'], (k, 'paws')
+    left = {c for c in (set(B.cells) - folded - used) if B.cells[c] in '.spqfF'}
+    assert not left, (k, 'uncovered', left)
+    bnd = B.boundary(folded)
+    ctx = G.Ctx(B, cats, pieces)
+
+    def holds(i, wt, o):
+        if wt in G.PAIR:
+            return G.adjacent(bodies[i], bodies[o]) == (wt == G.FRIEND)
+        return G.unary_ok(wt, bodies[i], B, bnd, ctx, i)
+
+    for i, c in enumerate(cats):
+        for (wt, o) in c['wishes']:
+            assert holds(i, wt, o), (k, i, 'wish', wt, o)
+    if L.get('bonus'):
+        assert holds(*L['bonus']), (k, 'bonus')
+
+
+def emit_level(k, L, out):
+    check(k, L)
+    seed = sum(ord(ch) * (i + 3) for i, ch in enumerate(k)) * 97
+    rng = random.Random(seed)
+    n = len(L['cats'])
+    perm = list(range(n)); rng.shuffle(perm)          # new position -> old index
+    pos = {old: new for new, old in enumerate(perm)}
+    kind = {}
+    for new, old in enumerate(perm):
+        c = L['cats'][old]
+        if c.get('toy2') is not None: kind[new] = 'scarf'
+        elif c.get('power'): kind[new] = c['power']
+        elif c.get('toy') is not None: kind[new] = 'toy'
+    best = None
+    for _ in range(3000):
+        cs = rng.sample(range(len(CAST)), n)
+        ok = True
+        for i, kd in kind.items():
+            if kd == 'scarf' and cs[i] != 13: ok = False
+            if kd == 'light' and cs[i] != 1: ok = False
+            if kd in ('toy', 'yarn') and cs[i] in NO_TOY: ok = False
+        if not ok:
+            continue
+        sc = sum(USED[cs[i]] ** 2 for i, kd in kind.items() if kd == 'toy') + rng.random() * 0.5
+        if best is None or sc < best[0]:
+            best = (sc, cs)
+    if best is None:
+        # place the fixed characters by hand, then fill the rest
+        pool = [c for c in range(len(CAST))]
+        cs = [None] * n
+        for i, kd in kind.items():
+            if kd == 'scarf': cs[i] = 13
+            if kd == 'light': cs[i] = 1
+        free = [c for c in pool if c not in cs]
+        rng.shuffle(free)
+        for i in range(n):
+            if cs[i] is None:
+                pick = next(c for c in free if not (kind.get(i) in ('toy', 'yarn') and c in NO_TOY))
+                cs[i] = pick; free.remove(pick)
+        best = (0, cs)
+    coats = best[1]
+    assert len(set(coats)) == n
+    for i, kd in kind.items():
+        if kd == 'toy': USED[coats[i]] += 1
+    lines = []
+    for new, old in enumerate(perm):
+        c = L['cats'][old]; t = L['tiling'][old]
+        ws = []
+        for (wt, o) in c['wishes']:
+            ws.append('W(WishType.%s, %d)' % (WT[wt], pos[o]) if o >= 0 else 'W(WishType.%s)' % WT[wt])
+        s = 'C(%s)' % ', '.join([str(coats[new]), '"%s"' % t[0], str(t[1][0]), str(t[1][1]), str(t[2])] + ws)
+        if c.get('toy') is not None:
+            s += '.Toy(%d, %d)' % tuple(c['toy'])
+            if c.get('toy2') is not None: s += '.Scarf(%d, %d)' % tuple(c['toy2'])
+            elif c.get('power') == 'light': s += '.Light()'
+            elif c.get('power') == 'yarn': s += '.Carry()'
+        lines.append(s)
+    rows = ', '.join('"%s"' % r for r in L['rows'])
+    tail = ')'
+    if L.get('bonus'):
+        bi, bw, bo = L['bonus']
+        tail = ').Bonus(%d, %s)' % (pos[bi], 'W(WishType.%s, %d)' % (WT[bw], pos[bo]) if bo >= 0 else 'W(WishType.%s)' % WT[bw])
+    out.append('            L("%s", "%s", %d, "%s", new[] { %s },' % (k, esc(L['title']), L['paws'], esc(L.get('tip', '')), rows))
+    out.append('                ' + ',\n                '.join(lines) + tail + ',')
+
+
+def write(path, func, comment, levels):
+    out = ['// <auto-generated> by levelgen.py + specs2.py + emit_more.py: every level below was verified solvable by an exhaustive solver.',
+           'namespace Pawtchwork', '{', '    // ' + comment, '    public static partial class LevelData', '    {',
+           '        static LevelDef[] %s() => new[]' % func, '        {']
+    for k, L in levels:
+        emit_level(k, L, out)
+    out += ['        };', '    }', '}']
+    open(path, 'w').write('\n'.join(out) + '\n')
+    print(path, len(levels), 'levels', sum(len(L['cats']) for _, L in levels), 'cats',
+          sum(1 for _, L in levels if L.get('bonus')), 'bonus wishes')
+
+
+d = {}
+for f in glob.glob('ch*.json'):
+    d.update(json.load(open(f)))
+order = sorted(d, key=lambda k: (int(k.split('-')[0]), int(k.split('-')[1])))
+miss = [('%d-%d' % (c, n)) for c in range(5, 11) for n in range(1, 11) if ('%d-%d' % (c, n)) not in d]
+print('missing', miss)
+write('LevelDataMore.cs', 'MakeMore', 'Chapters 5 to 10. .Light() = night-light, .Carry() = carried yarn ball, .Scarf(x, z) = the far end of a two-square scarf, .Bonus(cat, wish) = the bonus wish.', [(k, d[k]) for k in order])
+dd = {}
+for f in glob.glob('daily_*.json'):
+    dd.update(json.load(open(f)))
+write('LevelDataDaily.cs', 'MakeDaily', 'The Daily Quilt pool: one a day, round and round. Every one has a bonus wish.', [(k, dd[k]) for k in sorted(dd)])

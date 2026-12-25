@@ -17,7 +17,7 @@ namespace Pawtchwork.EditorTools
         const string Root = "Assets/Pawtchwork";
         const string ScenePath = Root + "/Scenes/Main.unity";
         const string IconPath = Root + "/Icon/AppIcon.png";
-        public const string BundleId = "com.alhaq.pawtchwork";
+        public const string BundleId = "com.alhaq.meowsaic";
 
         [MenuItem("Pawtchwork/1. Import TMP Essentials")]
         public static string ImportTmp()
@@ -38,7 +38,7 @@ namespace Pawtchwork.EditorTools
             log.Add(MakeScene());
             log.Add(ConfigurePlayer());
             log.Add(ConfigureUrp());
-            log.Add(MakeIcon());
+            log.Add(PawRelease.MakeIcons());
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             string s = string.Join("\n", log);
@@ -88,12 +88,12 @@ namespace Pawtchwork.EditorTools
         static string ConfigurePlayer()
         {
             PlayerSettings.companyName = "Alhaq";
-            PlayerSettings.productName = "Pawtchwork";
-            PlayerSettings.bundleVersion = "1.0.0";
+            PlayerSettings.productName = "Nyatto";      // renamed from Meowsaic on 14 Nov 2026; the bundle id stays com.alhaq.meowsaic
+            PlayerSettings.bundleVersion = "2.1.0";
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, BundleId);
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, BundleId);
-            PlayerSettings.Android.bundleVersionCode = 1;
-            PlayerSettings.iOS.buildNumber = "1";
+            PlayerSettings.Android.bundleVersionCode = 18;
+            PlayerSettings.iOS.buildNumber = "18";
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.allowedAutorotateToPortrait = true;
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;

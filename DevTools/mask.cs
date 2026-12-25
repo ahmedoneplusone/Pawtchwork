@@ -1,0 +1,12 @@
+using UnityEngine;
+var t = Shader.GetGlobalTexture("_PawLightMask") as Texture2D;
+if (t == null) return "no mask";
+var small = new RenderTexture(512, 512, 0);
+Graphics.Blit(t, small);
+var prev = RenderTexture.active; RenderTexture.active = small;
+var s2 = new Texture2D(512, 512, TextureFormat.RGB24, false);
+s2.ReadPixels(new Rect(0, 0, 512, 512), 0, 0); s2.Apply();
+RenderTexture.active = prev;
+System.IO.File.WriteAllBytes(@"D:\Unity\Pawtchwork\Screenshots\mask.png", s2.EncodeToPNG());
+var st = Shader.GetGlobalVector("_PawLightMaskST");
+return "mask " + t.width + " fmt " + t.format + " ST " + st;

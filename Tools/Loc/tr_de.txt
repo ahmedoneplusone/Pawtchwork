@@ -1,0 +1,311 @@
+Spielen
+Tageslevel
+ein gemütliches Katzen-Nickerchen-Puzzle
+Einstellungen
+Musik
+Töne
+Vibration
+Flauschiges Fell
+Ruhige Katzen
+Sprache
+Fortschritt löschen
+Zum Bestätigen erneut tippen
+Fortschritt gelöscht
+Fertig
+Pause
+Weiter
+Neu anfangen
+Alle Level
+Deine Reise
+Zurück
+Heutiges Level spielen
+Nochmal spielen
+Level in diesem Monat: {0}
+Nächstes Level
+Level
+Nochmal
+Schnurrfekt!
+Gemütlich!
+Alles geschafft!
+Alle haben ihren perfekten Platz gefunden.
+Alle {0} Katzen schnarchen zufrieden.
+Nickerchen geschafft!
+Gemütlicher geht es nicht.
+Du hast jede Katze in jedem Level zugedeckt.\nDanke fürs Spielen!
+Weitere Level warten auf dich!
+Du hast das heutige Level geschafft. Komm morgen für ein neues wieder!
+Löse sie ohne Tipps für einen zweiten Stern.
+Dritter Stern:
+Lege jede Katze nur einmal ab.
+Helfende Pfoten: {0}
+Level {0}
+Glücklich!
+Schaffe zuerst das Level davor!
+Dort schläft schon eine Katze.
+Nimm zuerst die Katzen von der Klappe.
+Keine Helfenden Pfoten mehr. Tippe auf eine aufgeräumte Stelle oder eine Klappe, um eine zurückzuholen.
+Hier gibt es nichts aufzuräumen.
+<b>{0}</b> möchte in einem warmen Sonnenstrahl schlafen.
+<b>{0}</b> möchte im warmen Lampenlicht schlafen.
+<b>{0}</b> möchte im warmen Feuerschein schlafen.
+<b>{0}</b> möchte nicht in der Sonne liegen.
+<b>{0}</b> möchte im Dunkeln schlafen, weg vom Licht.
+<b>{0}</b> möchte den Kopf auf ein Kissen legen.
+<b>{0}</b> möchte sich an <b>{1}</b> kuscheln.
+<b>{0}</b> ist mürrisch. Halte <b>{1}</b> fern!
+<b>{0}</b> möchte direkt neben dem Wollknäuel liegen.
+<b>{0}</b> möchte kuschelig liegen, weg vom Rand.
+Das Spielzeug ({0}) darf überall liegen.
+Dem Spielzeug ({0}) macht das Licht nichts aus.
+Das Spielzeug ({0}) darf am Rand liegen.
+Das Spielzeug ({0}) zählt nicht.
+Ein Spielzeug zu umarmen zählt nicht.
+Ein Spielzeug dazwischen ist in Ordnung.
+Der Schein eines Nachtlichts zählt auch.
+Bleib auch dem Schein des Nachtlichts fern.
+Ein Wollknäuel, das eine andere Katze trägt, zählt auch.
+Flickenbett
+Wohnzimmer
+Strandtuch
+Picknick im Garten
+Tatami-Zimmer
+Hütte am Kamin
+Lagerfeuer
+Morgenlicht
+Fauler Nachmittag
+Sternennacht
+Spielzeugkiste
+Helle Köpfe
+Sonntagmorgen
+Goldene Stunde
+Laternenlicht
+Volles Haus
+Traumteam
+Teddy
+Nachtlicht
+Kissen
+Schmusedecke
+Buch
+Maus
+Donut
+Socke
+Hase
+Pantoffel
+Fisch
+Haustier-Stein
+Wollknäuel
+Schal
+Ziehe jede Katze auf die Decke. Jede braucht ein gemütliches Plätzchen!
+Tippe auf eine Katze, um sie zu drehen. Trägst du eine, tippe mit einem anderen Finger.
+Bücher sind schwer. Auf einem Bücherstapel schläft niemand.
+Eine Sonne bedeutet: Diese Katze möchte in einem Sonnenstrahl schlafen.
+Eine Wolke bedeutet: Diese Katze mag keine Sonne. Lass sie im Schatten.
+Diese Katze möchte den Kopf auf das Kissen legen.
+Ein Herz bedeutet: Zwei Katzen wollen kuscheln. Sie müssen sich berühren!
+Mürrisch! Diese beiden Katzen dürfen sich nicht berühren.
+Diese Katze möchte mit dem Wollknäuel spielen. Lege sie direkt daneben.
+Jemand hat eine Socke liegen lassen! Tippe darauf, um aufzuräumen. Das kostet eine Helfende Pfote.
+Nur eine Helfende Pfote, aber zweimal Unordnung. Was soll weg?
+Kuschelkatzen wollen den Rand nicht berühren.
+Die Decke ist gefaltet! Tippe auf den gefalteten Rand, um sie zu öffnen. Das kostet eine Helfende Pfote.
+Eine Helfende Pfote: Decke aufklappen oder aufräumen? Nur ein Weg klappt.
+Diese Katze hat ein Spielzeug dabei. Es braucht auch ein Feld, aber nur die Katze stört sich an der Sonne.
+Eine Kuschelkatze bleibt vom Rand weg. Ihr Spielzeug darf dort liegen.
+Mürrische Katzen dürfen sich nicht berühren. Ein Spielzeug dazwischen ist in Ordnung.
+Freunde müssen sich berühren. Das Spielzeug zu umarmen zählt nicht.
+Ein Nachtlicht! Es beleuchtet sein Feld und die vier darum. Das zählt als warmer Platz.
+Katzen, die es dunkel mögen, wollen vom Nachtlicht wegbleiben.
+Diese Katze trägt ein Wollknäuel. Es zählt für alle anderen Katzen als Wollknäuel.
+Ein langer Schal braucht zwei Felder. Wie jedes Spielzeug zählt er nicht als Katze.
+Alle Level
+{0} weitere Level in {1} Kapiteln
+Alle Katzen und Spielzeuge
+Keine Werbung. Keine Timer. Einmal zahlen.
+Kapitel 1 und das Tageslevel bleiben gratis.
+Alles freischalten
+Kauf wiederherstellen
+Nicht jetzt
+Alle Level freischalten
+Alle Level freigeschaltet
+Danke! Alle Level sind offen.
+Testversion: Kein Store verbunden, daher gratis.
+Der Store ist gerade nicht verfügbar.
+Nichts wiederherzustellen.
+Erste Nickerchen
+Wolle und Socken
+Auffalten und los
+Gemütliche Ecken
+Tagträume
+Tag und Nacht
+Helfende Pfoten räumen Unordnung auf oder falten die Decke auf, je eine Pfote. Tippe auf eine aufgeräumte Stelle oder eine Klappe, um sie zurückzuholen.
+Wenn ich auf der Decke liege, tippe mich an, um mich zu drehen!
+Tippe mich an, um mich zu drehen!
+Komm nicht weiter? Tippe auf die Glühbirne und eine Katze hüpft an ihren Platz.
+Halte deinen Finger auf mir, um mich zu streicheln!
+Deine Katzen
+Noch nicht getroffen
+eine Gehirnzelle, und die nur geliehen
+hat Angst im Dunkeln
+die Hübscheste, und das weiß sie
+war noch nie zufrieden, kein einziges Mal
+erschrickt vor Toast
+ein Gentleman, schläft nach Zeitplan
+sagt alles mit ihrem Gesicht
+rund, und voll dabei
+tanzt den ganzen Tag. und die ganze Nacht, im Schlaf.
+das Baby. knetet alles
+Chaos im Pelzmantel
+denkt nur ans Abendessen
+sieht Dinge. vielleicht Geister
+länger als gedacht
+immer ein kleines bisschen verfroren
+Meine Katzen sind alle zugedeckt! #Nyatto
+Weiter
+Größere Schrift
+Linkshänder
+Über
+Ein Spiel von {0}
+Schriften
+Datenschutz
+Mit Liebe gemacht für Katzen und alle, die sie lieben.
+Nyatto hat keine Werbung und kein Tracking und sammelt keine persönlichen Daten. Dein Fortschritt wird auf deinem Gerät gespeichert und, wenn du sie nutzt, in deiner eigenen iCloud- oder Google-Sicherung.
+Hintergründe
+Beende Kapitel {0}
+Speichern
+Alles Gute zum Geburtstag!
+{0} hat heute Geburtstag!
+Heute!
+Eid Mubarak!
+Ramadan Kareem!
+Erinnerungskiste
+Geschenke
+Briefe
+Ein Geschenk von {0}!
+In deiner Erinnerungskiste
+Ein Brief von {0}!
+Tippe zum Lesen
+Liebe Freundin, lieber Freund,
+Wartet in Level {0} auf dich
+{0}, von {1} (Level {2})
+Drei Herzen mit {0} öffnen diesen Brief
+Gänseblümchen
+Einzelne Socke
+Muschel
+Glänzender Knopf
+Haarschleife
+Vierblättriges Kleeblatt
+Tannenzapfen
+Kissenfeder
+Papierkranich
+Meerglas
+Sternsticker
+Fäustling
+Eichel
+Gerösteter Marshmallow
+Pusteblume
+Tässchen
+Wollbommel
+Erdbeere
+Glatter Kiesel
+Murmel
+Ich wollte dir einen Brief schreiben, aber ich habe vergessen, was Buchstaben sind. Danke für die gemütlichen Plätze!
+Danke für all die sonnigen Plätze. Die Dunkelheit ist viel weniger gruselig, wenn du da bist.
+Du hast einen ausgezeichneten Geschmack bei Schlafplätzen. Fast so ausgezeichnet wie meine Schnurrhaare.
+Das letzte Nickerchen war akzeptabel. Sag niemandem, dass ich das gesagt habe.
+Danke für die ruhigen Nickerchen. Nirgends ein Toast. Perfekt.
+Danke, dass du immer pünktlich bist. Mein Zwei-Uhr-Nickerchen war vorzüglich.
+Ich habe dir so viel zu erzählen. Vor allem: danke. Und: mehr Decken.
+Danke für die geräumigen Plätze. Es gibt eine Menge von mir unterzubringen.
+Danke für die groovigen Nickerchen! Ich habe die ganze Nacht im Traum getanzt.
+Ich habe deine Decke geknetet, um Danke zu sagen. Jetzt ist sie ganz weich.
+Danke, dass du mich aushältst. Heute habe ich nur drei Sachen umgeworfen!
+Danke für die Nickerchen. Ist schon Abendessenszeit? Es fühlt sich nach Abendessen an.
+Danke für die kuscheligen Plätze. Das Gespenst in der Ecke lässt grüßen.
+Danke, dass du Platz für mich ganz gefunden hast. Ich komme immer noch an.
+Danke, dass du mich warm hältst. Mein Schal sagt auch Danke.
+Kätzchentage
+Kätzchen sind winzig: je ein Feld. Ein Kätzchen will direkt neben seiner Mama schlafen.
+Zwei Kätzchen können dieselbe Mama haben. Lass beide neben ihr liegen.
+<b>{0}</b> ist ein Kätzchen und will direkt neben seiner Mama schlafen: <b>{1}</b>.
+Deine Katze
+Gib deiner Katze einen Namen
+Wähle ein Aussehen
+Später
+Das ist {0}!
+deine ganz eigene Katze
+Mach deine eigene Katze
+Hausregeln
+Kartons! Eine Katze in einem Karton muss ganz hineinpassen. Wenn sie passt, bleibt sie sitzen.
+Eine Wärmflasche! Eine Katze bekommt sie ganz: Katzen teilen nicht.
+Die Flut hat das obere Ende des Handtuchs nass gemacht. Keine Katze legt ihren Kopf auf ein nasses Feld.
+Der Wind hebt die Ecken der Decke an. Nur eine große Katze (fünf Felder) kann eine Ecke festhalten.
+Zwei Futons nebeneinander. Keine Katze liegt über der Lücke dazwischen.
+Die Felder am Feuer sind warm. Manche Katzen lieben sie, anderen ist es dort zu heiß.
+Am Lagerfeuer fliegen Funken. Keine Katze lässt ihren Schwanz auf einem Funkenfeld liegen.
+<b>{0}</b> will in einem Karton schlafen. Wenn sie passt, bleibt sie sitzen!
+<b>{0}</b> liebt das Feuer und will ein warmes Feld am Kamin.
+<b>{0}</b> ist das Feuer zu heiß, sie bleibt von den warmen Feldern weg.
+Eine Katze im Karton muss ganz hineinpassen.
+Keine Katze liegt über der Lücke zwischen den Futons.
+Eine Katze bekommt die ganze Wärmflasche. Katzen teilen nicht!
+Keine Katze will einen nassen Kopf!
+Schwänze weg von den Funken!
+Nur eine große Katze (fünf Felder) kann eine windige Ecke festhalten.
+Katzenstapel
+Katzenstapel! Kätzchen schlafen auf dem Rücken einer großen Katze, nie auf der Decke. Leg das Kätzchen auf seine Mama.
+Ein Kätzchen pro Rücken. Jedes Kätzchen will seine eigene Mama.
+Ein Kätzchen auf einem Rücken spürt trotzdem die Sonne oder den Schatten des Feldes darunter.
+<b>{0}</b> ist ein Kätzchen und will auf seiner Mama <b>{1}</b> schlafen.
+<b>{0}</b> will auf <b>{1}</b> schlafen.
+<b>{0}</b> will, dass <b>{1}</b> auf ihrem Rücken schläft.
+<b>{0}</b> schläft nicht auf <b>{1}</b>.
+<b>{0}</b> lässt <b>{1}</b> nicht auf ihrem Rücken schlafen.
+{0} schläft auf dem Rücken einer großen Katze, nicht auf der Decke.
+Ein Kätzchen liegt nur auf einer Katze.
+Ein Kätzchen pro Rücken!
+Katzenschau
+Teilnehmen
+Noch mal antreten
+{0} Katzen
+Morgen beginnt eine neue Schau.
+In {0} Tagen beginnt eine neue Schau.
+Deine Rosetten: {0}
+Gewinne die Schau dieser Woche für deine erste Rosette!
+Eine Rosette für deine Sammlung!
+Best in Show!
+Blaues Band!
+Rosa Band!
+Rosette gewonnen!
+Jeden Montag beginnt eine neue Katzenschau.
+Nickerchen-Studio
+Ort
+Tageszeit
+Morgen
+Nachmittag
+Sonnenuntergang
+Nacht
+Katzen: {0}
+Ab ins Nickerchen!
+Szene ändern
+Studio verlassen
+Hier gibt es keine Wünsche: Leg die Katzen hin, wie du magst.
+Kein Platz für mehr Katzen!
+Wähle mindestens eine Katze!
+Katzenhaus
+Halte eine Katze gedrückt, um sie zu streicheln.
+Einrichten
+Deine Sterne: {0}
+Sammle mehr Sterne, um mehr Möbel freizuschalten.
+Benötigte Sterne: {0}
+Katzenbett
+Sessel
+Monstera
+Bücherstapel
+Sitzpuff
+Papierlampe
+Bonsai
+Teddybär
+Kamin
+Picknickkorb
+Liegestuhl
+Kleines Zelt

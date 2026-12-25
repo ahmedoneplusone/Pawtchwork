@@ -1,4 +1,5 @@
 // Pawtchwork: tiny taptic bridge for iOS.
+// style 0 light, 1 medium, 2 heavy, 3 success, 4 purr (a very soft tick, fired on every beat while a cat is petted)
 #import <UIKit/UIKit.h>
 
 extern "C" void _PawHaptic(int style)
@@ -11,6 +12,18 @@ extern "C" void _PawHaptic(int style)
             [n prepare];
             [n notificationOccurred:UINotificationFeedbackTypeSuccess];
             return;
+        }
+        if (style == 4)
+        {
+            if (@available(iOS 13.0, *))
+            {
+                // kept for the whole run (fired many times a second while petting)
+                static UIImpactFeedbackGenerator *soft = nil;
+                if (soft == nil) soft = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleSoft];
+                [soft impactOccurredWithIntensity:0.5];
+                return;
+            }
+            style = 0;
         }
         UIImpactFeedbackStyle s = UIImpactFeedbackStyleLight;
         if (style == 1) s = UIImpactFeedbackStyleMedium;

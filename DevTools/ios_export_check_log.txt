@@ -1,0 +1,20 @@
+start 05:43:57
+output: 
+diagnostics: []
+success: true
+result: switch to android: True now Android
+recompile on android:
+severity	code	file	line	column	message
+ios export: iOS: Succeeded · 1114.9 MB · 82s · errors 0 · C:/Games/Unity/Pawtchwork/Builds/iOS/Pawtchwork
+entitlements file: True
+<?xml version="1.0" encoding="utf-8"?>
+<plist version="1.0">
+  <dict>
+    <key>com.apple.developer.ubiquity-kvstore-identifier</key>
+    <string>$(TeamIdentifierPrefix)$(CFBundleIdentifier)</string>
+  </dict>
+</plist>
+
+CODE_SIGN_ENTITLEMENTS lines: CODE_SIGN_ENTITLEMENTS = "Unity-iPhone/Nyatto.entitlements";
+plugin in project: True file: True
+done 05:45:35

@@ -1,7 +1,8 @@
 name: Unity check (compile only)
 
 # Opens the project in Unity on a GitHub machine and compiles it. Makes no APK or IPA.
-# Needs the repository secrets UNITY_EMAIL and UNITY_PASSWORD.
+# Needs the repository secrets UNITY_EMAIL and UNITY_PASSWORD. Every run uses the image's own machine id, so the
+# Personal seat is the same one each time ("SameMachine") and none pile up.
 on:
   push:
     branches: [unity-source]
@@ -25,9 +26,17 @@ jobs:
     timeout-minutes: 60
     container:
       image: unityci/editor:ubuntu-6000.6.8f1-base-4
+      options: --shm-size=2g
     steps:
       - name: Check out
         uses: actions/checkout@v4
+
+      - name: Imported assets from the last run
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: library-6000.6.8f1-${{ github.sha }}
+          restore-keys: library-6000.6.8f1-
 
       - name: Sign in to Unity
         env:
@@ -40,7 +49,11 @@ jobs:
           test -n "$UNITY_EMAIL" || { echo "::error::UNITY_EMAIL is empty"; exit 1; }
           test -n "$UNITY_PASSWORD" || { echo "::error::UNITY_PASSWORD is empty"; exit 1; }
           echo "UNITY_LICENSING_CLIENT=$CLIENT" >> "$GITHUB_ENV"
-          "$CLIENT" --activate-all --include-personal --username "$UNITY_EMAIL" --password "$UNITY_PASSWORD"
+          # the logs are public: the seat's number stays out of them
+          rc=0
+          "$CLIENT" --activate-all --include-personal --username "$UNITY_EMAIL" --password "$UNITY_PASSWORD" > "$RUNNER_TEMP/lic.txt" 2>&1 || rc=$?
+          sed -E 's/[0-9]{8,}/***/g' "$RUNNER_TEMP/lic.txt"
+          exit $rc
 
       - name: Compile the game
         run: |
@@ -52,8 +65,3 @@ jobs:
           echo "---- end of the log"
           tail -n 40 "$RUNNER_TEMP/unity.log"
           exit $rc
-
-      - name: Sign out of Unity
-        if: always()
-        run: |
-          if [ -n "$UNITY_LICENSING_CLIENT" ]; then "$UNITY_LICENSING_CLIENT" --return-ulf || echo "::warning::the licence seat was not returned"; fi

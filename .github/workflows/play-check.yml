@@ -42,6 +42,8 @@ jobs:
         run: sh DevTools/ci/signin.sh
 
       - name: Build the test copy
+        env:
+          CONCEPT: ${{ contains(github.event.head_commit.message, '[concept]') }}
         run: |
           sh DevTools/ci/prepare.sh play
           set +e
@@ -54,7 +56,7 @@ jobs:
       - name: Play it
         env:
           # every level only when the commit message says [full] (about 50 minutes)
-          QUICK: ${{ contains(github.event.head_commit.message, '[full]') && '-full' || contains(github.event.head_commit.message, '[few]') && '-few' || contains(github.event.head_commit.message, '[tour]') && '-tour' || '-quick' }}
+          QUICK: ${{ contains(github.event.head_commit.message, '[full]') && '-full' || contains(github.event.head_commit.message, '[few]') && '-few' || contains(github.event.head_commit.message, '[tour]') && '-tour' || contains(github.event.head_commit.message, '[concept]') && '-concept' || '-quick' }}
         run: |
           mkdir -p /tmp/shots
           set +e

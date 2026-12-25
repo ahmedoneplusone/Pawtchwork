@@ -140,6 +140,29 @@ public sealed class PlayCheck : MonoBehaviour
         yield return W(most);
     }
 
+    IEnumerator Sizes()
+    {
+        // how big a square is on a phone, level by level (iPhone 15 shape at a quarter size)
+        yield return Size(590, 1278);
+        for (int i = 0; i < LevelData.All.Length; i++)
+        {
+            yield return Level(i); yield return W(1.6f);
+            var m = MatBox();
+            float cell = Mathf.Abs(G.Cam.WorldToScreenPoint(new Vector3(1f, 0f, G.MatBounds.center.z)).x - G.Cam.WorldToScreenPoint(new Vector3(0f, 0f, G.MatBounds.center.z)).x);
+            Say("size " + G.Level.id + " cats " + G.Cats.Count + " rows " + G.Level.rows.Length + " cols " + G.Level.rows[0].Length + " cellPt " + (cell * 393f / 590f).ToString("0.0") + " matW " + (m.width / Screen.width).ToString("0.00") + " matTop " + (1f - m.yMax / Screen.height).ToString("0.00") + " matBottom " + (1f - m.yMin / Screen.height).ToString("0.00"));
+        }
+    }
+
+    // a try-out of an idea (prepare.sh patches the copy on the GitHub machine, never the game)
+    IEnumerator Concept()
+    {
+        yield return Size(1080, 2340);
+        foreach (int i in new[] { 38, 11, 99, 48 }) { yield return Level(i); yield return W(10f); yield return Shot("c_" + G.Level.id); }
+        yield return Sizes();
+        Say("DONE errors " + _errors + " overlaps " + _overlaps);
+        Application.Quit(0);
+    }
+
     IEnumerator Tour()
     {
         yield return Size(1080, 2340);
@@ -201,15 +224,7 @@ public sealed class PlayCheck : MonoBehaviour
         G.GoHome(); yield return W(10f); yield return Shot("h0_home");
         yield return Open("h1_decor", "ShowDecor"); G.LeaveHome(); yield return W(3f);
 
-        // how big a square is on a phone, level by level (iPhone 15 shape at a quarter size)
-        yield return Size(590, 1278);
-        for (int i = 0; i < LevelData.All.Length; i++)
-        {
-            yield return Level(i); yield return W(1.6f);
-            var m = MatBox();
-            float cell = Mathf.Abs(G.Cam.WorldToScreenPoint(new Vector3(1f, 0f, G.MatBounds.center.z)).x - G.Cam.WorldToScreenPoint(new Vector3(0f, 0f, G.MatBounds.center.z)).x);
-            Say("size " + G.Level.id + " cats " + G.Cats.Count + " rows " + G.Level.rows.Length + " cols " + G.Level.rows[0].Length + " cellPt " + (cell * 393f / 590f).ToString("0.0") + " matW " + (m.width / Screen.width).ToString("0.00") + " matTop " + (1f - m.yMax / Screen.height).ToString("0.00") + " matBottom " + (1f - m.yMin / Screen.height).ToString("0.00"));
-        }
+        yield return Sizes();
         Say("DONE errors " + _errors + " overlaps " + _overlaps);
         Application.Quit(0);
     }
@@ -247,6 +262,7 @@ public sealed class PlayCheck : MonoBehaviour
         }
 
         if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-tour") >= 0) { yield return Tour(); yield break; }
+        if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-concept") >= 0) { yield return Concept(); yield break; }
 
         // the first level's notes
         yield return Level(0);

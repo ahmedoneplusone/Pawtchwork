@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: unity-licence
+  group: play-check
   cancel-in-progress: false
 
 jobs:
@@ -52,10 +52,13 @@ jobs:
           exit $rc
 
       - name: Play it
+        env:
+          # every level only when the commit message says [full] (about 50 minutes)
+          QUICK: ${{ contains(github.event.head_commit.message, '[full]') && '-full' || '-quick' }}
         run: |
           mkdir -p /tmp/shots
           set +e
-          timeout 3600 xvfb-run -a -s "-screen 0 2200x2400x24 +extension GLX" Builds/Linux/Nyatto.x86_64 -force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-height 1920 -logFile /tmp/shots/player.log
+          timeout 3600 xvfb-run -a -s "-screen 0 2200x2400x24 +extension GLX" Builds/Linux/Nyatto.x86_64 -force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-height 1920 -logFile /tmp/shots/player.log $QUICK
           echo "player exit $?"
           cat /tmp/shots/report.txt
           tail -n 25 /tmp/shots/player.log

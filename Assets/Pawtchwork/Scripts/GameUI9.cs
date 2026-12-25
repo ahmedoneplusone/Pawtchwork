@@ -168,7 +168,13 @@ namespace Pawtchwork
             if (want == _handedNow || _hud == null) return;
             _handedNow = want;
             foreach (var n in new[] { "Menu", "Hint", "Undo", "TitleCard", "Paws", "CatStrip", "Photo", "Scene" })     // Photo, Scene: the Nap Studio (GameUI15.cs)
-                if (_hud.Find(n) is RectTransform rt) Mirror(rt);
+                if (_hud.Find(n) is RectTransform rt)
+                {
+                    // from where it rests, not from the middle of its drop-in
+                    rt.anchoredPosition = UiFx.Home(rt);
+                    Mirror(rt);
+                    UiFx.Rehome(rt);
+                }
             SetupWishStrip();
             ClaimSlot(null);        // the speech slot is on the other side now
         }

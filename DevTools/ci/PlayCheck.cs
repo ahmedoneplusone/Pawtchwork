@@ -130,6 +130,8 @@ public sealed class PlayCheck : MonoBehaviour
         yield return W(1f);
         yield return Shot("00_title");
 
+        bool quick = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-quick") >= 0;
+
         // the first level's notes
         yield return Level(0);
         yield return W(2.6f);
@@ -162,7 +164,7 @@ public sealed class PlayCheck : MonoBehaviour
 
         // left-handed, larger text, a tall phone, a tablet
         SaveData.LeftHanded = true; U.SendMessage("ApplyHanded");
-        yield return Level(11); yield return W(3f); Check("left-handed tip"); yield return Shot("30_left_handed");
+        yield return Level(11); yield return W(3f); Check("left-handed tip"); foreach (var n in new[] { "Menu", "Hint", "Undo" }) { var b = Box((RectTransform)Hud().Find(n)); Say("left-handed " + n + " " + b); if (b.xMin < 0 || b.xMax > Screen.width) { _overlaps++; Say("BUTTON OFF SCREEN " + n); } } yield return Shot("30_left_handed");
         U.CoachButton("Hint", Loc.T("Stuck? Tap the bulb and a cat hops into its spot."), 7f); yield return W(0.7f);
         Check("left-handed bulb note"); yield return Shot("31_left_handed_note");
         SaveData.LeftHanded = false; U.SendMessage("ApplyHanded");
@@ -176,7 +178,7 @@ public sealed class PlayCheck : MonoBehaviour
         yield return Size(1080, 1920);
 
         // the other rooms
-        G.GoToLevelSelect(); yield return W(2.5f); yield return Shot("40_map");
+        G.GoToLevelSelect(); yield return W(8f); yield return Shot("40_map");
         G.GoToTitle(); yield return W(2.5f); U.ShowSettings(true); yield return W(1f); yield return Shot("41_settings"); U.ShowSettings(false); yield return W(0.6f);
         U.ShowAlbum(true); yield return W(1.2f); yield return Shot("42_album"); U.ShowAlbum(false); yield return W(0.6f);
         U.ShowDaily(true); yield return W(1.2f); yield return Shot("43_daily"); U.ShowDaily(false); yield return W(0.6f);
@@ -186,7 +188,7 @@ public sealed class PlayCheck : MonoBehaviour
         G.StartStudio(); yield return W(3f); U.ShowTip(Loc.T("Cardboard boxes! A cat in a box must fit all the way inside it. If it fits, it sits.")); yield return W(1.5f);
         Check("studio"); yield return Shot("46_studio");
         G.LeaveStudio(); yield return W(2.5f);
-        G.GoHome(); yield return W(3f); yield return Shot("47_cat_home"); G.LeaveHome(); yield return W(2.5f);
+        G.GoHome(); yield return W(10f); yield return Shot("47_cat_home"); G.LeaveHome(); yield return W(2.5f);
 
         // the recordings
         Say("mews " + Resources.LoadAll<AudioClip>("Audio/Cat").Length + " cat clips load");
@@ -195,16 +197,19 @@ public sealed class PlayCheck : MonoBehaviour
         yield return Size(540, 960);
         int won = 0, all = 0;
         var list = new List<int>();
+        if (quick) { list.AddRange(new[] { 49, 97, 107, 117, 127 }); }
+        else {
         for (int i = 0; i < LevelData.All.Length; i++) list.Add(i);
         for (int i = 0; i < LevelData.Show.Length; i++) list.Add(2000 + i);
         for (int i = 0; i < LevelData.Daily.Length; i += 6) list.Add(1000 + i);
+        }
         foreach (int i in list)
         {
             all++;
             yield return Level(i);
             string id = G.Level.id;
             if (!string.IsNullOrEmpty(G.Level.tip)) U.ShowTip(Loc.T(G.Level.tip));
-            yield return W(0.5f); Check(id + " tip");
+            yield return W(quick ? 3f : 1.5f); Check(id + " tip");      // the camera has settled
             for (int c = 0; c < G.Cats.Count; c++) { G.PeekCat(c); yield return null; yield return null; Check(id + " wish " + c); }
             for (int h = 0; h < 16 && G.Current == GameController.State.Playing; h++) { G.Hint(); yield return W(0.12f); }
             float end = Time.realtimeSinceStartup + 4f;

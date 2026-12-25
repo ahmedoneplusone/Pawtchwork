@@ -25,6 +25,9 @@ namespace Pawtchwork
             return p;
         }
 
+        // it rests somewhere else now (left-handed mode mirrors the HUD)
+        public static void Rehome(RectTransform rt) { if (rt != null) _home[rt] = rt.anchoredPosition; }
+
         static void SetAlpha(Graphic g, float a) { var c = g.color; c.a = a; g.color = c; }
 
         static CanvasGroup Group(Component c)

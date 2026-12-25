@@ -56,6 +56,14 @@ jobs:
           sed -E 's/[0-9]{8,}/***/g' "$RUNNER_TEMP/lic.txt"
           exit $rc
 
+      # each image carries one platform module; PawRelease.cs only names this one Android type
+      - name: Stand-in for the Android module (this machine only)
+        run: |
+          mkdir -p Assets/CiOnly/Editor
+          cat > Assets/CiOnly/Editor/AndroidStandIn.cs <<'CS'
+          namespace UnityEditor.Android { public static class AndroidPlatformIconKind { public static readonly UnityEditor.PlatformIconKind Adaptive = null; } }
+          CS
+
       - name: Compile the game
         run: |
           set +e

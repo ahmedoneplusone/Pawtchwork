@@ -1,0 +1,100 @@
+name: Build iOS IPA from source (unsigned)
+
+# Unity exports the Xcode project on Linux, then a Mac compiles it without signing. Starts only when
+# .github/ipa-request.txt changes: a build is made when Ahmed asks for one.
+on:
+  push:
+    branches: [unity-source]
+    paths: ['.github/ipa-request.txt']
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    concurrency:
+      group: unity-licence
+      cancel-in-progress: false
+    container:
+      image: unityci/editor:ubuntu-6000.6.8f1-ios-4
+      options: --shm-size=2g
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: library-ios-6000.6.8f1-${{ github.sha }}
+          restore-keys: |
+            library-ios-6000.6.8f1-
+            library-6000.6.8f1-
+      - name: Sign in to Unity
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: sh DevTools/ci/signin.sh
+      - name: Export the Xcode project
+        run: |
+          sh DevTools/ci/prepare.sh
+          set +e
+          unity-editor -batchmode -nographics -buildTarget iOS -projectPath "$GITHUB_WORKSPACE" -executeMethod CiBuild.Ios -logFile "$RUNNER_TEMP/unity.log"
+          rc=$?
+          grep -E "error CS|\[CI\]|\[PawBuild\]|Scripts have compiler errors|Error building" "$RUNNER_TEMP/unity.log" | sort -u | head -40
+          test $rc -eq 0 || tail -n 80 "$RUNNER_TEMP/unity.log"
+          ls Builds/iOS/Pawtchwork
+          test -f Builds/iOS/Pawtchwork/Unity-iPhone/Nyatto.entitlements && echo "iCloud entitlements: in"
+          exit $rc
+      - name: Pack it
+        run: tar -C Builds/iOS -czf "$RUNNER_TEMP/xcode.tgz" Pawtchwork && ls -la "$RUNNER_TEMP/xcode.tgz" && mv "$RUNNER_TEMP/xcode.tgz" /tmp/xcode.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xcode-project
+          path: /tmp/xcode.tgz
+          retention-days: 3
+          compression-level: 0
+
+  ipa:
+    needs: export
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: xcode-project
+      - name: Unpack and pick the newest Xcode
+        run: |
+          mkdir proj && tar -xzf xcode.tgz -C proj && rm xcode.tgz
+          XC=$(ls -d /Applications/Xcode_*.app | grep -E 'Xcode_[0-9.]+\.app$' | sort -t_ -k2 -V | tail -1)
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
+          cd proj/Pawtchwork
+          find . -name "*.sh" -exec chmod +x {} +
+          test -d Il2CppOutputProject/IL2CPP/build && chmod -R +x Il2CppOutputProject/IL2CPP/build
+          file Il2CppOutputProject/IL2CPP/build/deploy*/il2cpp || true
+      - name: Build the app (no signing)
+        working-directory: proj/Pawtchwork
+        run: |
+          set +e
+          xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            COMPILER_INDEX_STORE_ENABLE=NO build > xcodebuild.log 2>&1
+          rc=$?
+          grep -E "error:|\*\* BUILD" xcodebuild.log | head -60
+          test $rc -eq 0 || tail -n 60 xcodebuild.log
+          exit $rc
+      - name: Package
+        working-directory: proj/Pawtchwork
+        run: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          V=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Info.plist")
+          for k in CFBundleIdentifier CFBundleDisplayName CFBundleShortVersionString CFBundleVersion MinimumOSVersion; do echo "$k $(/usr/libexec/PlistBuddy -c "Print $k" "$APP/Info.plist")"; done
+          mkdir -p Payload && cp -R "$APP" Payload/ && zip -qry "Nyatto-$V.ipa" Payload
+          ls -la *.ipa; shasum -a 256 *.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nyatto-ipa
+          path: proj/Pawtchwork/Nyatto-*.ipa
+          retention-days: 14
+          compression-level: 0

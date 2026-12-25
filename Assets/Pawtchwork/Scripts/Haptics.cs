@@ -68,6 +68,8 @@ namespace Pawtchwork
 #endif
 
         // Never called at runtime; referencing it makes Unity add the Android VIBRATE permission.
+#if UNITY_ANDROID || UNITY_IOS
         public static void RequestVibratePermission() { Handheld.Vibrate(); }
+#endif
     }
 }

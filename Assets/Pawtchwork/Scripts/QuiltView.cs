@@ -76,7 +76,7 @@ namespace Pawtchwork
             foreach (Transform c in transform) Destroy(c.gameObject);
             _clutter.Clear(); _ghost.Clear(); _flapPivot.Clear(); _flapOut.Clear(); _flapLen.Clear(); _flapRoll.Clear();
             _flapOpenTab.Clear(); _flapCloseTab.Clear(); _flapAnims.Clear();
-            _previewCells = null; _hintCells = null; _lastSig = null;
+            _previewCells = null; _hintCells = null; _lastSig = null; _dents.Clear(); _footFill = _footLine = null;
 
             // main rug over the non-flap cells
             float minX = 1e3f, maxX = -1e3f, minZ = 1e3f, maxZ = -1e3f;
@@ -380,6 +380,7 @@ namespace Pawtchwork
             _previewCells = cells;
             _previewValid = valid;
             RefreshFrames(false);
+            ShowFootprint(cells, valid);        // QuiltView3.cs
         }
 
         public void HidePreview() => ShowPreview(null, true);
@@ -695,6 +696,7 @@ namespace Pawtchwork
             if (_hintCells != null && Time.time >= _hintUntil) _hintCells = null;
             RefreshFrames(false);
             RulesTick();
+            UpdateDents();
             // gently bob the unroll tabs so they read as tappable
             float bob = Mathf.Sin(Time.time * 3f) * 0.05f;
             foreach (var t in _flapOpenTab) if (t != null && t.activeSelf) t.transform.localScale = Vector3.one * (1f + bob);

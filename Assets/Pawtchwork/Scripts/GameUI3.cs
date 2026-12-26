@@ -81,14 +81,22 @@ namespace Pawtchwork
             ShowUnlock(false);
         }
 
+        GameObject _unlockRow;
         void RefreshUnlock()
         {
             if (_unlockSettingsLabel != null) _unlockSettingsLabel.text = Shop.Owned ? Loc.T("All levels unlocked") : Loc.T("Unlock all levels");
+            // once bought there is nothing to press: the row goes and the card closes up
+            if (_unlockRow != null)
+            {
+                _unlockRow.SetActive(!Shop.Owned);
+                if (_settingsCard != null) _settingsCard.sizeDelta = new Vector2(_settingsCard.sizeDelta.x, _settingsTall - (Shop.Owned ? 126f : 0f));
+            }
             if (_unlock == null) return;
             _unlockCount.text = Loc.F("{0} more levels in {1} chapters", Shop.PaidLevels, Shop.PaidChapters);
             string price = Shop.Price;
             _unlockBuyLabel.text = Shop.Owned ? Loc.T("All levels unlocked") : (price.Length > 0 ? Loc.T("Unlock everything") + "  " + price : Loc.T("Unlock everything"));
-            _unlockBuy.interactable = !Shop.Owned;
+            _unlockBuy.gameObject.SetActive(!Shop.Owned);
+            if (Shop.Owned) _unlockNote.text = Loc.T("All levels unlocked") + "";
             _unlockRestore.gameObject.SetActive(!Shop.Owned);
         }
 
@@ -108,6 +116,7 @@ namespace Pawtchwork
         {
             var b = UiKit.Button(card, "Unlock", "Unlock all levels", Pink, new Vector2(560, 112), 46, "star");
             UiKit.Place(RT(b), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, bottom), new Vector2(560, 112));
+            _unlockRow = b.gameObject;
             _unlockSettingsLabel = b.GetComponentInChildren<TextMeshProUGUI>();
             b.onClick.AddListener(() => ShowUnlock(true));
             RefreshUnlock();

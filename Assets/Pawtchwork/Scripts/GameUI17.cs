@@ -27,7 +27,7 @@ namespace Pawtchwork
             Rect hud = _hud.rect;
             float mid = _titleCard.localPosition.x + _titleCard.rect.center.x;
             lo = hud.xMin + 28f; hi = hud.xMax - 28f;
-            foreach (var n in new[] { "Menu", "Hint", "Undo", "Photo" })
+            foreach (var n in new[] { "Menu", "Hint", "Undo", "Redo", "Photo" })
                 if (_hud.Find(n) is RectTransform b && b.gameObject.activeSelf)
                     SlotAvoid(b.localPosition.x + b.rect.xMin, b.localPosition.x + b.rect.xMax, mid, ref lo, ref hi);
             if (tall && _strip != null)

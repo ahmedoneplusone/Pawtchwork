@@ -19,14 +19,6 @@ namespace Pawtchwork
         static readonly Color Apricot = Palette.Hex("#F29E5C");
 
         // ------------------------------------------------------------------ the title's house button
-        void BuildHomeButton()
-        {
-            var b = UiKit.RoundButton(_title, "Home", "house", Apricot, 112);
-            UiKit.Place(RT(b), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-44, -330), new Vector2(112, 112));
-            b.onClick.AddListener(() => GameController.I.GoHome());
-            _homeDot = NewDot(b.transform, new Vector2(98, -14), 34f);
-        }
-
         void RefreshHomeDot()
         {
             if (_homeDot != null) _homeDot.SetActive(HomeDecor.NewCount() > 0);

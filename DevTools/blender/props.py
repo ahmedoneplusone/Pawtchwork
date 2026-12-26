@@ -1500,6 +1500,179 @@ def fireplace():
         x += w; k += 1
 
 
+# ================================================================== cat cafe
+def latte(at=(0, 0, 0), saucer=True, color='#F6F1E6'):
+    x, y, z = at
+    c = mat('lattecup' + color, color, 0.2, 0.0, 0.6)
+    if saucer:
+        cyl(0.24, 0.025, (x, y, z + 0.013), c, bev=0.012); torus(0.215, 0.014, (x, y, z + 0.03), c)
+        cyl(0.012, 0.2, (x + 0.05, y - 0.19, z + 0.045), mat('spoon', '#D9D9DE', 0.2, 0.0, 0.6), rot=(0, 90, 18), bev=0.004)
+    cup(0.1, 0.155, 0.16, (x, y, z + 0.02), c, 0.016)
+    cyl(0.142, 0.012, (x, y, z + 0.155), mat('coffee', '#B4753F', 0.25, 0.0, 0.4), bev=0.0)
+    foam = mat('foam', '#FFF1DC', 0.5, 0.2)
+    # a cat's face in the milk foam
+    ball(1.0, (x, y - 0.008, z + 0.163), foam, scale=(0.078, 0.066, 0.006))
+    for sx in (-1, 1):
+        slab([(x + sx * 0.072, y + 0.02), (x + sx * 0.062, y + 0.09), (x + sx * 0.012, y + 0.05)], 0.006, foam, z + 0.16)
+        ball(1.0, (x + sx * 0.03, y + 0.004, z + 0.169), mat('coffeeeye', '#6B3E26', 0.4), scale=(0.009, 0.013, 0.004))
+    ball(1.0, (x, y - 0.016, z + 0.169), mat('coffeeeye', '#6B3E26', 0.4), scale=(0.009, 0.006, 0.004))
+    torus(0.062, 0.018, (x - 0.19, y, z + 0.1), c, rot=(90, 0, 0))
+
+
+def croissant(at=(0, 0, 0), s=1.0, plate=True, turn=0.0):
+    x, y, z = at
+    if plate:
+        p = mat('plate', '#BFE3DC', 0.2, 0.0, 0.6)
+        cyl(0.31 * s, 0.03, (x, y, z + 0.016), p, bev=0.014); torus(0.285 * s, 0.018, (x, y, z + 0.036), p)
+    c = mat('pastry', '#D98E3F', 0.38, 0.0, 0.35)
+    nz = noise(c, 14.0, 5.0); tint_by(c, nz.outputs['Fac'], '#B9661F', '#F2BE6B'); bump(c, nz.outputs['Fac'], 0.25, 0.01)
+    for k in range(9):
+        a = math.radians(turn + 200 + k * 17.5); t = abs(k - 4) / 4.0
+        r = 0.19 * s; w = (0.098 - 0.056 * t * t) * s
+        o = ball(1.0, (0, 0, 0), c, scale=(0.034 * s + 0.004, w, w * 0.86))
+        o.rotation_euler = (0, 0, a + math.pi / 2 * 0 + 0.0); o.rotation_euler[2] = a + math.pi / 2
+        o.location = (x + math.cos(a) * r, y + math.sin(a) * r + 0.1 * s, z + 0.04 + w * 0.8)
+
+
+def cafe_table():
+    w = wood('cafewood', '#C98E58', '#8A5530')
+    cyl(0.78, 0.07, (0, 0, 0.62), w, bev=0.03)
+    rim = mat('caferim', '#7A4A2E', 0.4, 0.0, 0.3); torus(0.775, 0.03, (0, 0, 0.62), rim)
+    cyl(0.07, 0.6, (0, 0, 0.3), rim); cyl(0.36, 0.05, (0, 0, 0.03), rim)
+    latte((-0.28, 0.16, 0.655)); croissant((0.26, -0.18, 0.655), 0.95, True, 20)
+    v = mat('budvase', '#F2A7A0', 0.25, 0.0, 0.5); cup(0.05, 0.06, 0.15, (0.24, 0.34, 0.655), v, 0.012)
+    fl = mat('budflower', '#FFD45E', 0.5, 0.3)
+    for k in range(6):
+        a = k / 6 * 2 * math.pi; ball(1.0, (0.24 + math.cos(a) * 0.055, 0.34 + math.sin(a) * 0.055, 0.87), mat('budpetal', '#FFF8F0', 0.5, 0.3), scale=(0.038, 0.038, 0.014))
+    ball(0.03, (0.24, 0.34, 0.88), fl)
+
+
+def cafe_stool(color, name):
+    leg = mat('stoolleg', '#8A5A38', 0.45, 0.0, 0.2)
+    for k in range(4):
+        a = math.radians(45 + 90 * k); cyl(0.03, 0.42, (math.cos(a) * 0.25, math.sin(a) * 0.25, 0.21), leg)
+    f = fabric('stool' + name, color)
+    ball(1.0, (0, 0, 0.45), f, scale=(0.37, 0.37, 0.1)); torus(0.34, 0.022, (0, 0, 0.44), mat('piping' + name, '#FFF3E0', 0.7, 0.4))
+    ball(0.028, (0, 0, 0.55), mat('stoolbutton' + name, '#FFF3E0', 0.6, 0.3))
+
+
+def cake_stand():
+    st = mat('cakestand', '#F6D3DD', 0.18, 0.0, 0.7)
+    cyl(0.07, 0.2, (0, 0, 0.1), st); cyl(0.42, 0.03, (0, 0, 0.21), st, bev=0.014); torus(0.41, 0.02, (0, 0, 0.225), st)
+    sponge = mat('sponge', '#FFF4E4', 0.55, 0.3); cyl(0.29, 0.18, (0, 0, 0.32), sponge, bev=0.045)
+    drip = mat('drip', '#F48FB1', 0.3, 0.0, 0.5); cyl(0.27, 0.04, (0, 0, 0.42), drip, bev=0.018)
+    r = random.Random(3)
+    for k in range(8):
+        a = k / 8 * 2 * math.pi
+        ball(1.0, (math.cos(a) * 0.205, math.sin(a) * 0.205, 0.455), mat('cream', '#FFFDF8', 0.5, 0.3), scale=(0.05, 0.05, 0.036))
+        ball(0.031, (math.cos(a) * 0.205, math.sin(a) * 0.205, 0.5), mat('strawb', '#E0344A', 0.3, 0.0, 0.5))
+    ink = mat('choco', '#6B3E26', 0.4)
+    # a chocolate paw in the middle
+    ball(1.0, (0, -0.025, 0.442), ink, scale=(0.058, 0.046, 0.01))
+    for sx, sy in ((-0.062, 0.03), (-0.022, 0.058), (0.022, 0.058), (0.062, 0.03)): ball(1.0, (sx, sy, 0.442), ink, scale=(0.019, 0.022, 0.009))
+
+
+def cat_tree():
+    base = fabric('treebase', '#F3E3CC'); rope = mat('sisal', '#D9B98A', 0.9, 0.3)
+    nt = noise(rope, 40.0, 4.0); bump(rope, nt.outputs['Fac'], 0.5, 0.02)
+    box((0.95, 0.95, 0.08), (0, 0, 0.04), base, bev=0.04)
+    cyl(0.09, 0.7, (-0.2, 0.15, 0.4), rope); cyl(0.09, 0.4, (0.25, -0.2, 0.25), rope)
+    teal = fabric('treeteal', '#7CCBBE'); cream = fabric('treecream', '#FFF6E8')
+    cyl(0.34, 0.07, (-0.2, 0.15, 0.78), base, bev=0.03); torus(0.29, 0.07, (-0.2, 0.15, 0.84), teal); ball(1.0, (-0.2, 0.15, 0.82), cream, scale=(0.27, 0.27, 0.05))
+    cyl(0.29, 0.06, (0.25, -0.2, 0.47), base, bev=0.03); ball(1.0, (0.25, -0.2, 0.5), fabric('treepink', '#F6B5C4'), scale=(0.25, 0.25, 0.05))
+    ball(0.055, (0.42, 0.25, 0.2), mat('pompom', '#F2C14E', 0.9, 0.9)); tube([Vector((0.1, 0.3, 0.76)), Vector((0.3, 0.3, 0.5)), Vector((0.42, 0.25, 0.25))], 0.008, cream)
+
+
+def bean_sack():
+    s = fabric('burlap', '#C9A26B', 0.3, 0.95, 0.5, 90.0)
+    ball(1.0, (0, 0, 0.17), s, scale=(0.36, 0.33, 0.2)); torus(0.225, 0.055, (0, 0, 0.33), s)
+    b = mat('bean', '#5B3420', 0.3, 0.0, 0.4); r = random.Random(8)
+    cyl(0.21, 0.04, (0, 0, 0.32), b)
+    for k in range(70):
+        a = r.uniform(0, 6.283); d = math.sqrt(r.random()) * 0.2
+        o = ball(1.0, (0, 0, 0), b, scale=(0.034, 0.023, 0.017), segs=16); o.location = (math.cos(a) * d, math.sin(a) * d, 0.35 + r.uniform(0, 0.02)); o.rotation_euler = (r.uniform(-.3, .3), r.uniform(-.3, .3), r.uniform(0, 6))
+
+
+# ================================================================== snowy balcony
+def snow_mat():
+    if 'snow' in bpy.data.materials: return bpy.data.materials['snow']
+    m = mat('snow', '#F4F9FF', 0.55, 0.5, 0.0, 0.3); nz = noise(m, 9.0, 8.0); bump(m, nz.outputs['Fac'], 0.18, 0.03); return m
+
+
+def snow_pile(seed):
+    r = random.Random(seed); s = snow_mat()
+    for k in range(7):
+        a = r.uniform(0, 6.283); d = r.uniform(0.0, 0.42)
+        o = ball(1.0, (0, 0, 0), s); q = r.uniform(0.2, 0.42) * (1 - d * 0.7)
+        o.scale = (q * r.uniform(1.0, 1.5), q * r.uniform(0.8, 1.2), q * 0.42); o.location = (math.cos(a) * d * 1.3, math.sin(a) * d, 0.02)
+
+
+def snowman():
+    s = snow_mat()
+    ball(0.42, (0, -0.02, 0.3), s); ball(0.3, (0, 0.2, 0.72), s)
+    ink = mat('coal', '#33282C', 0.5)
+    for sx in (-1, 1):
+        slab([(sx * 0.27, 0.32), (sx * 0.25, 0.56), (sx * 0.07, 0.45)], 0.12, s, 0.76, 0.03)
+        slab([(sx * 0.235, 0.36), (sx * 0.225, 0.5), (sx * 0.12, 0.44)], 0.02, mat('snowear', '#F6A9B8', 0.6), 0.885)
+        ball(0.032, (sx * 0.1, 0.17, 0.995), ink)
+        for k in (-1, 1): tube([Vector((sx * 0.16, 0.1 + k * 0.012, 0.95)), Vector((sx * 0.34, 0.09 + k * 0.05, 0.86))], 0.007, ink)
+    ball(1.0, (0, 0.11, 1.01), mat('snownose', '#F2807F', 0.4), scale=(0.032, 0.024, 0.02))
+    sc = knit('snowscarf', '#E0455A', '#A82A3E')
+    torus(0.27, 0.075, (0, 0.05, 0.55), sc, scale=(1, 0.95, 1)); box((0.13, 0.34, 0.05), (0.2, -0.22, 0.6), sc, rot=(30, 0, 12), bev=0.02)
+    for y in (-0.14, -0.27): ball(0.032, (0, y, 0.67 + y * 0.3), ink)
+
+
+def fir_pot():
+    pot(0.27, 0.26, '#C96F4A', name='firpot')
+    g = mat('firgreen', '#3F8A5C', 0.7, 0.3); s = snow_mat(); r = random.Random(4)
+    for ring, (rad, z, n) in enumerate(((0.62, 0.42, 13), (0.47, 0.66, 11), (0.31, 0.9, 9), (0.15, 1.1, 6))):
+        for k in range(n):
+            a = (k + ring * 0.5) / n * 2 * math.pi
+            o = ball(1.0, (0, 0, 0), g, scale=(rad * 0.5, 0.085, 0.06)); o.location = (math.cos(a) * rad * 0.5, math.sin(a) * rad * 0.5, z); o.rotation_euler = (0, 0.32, a)
+            if (k + ring) % 2 == 0:
+                q = ball(1.0, (0, 0, 0), s, scale=(rad * 0.17, 0.062, 0.03)); q.location = (math.cos(a) * rad * 0.76, math.sin(a) * rad * 0.76, z + 0.0); q.rotation_euler = (0, 0.32, a)
+    cols = ['#FFC93C', '#FF6F8E', '#6FC3F2', '#FF9F5A']
+    for k in range(15):
+        t = k / 14; a = t * 6.283 * 2.6; rad = 0.52 * (1 - t) + 0.05
+        ball(0.036, (math.cos(a) * rad, math.sin(a) * rad, 0.55 + t * 0.55), mat('firlight%d' % (k % 4), cols[k % 4], 0.2, 0.0, 0.7))
+    st = mat('firstar', '#FFD03A', 0.25, 0.0, 0.6); pts = []
+    for k in range(10):
+        a = math.pi / 2 + k * math.pi / 5; q = 0.14 if k % 2 == 0 else 0.062; pts.append((math.cos(a) * q, math.sin(a) * q))
+    slab(pts, 0.05, st, 1.2, 0.012)
+
+
+def mittens():
+    c = knit('mitten', '#5AA9D6', '#35749E'); w = knit('mittencuff', '#FFF6EA', '#D9CBB8')
+    for sx, rz in ((-1, 14), (1, -26)):
+        cx = sx * 0.2
+        o = ball(1.0, (cx, 0.06, 0.07), c, scale=(0.13, 0.19, 0.07)); t = ball(1.0, (cx - sx * 0.12, 0.0, 0.06), c, scale=(0.05, 0.095, 0.05), rot=(0, 0, sx * 34))
+        b = box((0.24, 0.11, 0.13), (cx, -0.15, 0.07), w, bev=0.05)
+    tube([Vector((-0.2, -0.2, 0.05)), Vector((-0.08, -0.36, 0.03)), Vector((0.1, -0.3, 0.03)), Vector((0.2, -0.2, 0.05))], 0.012, w)
+
+
+def snow_planter():
+    w = wood('planterwood', '#A9744A', '#6E4526'); s = snow_mat()
+    box((1.5, 0.4, 0.3), (0, 0, 0.15), w, bev=0.03)
+    ball(1.0, (0, 0, 0.28), s, scale=(0.74, 0.18, 0.08))
+    r = random.Random(12); g = mat('hollyleaf', '#3E8E62', 0.4, 0.0, 0.3); b = mat('berry', '#E0344A', 0.2, 0.0, 0.7)
+    for k in range(9):
+        x = -0.6 + k * 0.15
+        for j in range(3):
+            o = ball(1.0, (0, 0, 0), g, scale=(0.1, 0.045, 0.016)); o.location = (x + r.uniform(-.04, .04), r.uniform(-.12, .12), 0.37); o.rotation_euler = (r.uniform(-.4, .4), r.uniform(-.3, .3), r.uniform(0, 6.28))
+        ball(0.034, (x + r.uniform(-.04, .04), r.uniform(-.09, .09), 0.4), b)
+        if k % 2 == 0: ball(1.0, (x, r.uniform(-.06, .06), 0.41), s, scale=(0.075, 0.055, 0.025))
+
+
+def sled():
+    w = wood('sledwood', '#D08A4E', '#8A5530'); red = mat('sledred', '#D9485A', 0.3, 0.0, 0.5)
+    for x in (-0.2, 0.0, 0.2): box((0.17, 1.15, 0.045), (x, 0, 0.24), w, bev=0.018)
+    for y in (-0.38, 0.3): box((0.68, 0.09, 0.05), (0, y, 0.2), red, bev=0.015)
+    for sx in (-1, 1): tube([Vector((sx * 0.32, -0.6, 0.04)), Vector((sx * 0.32, 0.4, 0.04)), Vector((sx * 0.32, 0.66, 0.14)), Vector((sx * 0.26, 0.74, 0.27))], 0.028, red)
+    tube([Vector((-0.26, 0.74, 0.27)), Vector((0, 0.79, 0.29)), Vector((0.26, 0.74, 0.27))], 0.028, red)
+    tube([Vector((-0.2, 0.75, 0.27)), Vector((-0.1, 1.0, 0.05)), Vector((0.22, 0.98, 0.03)), Vector((0.2, 0.75, 0.27))], 0.012, mat('sledrope', '#EADBC2', 0.8, 0.4))
+    s = snow_mat(); ball(1.0, (0.08, -0.42, 0.27), s, scale=(0.2, 0.11, 0.045))
+
+
 # ================================================================== the list
 PLACES = {
     'den': [
@@ -1528,6 +1701,14 @@ PLACES = {
     'tatami': [
         ('lowtable', lowtable), ('zabuton_a', lambda: zabuton('#3E5C8A', '#E8B44C', 'a')), ('zabuton_b', lambda: zabuton('#C8566A', '#F2D27A', 'b')),
         ('bonsai', bonsai), ('fan', fan), ('blossom', blossom), ('andon', andon),
+    ],
+    'cafe': [
+        ('cafetable', cafe_table), ('stool_a', lambda: cafe_stool('#F2A65E', 'a')), ('stool_b', lambda: cafe_stool('#7CCBBE', 'b')), ('latte', latte),
+        ('croissant', croissant), ('cakestand', cake_stand), ('cattree', cat_tree), ('beansack', bean_sack),
+    ],
+    'balcony': [
+        ('snowman', snowman), ('firpot', fir_pot), ('mittens', mittens), ('planter', snow_planter), ('sled', sled),
+        ('snowpile_a', lambda: snow_pile(1)), ('snowpile_b', lambda: snow_pile(5)),
     ],
     'cabin': [
         ('firewood', firewood), ('cocoa', cocoa), ('fireplace', fireplace),

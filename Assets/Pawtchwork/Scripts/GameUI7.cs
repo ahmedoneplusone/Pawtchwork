@@ -40,14 +40,6 @@ namespace Pawtchwork
         static readonly Color Gold = Palette.Hex("#F0B232");
         static readonly Color HeartOff = Palette.Hex("#EBD7D3");
 
-        void BuildAlbumButton()
-        {
-            var b = UiKit.RoundButton(_title, "Album", "cats", Palette.Hex("#FF8FB1"), 112);
-            UiKit.Place(RT(b), new Vector2(0, 1), new Vector2(0, 1), new Vector2(22, -40), new Vector2(112, 112));
-            b.onClick.AddListener(() => ShowAlbum(true));
-            _albumDot = NewDot(b.transform, new Vector2(98, -14), 34f);        // GameUI12.cs: something new in the Memory Box
-        }
-
         public void ShowAlbum(bool show)
         {
             if (_album == null) BuildAlbum();
@@ -215,6 +207,7 @@ namespace Pawtchwork
             Haptics.Light();
             StartCoroutine(Pop(card.ring, 0.45f, 0.8f));
             StartCoroutine(Pop(card.hearts, 0.4f, 0.7f, 0.08f));
+            ShowCatPage(coat);      // GameUI21.cs
             if (Days.IsBirthday(coat))
                 UiFx.Burst(this, (RectTransform)card.ring.parent, new Vector2(0f, 110f), 12, 70f, Palette.Heart, Gold, Palette.Hex("#8DB8F2"));
         }

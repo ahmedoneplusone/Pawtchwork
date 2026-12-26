@@ -73,7 +73,7 @@ namespace Pawtchwork
         {
             I = this;
             CloudSave.Boot();       // iCloud / Play Games progress sync (CloudSave.cs)
-            Application.targetFrameRate = 60;
+            SaveData.ApplyFrameRate();
             QualitySettings.vSyncCount = 0;
             BuildWorld();
         }
@@ -197,6 +197,7 @@ namespace Pawtchwork
         public void RestartLevel()
         {
             if (LevelIndex < 0) return;
+            SaveData.Board = "";
             StartLevel(LevelIndex);
         }
 
@@ -247,6 +248,8 @@ namespace Pawtchwork
             InitPiles();       // GameController4.cs: kittens that nap on a grown cat's back (chapter 13)
             _hintsUsed = 0;
             _bonusLost = false; _bonusNow = false; _placedOnce.Clear();
+            _glowCat = null; _tapCat = null; _tapSnap = null;
+            _winView = false; Look.Dim(0f);
             _tut = !demo && index == 0; _tutTurned = false;
             Scene = _sceneOverride ?? Setting.ForIndex(index);      // a wallpaper may be seen at another time of day
             _sceneOverride = null;
@@ -291,6 +294,7 @@ namespace Pawtchwork
             {
                 LayoutTray(true);
                 StartCoroutine(SpawnCats());
+                if (!_tut) StartCoroutine(BringBackBoard());        // GameController8.cs: a level left halfway
                 if (IsStudio) StartCoroutine(StudioRestore());     // GameController6.cs: back to their spots after a new scene
             }
             GameAudio.I?.SetScene(Scene, demo);
@@ -372,7 +376,7 @@ namespace Pawtchwork
             Rect rug = _quilt.RugRect;
             float aspect = Mathf.Max(0.3f, (float)Screen.width / Mathf.Max(1, Screen.height));
             float viewA = aspect * (0.95f / 0.85f);          // the part of the screen FrameCamera fits the content into
-            float[] scales = { 1f };          // full size: the cats on the floor match the ones on the quilt and in the hand
+            float[] scales = { 1f, 0.9f, 0.8f, 0.7f };          // the waiting cats shrink a little when that makes the mat bigger; a picked-up cat is full size again
             float maxH = Mathf.Max(3.0f, Board.H * 0.62f), baseW = Mathf.Max(rug.width - 0.1f, 5.6f);
             float best = -1f, bestS = scales[scales.Length - 1], bestW = 1f, bestH = 0f, bestMax = baseW;
             bool bestSide = false;
@@ -486,14 +490,14 @@ namespace Pawtchwork
         // ------------------------------------------------------------------ camera
         void FrameCamera(bool immediate, bool titleLayout)
         {
-            Bounds b = _room.FrameBounds;
+            Bounds b = _winView && _quilt != null ? _quilt.QuiltBounds : _room.FrameBounds;      // a win looks at the mat alone (GameController9.cs)
             _cam.fieldOfView = CameraFov;
             Quaternion rot = Quaternion.Euler(CameraPitch, 0f, 0f);
             Vector3 fwd = rot * Vector3.forward, right = rot * Vector3.right, up = rot * Vector3.up;
             Vector3 center = b.center;
             float aspect = _aspectOverride > 0f ? _aspectOverride : Mathf.Max(0.3f, (float)Screen.width / Mathf.Max(1, Screen.height));
             float tanV = Mathf.Tan(CameraFov * 0.5f * Mathf.Deg2Rad);
-            Vector2 vmin = new Vector2(0.025f, titleLayout ? 0.27f : 0.012f), vmax = new Vector2(0.975f, titleLayout ? 0.66f : 0.862f);
+            Vector2 vmin = new Vector2(0.025f, titleLayout ? 0.29f : 0.012f), vmax = new Vector2(0.975f, titleLayout ? 0.73f : 0.862f);
             // playing: the whole quilt stays clear of the HUD row above it and of the phone's own bar below, wherever
             // this phone's safe area puts them (GameUI.HudBottomViewport)
             if (!titleLayout && GameUI.I != null)
@@ -504,6 +508,8 @@ namespace Pawtchwork
             }
             // a wallpaper: the quilt a little below the middle, clear of a lock screen's clock and of its buttons
             if (_wallView) { vmin = new Vector2(0.045f, 0.12f); vmax = new Vector2(0.955f, 0.7f); }
+            if (_winView) { vmin = new Vector2(0.03f, 0.2f); vmax = new Vector2(0.97f, 0.86f); }
+            if (_photoView) { vmin = new Vector2(0.02f, 0.02f); vmax = new Vector2(0.98f, 0.98f); }
             // the cat home: the room between its sign at the top and its buttons at the bottom
             if (_homeView) { vmin = new Vector2(0.02f, 0.13f); vmax = new Vector2(0.98f, 0.87f); }
             var corners = new Vector3[8];
@@ -736,7 +742,7 @@ namespace Pawtchwork
             else if (tap)
             {
                 if (_pressedWish != null) ShowWish(_pressedWish);
-                else if (_pressedCat != null) RotateCat(_pressedCat);
+                else if (_pressedCat != null) TapCat(_pressedCat);
                 else if (_pressedTap != null) HandleTap(_pressedTap);
             }
             _pressedCat = null; _pressedTap = null; _pressedWish = null;
@@ -816,6 +822,7 @@ namespace Pawtchwork
             }
             else _quilt.HidePreview();
             _held.SetInvalid(over && !valid);
+            _held.OverMat = over;
             _previewShown = over;
             _previewAnchor = best;
             _previewValid = valid && over;
@@ -876,8 +883,10 @@ namespace Pawtchwork
             UpdatePillowFlags(cv);
             cv.SurfaceY = QuiltView.SurfaceY;
             cv.MoveTo(_quilt.Cell(anchor), 1f, !fromDrop, 0.6f);
-            if (fromDrop) { cv.Land(1f); cv.React(Act.Settle, cv.HeadWorld); }      // turns about, kneads, flops
-            Fx.I?.Puff(_quilt.Cell(anchor) + Vector3.up * 0.15f, 7, 0.7f);
+            _quilt.Dent(cells);
+            if (fromDrop) { cv.Land(1.15f); cv.React(Act.Settle, cv.HeadWorld); }      // turns about, kneads, flops
+            Fx.I?.Puff(_quilt.Cell(anchor) + Vector3.up * 0.15f, 5, 0.6f);
+            foreach (var c in cells) Fx.I?.Puff(_quilt.Cell(c) + Vector3.up * 0.08f, 2, 0.45f);      // dust all along it
             GameAudio.I?.Drop(cv.Voice, cv.VoiceId);
             Haptics.Medium();
             // the cats next door feel it land
@@ -913,7 +922,7 @@ namespace Pawtchwork
             var slots = PackTray(waiting, TrayScale, out _, out _);
             for (int i = 0; i < waiting.Count; i++)
             {
-                if (waiting[i] == cv) cv.MoveTo(slots[i], TrayScale, true, 1.0f);
+                if (waiting[i] == cv) cv.HopTo(slots[i], TrayScale);
                 else waiting[i].MoveTo(slots[i], TrayScale, false);
             }
             GameAudio.I?.Pop();
@@ -1125,41 +1134,6 @@ namespace Pawtchwork
             if (allHappy && Current == State.Playing && _cats.Count > 0 && !IsStudio) StartCoroutine(WinSequence());     // the Nap Studio is never won
         }
 
-        IEnumerator WinSequence()
-        {
-            Current = State.Won;
-            // one star for tucking everyone in, one for doing it without hints, one for the bonus goal on top
-            int stars = _hintsUsed > 0 ? 1 : (_bonusNow ? 3 : 2);
-            // keepsakes (Memories.cs): a level's gift comes the first time it is finished
-            int gift = !IsDaily && !SaveData.IsDone(Level.id) ? Memories.GiftAt(LevelIndex) : -1;
-            SaveData.MarkDone(Level.id, stars);
-            int letter = IsDaily ? -1 : Memories.NewLetterIn(Level);
-            if (IsShow) SaveData.MarkShow(ShowWeek(System.DateTime.Now), stars);      // GameController5.cs
-            else if (IsDaily) SaveData.MarkDaily(System.DateTime.Now, stars);
-            yield return new WaitForSeconds(0.25f);
-            GameUI.I.Flash();
-            GameAudio.I?.Win(Level.chapter);
-            Haptics.Success();
-            Fx.I?.Confetti(_quilt.QuiltBounds.center, Mathf.Max(Board.W, Board.H) * 0.5f, 46);
-            // the cats settle one after another in a little wave before the result sheet slides in
-            for (int i = 0; i < _cats.Count; i++)
-            {
-                _cats[i].Celebrate(i * 0.12f);
-                Fx.I?.Hearts(_cats[i].HeadWorld + Vector3.up * 0.3f, 2);
-            }
-            // (the flat "blanket" that used to cover each cat was dropped — the confetti, the happy bounce and the
-            //  cats dozing off are the cozy payoff now)
-            yield return new WaitForSeconds(1.5f + _cats.Count * 0.1f);
-            GameUI.I.ShowWin(Level, !IsDaily && LevelIndex + 1 < LevelData.All.Length, _cats.Count, stars, _hintsUsed > 0, BonusText());
-            // the gift hops out of the cat that left it
-            Vector2 from = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
-            if (gift >= 0)
-                foreach (var cv in _cats)
-                    if (cv != null && cv.Def.coat == Memories.Gifts[gift].giver) { Vector3 sp = _cam.WorldToScreenPoint(cv.HeadWorld); from = new Vector2(sp.x, sp.y); break; }
-            GameUI.I.ShowKeepsakes(gift, letter, from);
-            if (IsShow) GameUI.I.ShowRosette(stars);      // GameUI14.cs: a rosette for the collection
-        }
-
         // ------------------------------------------------------------------ bonus goal and Daily Quilt
         public string BonusText()
         {
@@ -1182,8 +1156,6 @@ namespace Pawtchwork
             int len = Mathf.Max(1, LevelData.Daily.Length);
             return ((n % len) + len) % len;
         }
-
-        public void StartDaily() => StartLevel(DailyBase + DailyNumber(System.DateTime.Now));
 
         // ------------------------------------------------------------------ first-level coaching
         // Level 1-1 teaches turning a cat: one cat starts a quarter turn off. A note on it says to tap it to turn it once
@@ -1280,15 +1252,9 @@ namespace Pawtchwork
             GameUI.I.HideCoach();
             SaveData.MarkTip("bulb");          // found the bulb on their own
             // the grown cats first, the kittens that nap on them after
-            CatView target = null;
-            foreach (var cv in _cats)
-            {
-                if (!IsTop(cv) && !SameCells(cv)) { target = cv; break; }
-            }
-            if (target == null)
-                foreach (var cv in _cats)
-                    if (IsTop(cv) && !SameCells(cv)) { target = cv; break; }
+            CatView target = HintTarget();
             if (target == null) return;
+            if (GlowFirst(target)) return;       // GameController8.cs: the first tap only shows the squares
             if (IsTop(target)) { HintTop(target); return; }
             var sol = target.CurrentCells(target.Def.solAnchor, target.Def.solRot);
             // make room: evict cats lying on the solution cells
@@ -1323,6 +1289,7 @@ namespace Pawtchwork
             _hintsUsed++;
             UpdateBonus();
             GameAudio.I?.Hint();
+            OfferSkip();
         }
 
         void FreeAPaw(Vector2Int[] keep)
@@ -1382,7 +1349,10 @@ namespace Pawtchwork
 
         void OnApplicationPause(bool paused)
         {
-            if (paused && Current == State.Playing) Pause();
+            if (!paused) return;
+            if (Current == State.Playing) Pause();
+            if (Current == State.Paused) KeepBoard();
+            PlayerPrefs.Save();
         }
     }
 }

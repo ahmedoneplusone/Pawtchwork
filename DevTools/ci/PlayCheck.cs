@@ -14,6 +14,7 @@ public sealed class PlayCheck : MonoBehaviour
     static readonly StringBuilder Log = new StringBuilder();
     static readonly HashSet<string> Seen = new HashSet<string>();
     static int _errors, _overlaps;
+    static bool _keepBoard;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Boot()
@@ -49,6 +50,7 @@ public sealed class PlayCheck : MonoBehaviour
 
     IEnumerator Level(int i)
     {
+        if (!_keepBoard) SaveData.Board = "";
         G.StartLevel(i);
         float end = Time.realtimeSinceStartup + 12f;
         yield return null;
@@ -96,7 +98,7 @@ public sealed class PlayCheck : MonoBehaviour
         var toast = hud.parent.Find("Toast"); if (On(toast)) talk.Add(("Toast", Box((RectTransform)toast)));
         var note = hud.Find("Coach/Note"); if (On(note)) talk.Add(("Note", Box((RectTransform)note)));
         var keep = new List<(string, Rect)>();
-        foreach (var n in new[] { "Menu", "Hint", "Undo", "Photo", "Scene", "Paws", "TitleCard" }) { var t = hud.Find(n); if (On(t)) keep.Add((n, Box((RectTransform)t))); }
+        foreach (var n in new[] { "Menu", "Hint", "Undo", "Redo", "Photo", "Scene", "Paws", "TitleCard" }) { var t = hud.Find(n); if (On(t)) keep.Add((n, Box((RectTransform)t))); }
         var strip = hud.Find("CatStrip");
         if (strip != null) foreach (Transform c in strip) if (On(c)) keep.Add((c.name, Box((RectTransform)c)));
         var mat = MatBox();
@@ -136,7 +138,7 @@ public sealed class PlayCheck : MonoBehaviour
 
     IEnumerator WaitWin(float most)
     {
-        for (int i = 0; i < 16 && G.Current == GameController.State.Playing; i++) { G.Hint(); yield return W(0.9f); }
+        for (int i = 0; i < 40 && G.Current == GameController.State.Playing; i++) { G.Hint(); yield return W(0.5f); }
         yield return W(most);
     }
 
@@ -215,7 +217,7 @@ public sealed class PlayCheck : MonoBehaviour
         foreach (int i in new[] { 11, 27, 38, 124 })
         {
             yield return Level(i); yield return W(2f);
-            for (int h = 0; h < 3; h++) { G.Hint(); yield return W(2.5f); }
+            for (int h = 0; h < 6; h++) { G.Hint(); yield return W(1.3f); }
             yield return W(6f); yield return Shot("w" + n + "_half_" + G.Level.id);
             yield return WaitWin(1.2f); yield return Shot("w" + n + "_win1_" + G.Level.id);
             yield return W(14f); yield return Shot("w" + n + "_win2_" + G.Level.id);
@@ -229,10 +231,69 @@ public sealed class PlayCheck : MonoBehaviour
         Application.Quit(0);
     }
 
+    // ---------------------------------------------------------------- a list of steps from a file, for trying things out:
+    // size w h | lv 4-9 | daily n | wait s | shot name | ui Method args | g Method args | hint n | place cat | drag cat x z | rot cat r | drop | check name | lang de | prog levels
+    static object Arg(string a) => a == "true" ? true : a == "false" ? (object)false : int.TryParse(a, out int i) ? i : float.TryParse(a, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float f) ? f : a;
+    IEnumerator Script(string file)
+    {
+        yield return W(3f);
+        U.ShowOwnCat(false);
+        foreach (var raw in File.ReadAllLines(file))
+        {
+            var p = raw.Trim().Split(' ');
+            if (p[0].Length == 0 || p[0][0] == '#') continue;
+            var rest = new List<object>(); for (int i = 1; i < p.Length; i++) rest.Add(Arg(p[i]));
+            var ci = System.Globalization.CultureInfo.InvariantCulture;
+            switch (p[0])
+            {
+                case "size": yield return Size(int.Parse(p[1]), int.Parse(p[2])); break;
+                case "wait": yield return W(float.Parse(p[1], ci)); break;
+                case "speed": Time.timeScale = float.Parse(p[1], ci); break;
+                case "shot": yield return Shot(p[1]); break;
+                case "lv": yield return Level(int.TryParse(p[1], out int raw0) ? raw0 : System.Array.FindIndex(LevelData.All, l => l.id == p[1])); break;
+                case "ui": case "g":
+                {
+                    object o = p[0] == "ui" ? (object)U : G; string m = p[1]; rest.RemoveAt(0);
+                    object r = null;
+                    try { r = Call(o, m, rest.ToArray()); } catch (System.Exception e) { _errors++; Say("FAILED " + raw + ": " + (e.InnerException ?? e)); }
+                    if (r != null && !(r is IEnumerator)) Say(raw + " -> " + r);
+                    break;
+                }
+                case "hint": for (int i = 0; i < int.Parse(p[1]); i++) { G.Hint(); yield return W(0.25f); G.Hint(); yield return W(0.9f); } break;
+                case "win": for (int i = 0; i < 60 && G.Current == GameController.State.Playing; i++) { G.Hint(); yield return W(0.15f); } break;
+                case "check": Check(p[1]); break;
+                case "lang": Loc.Choose(p[1]); yield return W(0.5f); break;
+                case "prog":
+                    for (int i = 0; i < int.Parse(p[1]); i++) SaveData.MarkDone(LevelData.All[i].id, i % 5 == 3 ? 2 : i % 7 == 5 ? 1 : 3);
+                    for (int c = 0; c < 15; c++) for (int k = 0; k < (c * 7) % 40; k++) SaveData.AddPet(c);
+                    break;
+                case "keep": _keepBoard = p[1] == "1"; break;
+                case "own": SaveData.OwnCoat = int.Parse(p[1]); SaveData.OwnName = "Luna"; SaveData.OwnBorn = "20261101"; SaveData.OwnAsked = true; break;
+                case "pick": { var c = G.Cats[int.Parse(p[1])]; _hand = G.Cam.WorldToScreenPoint(c.Position); Call(G, "BeginDrag", c, _hand); yield return W(0.4f); if (p.Length > 2) c.SetRotation(int.Parse(p[2])); break; }
+                case "carry":
+                {
+                    Vector2 to = G.Cam.WorldToScreenPoint(new Vector3(float.Parse(p[1], ci), 0f, float.Parse(p[2], ci)));
+                    for (int i = 0; i < 20; i++) { Call(G, "UpdateDrag", Vector2.Lerp(_hand, to, (i + 1) / 20f)); yield return null; }
+                    for (int i = 0; i < 20; i++) { Call(G, "UpdateDrag", to); yield return null; }
+                    _hand = to; break;
+                }
+                case "say": Say(raw.Substring(4) + " | " + G.Current + " " + G.Level?.id + " placed " + CountPlaced() + " board " + SaveData.Board); break;
+                default: Say("unknown step " + raw); break;
+            }
+        }
+        Say("DONE errors " + _errors + " overlaps " + _overlaps);
+        Application.Quit(0);
+    }
+    static Vector2 _hand;
+    static int CountPlaced() { int n = 0; if (G.Cats != null) foreach (var c in G.Cats) if (c.Placed) n++; return n; }
+
     // ---------------------------------------------------------------- the run
     IEnumerator Start()
     {
         AudioListener.volume = 0f;
+        var argv = System.Environment.GetCommandLineArgs();
+        int sc0 = System.Array.IndexOf(argv, "-script");
+        if (sc0 >= 0) { yield return Script(argv[sc0 + 1]); yield break; }
         yield return Size(1080, 1920);
         yield return W(4f);
         Say("gpu " + SystemInfo.graphicsDeviceName + " | screen " + Screen.width + "x" + Screen.height);
@@ -290,7 +351,7 @@ public sealed class PlayCheck : MonoBehaviour
         }
         // a win, from a level with several cats
         yield return Level(11);
-        for (int i = 0; i < 14 && G.Current == GameController.State.Playing; i++) { G.Hint(); yield return W(0.25f); }
+        for (int i = 0; i < 40 && G.Current == GameController.State.Playing; i++) { G.Hint(); yield return W(0.25f); }
         yield return W(1.6f); yield return Shot("20_win_cats");
         yield return W(3.5f); yield return Shot("21_win_card");
 
@@ -343,7 +404,7 @@ public sealed class PlayCheck : MonoBehaviour
             if (!string.IsNullOrEmpty(G.Level.tip)) U.ShowTip(Loc.T(G.Level.tip));
             yield return W(quick ? 3f : 1.5f); Check(id + " tip");      // the camera has settled
             for (int c = 0; c < G.Cats.Count; c++) { G.PeekCat(c); yield return null; yield return null; Check(id + " wish " + c); }
-            for (int h = 0; h < 16 && G.Current == GameController.State.Playing; h++) { G.Hint(); yield return W(0.12f); }
+            for (int h = 0; h < 48 && G.Current == GameController.State.Playing; h++) { G.Hint(); yield return W(0.12f); }
             float end = Time.realtimeSinceStartup + 4f;
             while (G.Current == GameController.State.Playing && Time.realtimeSinceStartup < end) yield return null;
             if (G.Current == GameController.State.Won) won++; else Say("NOT WON " + id + " state " + G.Current);

@@ -28,6 +28,7 @@ namespace Pawtchwork
                     list.AddRange(MakeRules());         // chapter 12, House Rules (LevelDataRules.cs)
                     list.AddRange(MakePiles());         // chapter 13, Cat Piles (LevelDataPiles.cs)
                     _all = list.ToArray();
+                    Smooth(_all);                       // LevelDataSmooth.cs
                 }
                 return _all;
             }

@@ -1,14 +1,11 @@
 namespace Pawtchwork
 {
-    public enum Place { Den, Bedroom, Beach, Picnic, Tatami, Cabin, Campfire }
+    public enum Place { Den, Bedroom, Beach, Picnic, Tatami, Cabin, Campfire, Cafe, Balcony }
     // Sunset was added last so the numbers of the first three never change
     public enum DayTime { Morning, Afternoon, Night, Sunset }
 
-    // Where and when a level is laid out: a patchwork bed, the living-room carpet, a picnic blanket in the garden,
-    // a futon in a tatami room, a beach towel, a knit blanket by the cabin fire or a plaid blanket at the campsite.
-    // Every level of a chapter goes somewhere else (all seven places in turn, never the same twice in a row); each
-    // chapter starts in its own place, and the time of day changes from level to level (morning, afternoon,
-    // sunset, night).
+    // Where and when a level is laid out. Each chapter has one place; only the time of day changes from level to level
+    // (morning, afternoon, sunset, night). The house-rules chapter (12) goes where each rule lives.
     public struct Setting
     {
         public Place place;
@@ -17,14 +14,14 @@ namespace Pawtchwork
         public Setting(Place p, DayTime t) { place = p; time = t; }
 
         public bool Night => time == DayTime.Night;
-        public bool Outdoor => place == Place.Beach || place == Place.Picnic || place == Place.Campfire;
+        public bool Outdoor => place == Place.Beach || place == Place.Picnic || place == Place.Campfire || place == Place.Balcony;
         public bool Fire => place == Place.Cabin || place == Place.Campfire;
 
-        // one place per chapter; there are seven places, so the last three chapters go back to an earlier one
+        // one place per chapter; there are nine places, so some come back in a later chapter
         static readonly Place[] ChapterPlaces =
         {
-            Place.Bedroom, Place.Den, Place.Picnic, Place.Tatami, Place.Beach,
-            Place.Cabin, Place.Campfire, Place.Bedroom, Place.Picnic, Place.Den,
+            Place.Bedroom, Place.Den, Place.Picnic, Place.Tatami, Place.Cabin, Place.Cafe, Place.Campfire,
+            Place.Beach, Place.Den, Place.Balcony, Place.Bedroom, Place.Cafe, Place.Picnic,
         };
 
         // the ten quilts of a chapter: two days go by and no two neighbours share a time of day. The fourth and
@@ -57,14 +54,14 @@ namespace Pawtchwork
                 // the Cat Show is held in the evening, in the place of its house rule (a cat-pile show goes round them)
                 int s = index - GameController.ShowBase;
                 var sdef = LevelData.Get(index);
-                var sp = sdef.place >= 0 ? (Place)sdef.place : (Place)((s * 2 + 3) % 7);
+                var sp = sdef.place >= 0 ? (Place)sdef.place : (Place)((s * 2 + 3) % 9);
                 return new Setting(sp, sp == Place.Beach ? DayTime.Night : DayTime.Sunset);
             }
             if (index >= GameController.DailyBase)
             {
                 // the Daily Quilt visits a different place every day and a different time of day
                 int d = index - GameController.DailyBase;
-                var dp = (Place)((d * 3 + 1) % 7);
+                var dp = (Place)((d * 4 + 1) % 9);
                 var dt = DailyCycle[d % DailyCycle.Length];
                 if (dp == Place.Beach && dt != DayTime.Night) dt = DayTime.Morning;
                 return new Setting(dp, dt);
@@ -74,35 +71,13 @@ namespace Pawtchwork
             int first = index;
             while (first > 0 && LevelData.All[first - 1].chapter == ch) first--;
             int k = index - first;
-            // step through the seven places three at a time: a different place every level, no repeat side by side.
-            // A level whose title names a place goes there ("Campfire Tales" at the campfire, "Picnic Basket" at the
-            // picnic). The beach is always seen in the fresh morning light (or at night).
-            var place = PlaceFromTitle(LevelData.All[index].title, out bool named) ;
-            if (!named) place = (Place)(((int)PlaceOfChapter(ch) + k * 3) % 7);
+            // one place for the whole chapter: only the time of day changes from level to level
+            var place = PlaceOfChapter(ch);
             // a house-rules level (chapter 12) is where its rule lives: boxes in the living room, the tide at the beach...
             if (LevelData.All[index].place >= 0) place = (Place)LevelData.All[index].place;
             var time = Cycle[k % Cycle.Length];
             if (place == Place.Beach && time != DayTime.Night) time = DayTime.Morning;
             return new Setting(place, time);
-        }
-
-        static readonly (string word, Place place)[] TitlePlaces =
-        {
-            ("Campfire", Place.Campfire), ("Marshmallow", Place.Campfire), ("Pine", Place.Campfire), ("Firefly", Place.Campfire), ("Embers", Place.Campfire),
-            ("by the Fire", Place.Cabin), ("Cocoa", Place.Cabin), ("Fireside", Place.Cabin),
-            ("Picnic", Place.Picnic), ("Tea Time", Place.Picnic), ("Tea for Two", Place.Picnic), ("Daisy", Place.Picnic), ("Dew", Place.Picnic), ("Birdsong", Place.Picnic),
-            ("Futon", Place.Tatami), ("Paper Cranes", Place.Tatami),
-            ("Pillow", Place.Bedroom), ("Sleepover", Place.Bedroom), ("Story Time", Place.Bedroom), ("Blanket Fort", Place.Bedroom),
-            ("Window Seat", Place.Den), ("Carpet", Place.Den), ("Throw Rugs", Place.Den), ("Toy Chest", Place.Den),
-            ("Beach", Place.Beach), ("Sand", Place.Beach), ("Seaside", Place.Beach),
-        };
-        static Place PlaceFromTitle(string title, out bool named)
-        {
-            named = false;
-            if (string.IsNullOrEmpty(title)) return Place.Den;
-            foreach (var (w, p) in TitlePlaces)
-                if (title.IndexOf(w, System.StringComparison.OrdinalIgnoreCase) >= 0) { named = true; return p; }
-            return Place.Den;
         }
 
         public static string PlaceName(Place p)
@@ -115,6 +90,8 @@ namespace Pawtchwork
                 case Place.Tatami: return "Tatami Room";
                 case Place.Cabin: return "Cabin Fireside";
                 case Place.Campfire: return "Campfire";
+                case Place.Cafe: return "Cat Café";
+                case Place.Balcony: return "Snowy Balcony";
                 default: return "Living Room";
             }
         }

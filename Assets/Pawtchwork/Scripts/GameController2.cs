@@ -208,14 +208,19 @@ namespace Pawtchwork
             if (before == null || Board == null || SameAsNow(before)) return;
             _undo.Add(before);
             if (_undo.Count > UndoDepth) _undo.RemoveAt(0);
+            _redo.Clear();
             GameUI.I?.SetUndo(true);
+            GameUI.I?.SetRedo(false);
+            KeepBoard();        // GameController8.cs
         }
 
         void ClearUndo()
         {
             _undo.Clear();
+            _redo.Clear();
             _dragSnap = null;
             GameUI.I?.SetUndo(false);
+            GameUI.I?.SetRedo(false);
         }
 
         public void Undo()
@@ -226,10 +231,13 @@ namespace Pawtchwork
             if (_undo.Count == 0) { GameAudio.I?.Bonk(); return; }
             var s = _undo[_undo.Count - 1];
             _undo.RemoveAt(_undo.Count - 1);
+            _redo.Add(Snap());
             Restore(s);
             GameAudio.I?.Whoosh();
             Haptics.Light();
             GameUI.I.SetUndo(_undo.Count > 0);
+            GameUI.I.SetRedo(true);
+            KeepBoard();
         }
 
         void Restore(BoardSnap s)

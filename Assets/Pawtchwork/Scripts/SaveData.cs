@@ -27,6 +27,15 @@ namespace Pawtchwork
             Touch();
         }
 
+        // the board of the level left halfway (GameController8.cs writes and reads it); one level at a time
+        public static string Board { get => PlayerPrefs.GetString(Prefix + "board", ""); set { if (Board == value) return; PlayerPrefs.SetString(Prefix + "board", value); PlayerPrefs.Save(); } }
+        public static string BoardLevel { get { string b = Board; int i = b.IndexOf('|'); return i > 0 ? b.Substring(0, i) : null; } }
+        public static string BoardFor(string id) => BoardLevel == id ? Board : null;
+
+        // levels skipped for now: the next one is open, "Play" on the title goes on after them
+        public static bool Skipped(string id) => GetBool("skip." + id, false) && !IsDone(id);
+        public static void SetSkipped(string id) { SetBool("skip." + id, true); Touch(); }
+
         // best star rating for a quilt (3 = solved without hints); quilts finished before stars existed count as 3
         public static int Stars(string id)
         {
@@ -116,7 +125,7 @@ namespace Pawtchwork
 #endif
             if (index <= 0) return true;
             if (index >= LevelData.All.Length) return false;
-            if (IsDone(LevelData.All[index - 1].id) || IsDone(LevelData.All[index].id)) return true;
+            if (IsDone(LevelData.All[index - 1].id) || Skipped(LevelData.All[index - 1].id) || IsDone(LevelData.All[index].id)) return true;
             // the Toy Box is a side chapter: its first quilt opens as soon as the first chapter is finished
             if (LevelData.All[index].chapter == 4 && LevelData.All[index - 1].chapter != 4) return ChapterDone(1);
             return false;
@@ -130,6 +139,8 @@ namespace Pawtchwork
 
         public static int FirstUnfinished()
         {
+            for (int i = 0; i < LevelData.All.Length; i++)
+                if (!IsDone(LevelData.All[i].id) && !Skipped(LevelData.All[i].id)) return i;
             for (int i = 0; i < LevelData.All.Length; i++)
                 if (!IsDone(LevelData.All[i].id)) return i;
             return LevelData.All.Length - 1;
@@ -153,6 +164,10 @@ namespace Pawtchwork
         public static float SfxVol { get => PlayerPrefs.GetFloat(Prefix + "sfxVol", Sfx ? 1f : 0f); set { PlayerPrefs.SetFloat(Prefix + "sfxVol", Mathf.Clamp01(value)); if (Sfx != value > 0.001f) Sfx = value > 0.001f; } }
         // comfort: bigger letters everywhere, and the level's buttons on the other side for left hands
         public static bool BigText { get => GetBool("bigText", false); set => SetBool("bigText", value); }
+        // half the pictures a second: the phone stays cooler and lasts longer
+        public static bool Saver { get => GetBool("saver", false); set { SetBool("saver", value); ApplyFrameRate(); } }
+        public static void ApplyFrameRate() => UnityEngine.Application.targetFrameRate = Saver ? 30 : 60;
+        public static bool Reminder { get => GetBool("reminder", false); set => SetBool("reminder", value); }
         public static bool LeftHanded { get => GetBool("leftHanded", false); set => SetBool("leftHanded", value); }
         public static bool Haptics { get => GetBool("haptics", true); set => SetBool("haptics", value); }
         // one-time help notes (e.g. "bulb": the note that points at the hint button)
@@ -202,7 +217,8 @@ namespace Pawtchwork
 
         static void ClearLevels()
         {
-            foreach (var l in LevelData.All) { PlayerPrefs.DeleteKey(Prefix + "done." + l.id); PlayerPrefs.DeleteKey(Prefix + "stars." + l.id); }
+            foreach (var l in LevelData.All) { PlayerPrefs.DeleteKey(Prefix + "done." + l.id); PlayerPrefs.DeleteKey(Prefix + "stars." + l.id); PlayerPrefs.DeleteKey(Prefix + "skip." + l.id); }
+            PlayerPrefs.DeleteKey(Prefix + "board");
         }
 
         static long ResetStamp => long.TryParse(PlayerPrefs.GetString(Prefix + "reset", "0"), out long r) ? r : 0;

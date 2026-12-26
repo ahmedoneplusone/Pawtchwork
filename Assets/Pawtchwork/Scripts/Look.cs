@@ -247,6 +247,11 @@ namespace Pawtchwork
             _wb.temperature.Override(10f);
         }
 
+        // the light goes down for a finished level (0: as the place has it)
+        static float _exposure;
+        public static float DimNow { get; private set; }
+        public static void Dim(float k) { DimNow = k; if (_ca != null) _ca.postExposure.Override(_exposure - k); }
+
         public static void ApplyMood(Palette.Mood m, Light key)
         {
             if (key != null)
@@ -279,6 +284,7 @@ namespace Pawtchwork
             }
             if (_ca != null)
             {
+                _exposure = m.exposure;
                 _ca.postExposure.Override(m.exposure);
                 _ca.saturation.Override(m.night ? 14f : 20f);
             }

@@ -64,7 +64,7 @@ namespace Pawtchwork
         public void OnProgressMerged()
         {
             if (_title != null && _title.gameObject.activeInHierarchy) RefreshTitle();
-            if (_select != null && _select.gameObject.activeInHierarchy) RefreshSelect();
+            if (_map != null && _map.gameObject.activeInHierarchy) RefreshMapPatches();
         }
 
         // ------------------------------------------------------------------ coach notes

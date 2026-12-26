@@ -17,24 +17,16 @@ namespace Pawtchwork
         Image _showBig;
         GameObject _showDot;
 
-        void BuildShowButton()
-        {
-            var b = UiKit.RoundButton(_title, "CatShow", "rosette", Palette.Hex("#A98BEA"), 112);
-            UiKit.Place(RT(b), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-44, -186), new Vector2(112, 112));
-            b.onClick.AddListener(() => ShowCatShow(true));
-            _showDot = NewDot(b.transform, new Vector2(98, -14), 34f);
-        }
-
         void RefreshShowDot()
         {
-            if (_showDot != null) _showDot.SetActive(SaveData.ShowStars(GameController.ShowWeek(DateTime.Now)) == 0);
+            if (_showDot != null) _showDot.SetActive(!SaveData.TipSeen("show" + GameController.ShowWeek(DateTime.Now)));
         }
 
         public void ShowCatShow(bool show)
         {
             if (_show == null) BuildCatShow();
             AnimateModal(_show, show);
-            if (show) RefreshCatShow();
+            if (show) { SaveData.MarkTip("show" + GameController.ShowWeek(DateTime.Now)); RefreshShowDot(); RefreshCatShow(); }
         }
 
         void BuildCatShow()

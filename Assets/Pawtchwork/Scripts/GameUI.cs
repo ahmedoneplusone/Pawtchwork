@@ -24,8 +24,8 @@ namespace Pawtchwork
         RectTransform _safe;
         CanvasGroup _fade, _flash;
         RectTransform _fadePaw;
-        RectTransform _title, _select, _hud, _win, _pause, _settings;
-        TextMeshProUGUI _logoText, _hudId, _hudTitle, _pawsText, _tipText, _cardText, _toastText, _winSub, _winNote, _titleStars, _titleStarsTotal, _selectStars;
+        RectTransform _title, _hud, _win, _pause, _settings;
+        TextMeshProUGUI _logoText, _hudId, _hudTitle, _pawsText, _tipText, _cardText, _toastText, _winSub, _titleStars;
         RectTransform _logo, _playBtn, _pawsChip, _tipCard, _wishCard, _toast, _winCard, _winRibbon, _scrollContent;
         GameObject _logoBlink;
         float _logoBlinkTimer = 2.5f, _logoBlinkT = -1f;
@@ -33,14 +33,12 @@ namespace Pawtchwork
         Image _wishIcon, _tipAvatar;
         Button _nextBtn;
         readonly Image[] _winStars = new Image[3];
-        readonly List<LevelButton> _levelButtons = new List<LevelButton>();
         readonly List<ChapterHeader> _chapters = new List<ChapterHeader>();
         readonly List<ToggleRow> _toggles = new List<ToggleRow>();
         Coroutine _tipCo, _cardCo, _toastCo, _winCo;
         Rect _lastSafe;
         float _resetArmed;
         TextMeshProUGUI _resetLabel;
-        int _pulseIndex = -1;
 
         sealed class LevelButton { public int index; public Button button; public Image face, lip; public TextMeshProUGUI num; public Image lockIcon; public Image[] stars; }
         sealed class ChapterHeader { public int chapter; public TextMeshProUGUI progress; }
@@ -77,7 +75,6 @@ namespace Pawtchwork
             _safe = UiKit.Rect("SafeArea", go.transform);
             UiKit.Stretch(_safe);
             BuildTitle();
-            BuildSelect();
             BuildHud();
             BuildWin();
             BuildPause();
@@ -87,11 +84,10 @@ namespace Pawtchwork
             _flash = flash.gameObject.AddComponent<CanvasGroup>();
             _flash.alpha = 0f; _flash.blocksRaycasts = false; _flash.interactable = false;
 
-            var fade = UiKit.Image(go.transform, "Fade", Palette.Hex("#FFE6CF"), null, true);
-            UiKit.Stretch(fade.rectTransform);
-            UiKit.DotsOverlay(fade.transform, Palette.WithAlpha(Palette.Hex("#F2B98F"), 0.18f), 0f);
-            var paw = UiKit.Image(fade.transform, "Paw", Pink, UiKit.Icon("paw"));
-            _fadePaw = UiKit.Place(paw.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(220, 220));
+            // the curtain between screens closes and opens around a paw print (GameUI22.cs)
+            var fade = UiKit.Rect("Fade", go.transform);
+            UiKit.Stretch(fade);
+            BuildPawCurtain(fade);
             _fade = fade.gameObject.AddComponent<CanvasGroup>();
             _fade.alpha = 1f;
             _fade.blocksRaycasts = true;
@@ -112,11 +108,6 @@ namespace Pawtchwork
                 if (_logoText != null) AnimateLogo(t);
                 if (_logoBlink != null) BlinkLogo();
                 SeasonTick();
-            }
-            if (_select.gameObject.activeSelf && _pulseIndex >= 0)
-            {
-                foreach (var lb in _levelButtons)
-                    if (lb.index == _pulseIndex) lb.button.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(t * 4f) * 4f);
             }
             if (_resetArmed > 0f)
             {
@@ -186,7 +177,7 @@ namespace Pawtchwork
         {
             float h = Mathf.Max(1f, Screen.height);
             float scale = _canvas != null ? _canvas.scaleFactor : 1f;
-            return Mathf.Clamp01((Screen.safeArea.yMax - HudDepth * scale) / h);
+            return Mathf.Clamp01((Screen.safeArea.yMax - (HudDepth + ExtraHud()) * scale) / h);
         }
 
         // the phone's own bar at the bottom: the waiting cats stay above it
@@ -222,7 +213,7 @@ namespace Pawtchwork
             UiKit.Stretch(_title);
 
             _logo = UiKit.Rect("Logo", _title);
-            var logoTex = Resources.Load<Texture2D>("Art/Logo");
+            var logoTex = Art.Tex("Art/Logo");
             if (logoTex != null)
             {
                 // the drawn wordmark (Tools/Logo/nyatto_logo.py): "Nyatto" in mosaic letters, with the app icon's tuxedo kitten
@@ -231,14 +222,14 @@ namespace Pawtchwork
                 // grows upward and keeps clear of the subtitle ribbon.
                 const float w = 760f;
                 float lh0 = w * logoTex.height / logoTex.width;
-                UiKit.Place(_logo, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(-40, -368 + lh0 * 0.5f), new Vector2(w, lh0));
+                UiKit.Place(_logo, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0, -470 + lh0 * 0.5f), new Vector2(w, lh0));
                 var img = _logo.gameObject.AddComponent<RawImage>();
                 img.texture = logoTex;
                 img.raycastTarget = false;
                 _logo.gameObject.AddComponent<UiWave>();
 
                 // closed-eye patch over the cat's head; its box inside the logo comes from logo.py
-                var blinkTex = Resources.Load<Texture2D>("Art/LogoBlink");
+                var blinkTex = Art.Tex("Art/LogoBlink");
                 var boxText = Resources.Load<TextAsset>("Art/LogoBlinkBox");
                 string[] f = boxText != null ? boxText.text.Split(new[] { ' ', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries) : null;
                 if (blinkTex != null && f != null && f.Length >= 6
@@ -275,177 +266,11 @@ namespace Pawtchwork
                 paw2.rectTransform.localRotation = Quaternion.Euler(0, 0, 22);
             }
 
-            var sub = UiKit.Ribbon(_title, "Subtitle", "a cozy cat-napping puzzle", Pink, 720, 104, 48);
-            UiKit.Place(sub, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0, -438), new Vector2(720, 104));
-
-            // a row along the bottom: the daily calendar page, a big paw print to play, and the star rosette
-            var play = UiKit.PawButton(_title, "Play", "Play", Palette.Hex("#FF8FB1"), 142f, 84f);
-            _playBtn = RT(play);
-            UiKit.Place(_playBtn, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0, 236), _playBtn.sizeDelta);
-            play.onClick.AddListener(() => { GameAudio.I?.StartGame(); Haptics.Light(); GameController.I.GoToLevelSelect(); });
-            play.GetComponent<PressFx>().Sound = false;
-            UiKit.Feature(play);
-
-            BuildDailyButton(_title);
-            var rosette = UiKit.Rosette(_title, "Stars", 214f, Pink, out _titleStars, out _titleStarsTotal);
-            UiKit.Place(rosette, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(372, 236), rosette.sizeDelta);
-
+            BuildDock();            // GameUI18.cs: Play and the row under it
             var gear = UiKit.RoundButton(_title, "Settings", "gear", Palette.UiSage, 128);
             UiKit.Place(RT(gear), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-36, -36), new Vector2(128, 128));
             gear.onClick.AddListener(() => ShowSettings(true));
-            BuildAlbumButton();     // GameUI7.cs: the Cat Album
-            BuildShowButton();      // GameUI14.cs: the weekly Cat Show
-            BuildStudioButton();    // GameUI15.cs: the Nap Studio
-            BuildHomeButton();      // GameUI16.cs: the cat home
-            BuildContinue();        // GameUI8.cs
             BuildSeason();          // GameUI11.cs: lanterns, snow, petals, birthdays
-        }
-
-        // ------------------------------------------------------------------ build: level select
-        void BuildSelect()
-        {
-            _select = UiKit.Rect("LevelSelect", _safe);
-            UiKit.Stretch(_select);
-            var bg = UiKit.Image(_select, "Paper", Palette.Hex("#FFF3E4"), null, true);
-            UiKit.Stretch(bg.rectTransform, -400, -400, -400, -400);
-            UiKit.DotsOverlay(bg.transform, Palette.WithAlpha(Palette.Hex("#F0B98A"), 0.16f), 0f);
-
-            var view = UiKit.Rect("Scroll", _select);
-            UiKit.Stretch(view, 0, 210, 0, 0);
-            var viewImg = view.gameObject.AddComponent<Image>();
-            viewImg.color = new Color(1, 1, 1, 0.003f);
-            view.gameObject.AddComponent<RectMask2D>();
-            var scroll = view.gameObject.AddComponent<ScrollRect>();
-            scroll.horizontal = false; scroll.vertical = true;
-            scroll.movementType = ScrollRect.MovementType.Elastic;
-            scroll.scrollSensitivity = 30f;
-            _scrollContent = UiKit.Rect("Content", view);
-            _scrollContent.anchorMin = new Vector2(0f, 1f); _scrollContent.anchorMax = new Vector2(1f, 1f);
-            _scrollContent.pivot = new Vector2(0.5f, 1f);
-            _scrollContent.offsetMin = new Vector2(0f, 0f); _scrollContent.offsetMax = new Vector2(0f, 0f);
-            scroll.content = _scrollContent;
-            var vlg = _scrollContent.gameObject.AddComponent<VerticalLayoutGroup>();
-            vlg.spacing = 34; vlg.childAlignment = TextAnchor.UpperCenter;
-            vlg.padding = new RectOffset(36, 36, 30, 60);
-            vlg.childControlHeight = true; vlg.childControlWidth = true; vlg.childForceExpandHeight = false; vlg.childForceExpandWidth = true;
-            var fitter = _scrollContent.gameObject.AddComponent<ContentSizeFitter>();
-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-            for (int ch = 1; ch <= LevelData.ChapterNames.Length; ch++) BuildChapter(ch);
-
-            // header drawn last so it sits above the scrolled cards
-            var header = UiKit.Rect("Header", _select);
-            UiKit.Place(header, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(0, 210));
-            header.anchorMin = new Vector2(0f, 1f); header.anchorMax = new Vector2(1f, 1f);
-            header.offsetMin = new Vector2(0f, -210f); header.offsetMax = Vector2.zero;
-            var hbg = UiKit.Image(header, "Bg", Palette.Hex("#FFF3E4"), null, true);
-            UiKit.Stretch(hbg.rectTransform, -400, -400, -400, 0);
-            var back = UiKit.RoundButton(header, "Back", "back", Palette.UiButton, 120);
-            UiKit.Place(RT(back), new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(36, 6), new Vector2(120, 120));
-            back.onClick.AddListener(() => GameController.I.GoToTitle());
-            var rib = UiKit.Ribbon(header, "Ribbon", "Pick a Level", Pink, 520, 116, 66);
-            UiKit.Place(rib, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 6), new Vector2(520, 116));
-            var chip = UiKit.Chip(header, "Stars", "star", Color.white, "0", out _selectStars, 80);
-            UiKit.Place(chip, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-30, 6), new Vector2(190, 80));
-        }
-
-        void BuildChapter(int ch)
-        {
-            var section = UiKit.Rect("Chapter" + ch, _scrollContent);
-            var le = section.gameObject.AddComponent<LayoutElement>();
-            le.preferredHeight = 560; le.minHeight = 560;
-            var card = UiKit.Card(section, "Card", ChapterFace(ch), out _, false, true);
-            UiKit.Stretch(card);
-
-            var band = UiKit.Image(section, "Band", ChapterColor(ch), UiKit.Round, false, 40f / 34f);
-            UiKit.Place(band.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -UiKit.Outline), new Vector2(0, 120));
-            band.rectTransform.anchorMin = new Vector2(0f, 1f); band.rectTransform.anchorMax = new Vector2(1f, 1f);
-            band.rectTransform.offsetMin = new Vector2(UiKit.Outline, -UiKit.Outline - 120f);
-            band.rectTransform.offsetMax = new Vector2(-UiKit.Outline, -UiKit.Outline);
-            var bandGloss = UiKit.Image(band.transform, "Gloss", Palette.WithAlpha(Color.white, 0.22f), UiKit.RoundSmall);
-            UiKit.Stretch(bandGloss.rectTransform, 24, 8, 24, 70);
-
-            var badge = UiKit.Image(section, "BadgeOutline", UiKit.Line, UiKit.Circle);
-            UiKit.Place(badge.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f), new Vector2(84, -66), new Vector2(104, 104));
-            var badgeFace = UiKit.Image(badge.transform, "Face", Palette.UiPaper, UiKit.Circle);
-            UiKit.Stretch(badgeFace.rectTransform, UiKit.Outline, UiKit.Outline, UiKit.Outline, UiKit.Outline);
-            var icon = UiKit.Image(badge.transform, "Icon", ch == 3 ? Palette.Hex("#F5C542") : (ch == 4 ? Palette.Hex("#E08A45") : Palette.Hex("#FFB020")), UiKit.Icon(ChapterIcon(ch)));
-            UiKit.Stretch(icon.rectTransform, 16, 16, 16, 16);
-
-            var title = UiKit.Title(section, "Title", LevelData.ChapterNames[ch - 1], 62, Color.white, TextAlignmentOptions.Left);
-            UiKit.Place(title.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(156, -64), new Vector2(560, 90));
-            var prog = UiKit.Title(section, "Progress", "0/10", 48, Color.white, TextAlignmentOptions.Right);
-            UiKit.Place(prog.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 0.5f), new Vector2(-36, -64), new Vector2(240, 80));
-            _chapters.Add(new ChapterHeader { chapter = ch, progress = prog });
-
-            var grid = UiKit.Rect("Grid", section);
-            UiKit.Stretch(grid, 26, 146, 26, 18);
-            var gl = grid.gameObject.AddComponent<GridLayoutGroup>();
-            gl.cellSize = new Vector2(150, 190);
-            gl.spacing = new Vector2(20, 12);
-            gl.childAlignment = TextAnchor.UpperCenter;
-            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            gl.constraintCount = 5;
-            for (int i = 0; i < LevelData.All.Length; i++)
-            {
-                if (LevelData.All[i].chapter != ch) continue;
-                int index = i;
-                var cell = UiKit.Rect("Level" + i, grid);
-                var b = UiKit.Button(cell, "Button", null, Palette.UiButton, new Vector2(150, 150), 64);
-                UiKit.Place(RT(b), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(150, 150));
-                var content = b.transform.Find("Top/Content");
-                var num = UiKit.Title(content, "Num", LevelData.All[i].id.Split('-')[1], 70);
-                UiKit.Stretch(num.rectTransform);
-                var lockIcon = UiKit.Image(content, "Lock", Palette.WithAlpha(UiKit.Line, 0.55f), UiKit.Icon("lock"));
-                UiKit.Place(lockIcon.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(64, 64));
-                var stars = new Image[3];
-                for (int s = 0; s < 3; s++)
-                {
-                    stars[s] = UiKit.Star(cell, "Star" + s, false, s == 1 ? 48 : 42);
-                    UiKit.Place(stars[s].rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2((s - 1) * 42f, s == 1 ? 2f : 6f), new Vector2(s == 1 ? 48 : 42, s == 1 ? 48 : 42));
-                }
-                b.onClick.AddListener(() =>
-                {
-                    if (SaveData.IsUnlocked(index)) GameController.I.StartLevel(index);
-                    else { GameAudio.I?.Deny(); Toast("Finish the level before this one first!"); }
-                });
-                _levelButtons.Add(new LevelButton
-                {
-                    index = i, button = b, num = num, lockIcon = lockIcon, stars = stars,
-                    face = b.transform.Find("Top/Face").GetComponent<Image>(), lip = b.transform.Find("Lip").GetComponent<Image>()
-                });
-            }
-        }
-
-        void RefreshSelect()
-        {
-            _pulseIndex = -1;
-            int first = SaveData.FirstUnfinished();
-            foreach (var lb in _levelButtons)
-            {
-                string id = LevelData.All[lb.index].id;
-                bool done = SaveData.IsDone(id);
-                bool open = SaveData.IsUnlocked(lb.index);
-                Color c = done ? Palette.UiSage : (open ? ChapterColor(LevelData.All[lb.index].chapter) : Palette.UiLocked);
-                SetButtonColor(lb.button, c);
-                lb.num.gameObject.SetActive(open);
-                lb.lockIcon.gameObject.SetActive(!open);
-                int st = SaveData.Stars(id);
-                for (int s = 0; s < 3; s++)
-                {
-                    lb.stars[s].sprite = s < st ? UiKit.StarFull : UiKit.StarEmpty;
-                    lb.stars[s].gameObject.SetActive(open);
-                }
-                lb.button.transform.localRotation = Quaternion.identity;
-                if (open && !done && lb.index == first) _pulseIndex = lb.index;
-            }
-            foreach (var ch in _chapters)
-            {
-                int total = 0, done = 0;
-                foreach (var l in LevelData.All) if (l.chapter == ch.chapter) { total++; if (SaveData.IsDone(l.id)) done++; }
-                ch.progress.text = done + "/" + total;
-            }
-            _selectStars.text = SaveData.TotalStars().ToString();
         }
 
         // ------------------------------------------------------------------ build: HUD
@@ -467,6 +292,7 @@ namespace Pawtchwork
             _hudDrop.Clear();
             _hudDrop.Add(RT(menu)); _hudDrop.Add(RT(hint)); _hudDrop.Add(RT(undo));
             _hintBtn = hint;
+            BuildRedo();            // GameUI18.cs
             BuildStudioHud();       // GameUI15.cs: the Nap Studio's camera and "Change scene" sticker
 
             // the in-level signs wear the same lettering as the menus: white with an ink outline on coloured stickers
@@ -517,48 +343,6 @@ namespace Pawtchwork
             _toastText.enableAutoSizing = true; _toastText.fontSizeMin = 22; _toastText.fontSizeMax = 38;
         }
 
-        // ------------------------------------------------------------------ build: win
-        void BuildWin()
-        {
-            _win = UiKit.Rect("Win", _safe);
-            UiKit.Stretch(_win);
-            // a light scrim and a compact sheet at the bottom, so the finished quilt and its sleeping cats stay in view
-            UiKit.Scrim(_win, 0.12f).rectTransform.offsetMin = new Vector2(-400, -400);
-            _winCard = UiKit.Card(_win, "Card", Palette.UiPaper, out _, true, true);
-            UiKit.Place(_winCard, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 70), new Vector2(900, 700));
-
-            _winRibbon = UiKit.Ribbon(_winCard, "Ribbon", "Purrfect!", Pink, 700, 150, 92);
-            UiKit.Place(_winRibbon, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(700, 150));
-            _winRibbonText = _winRibbon.Find("Text").GetComponent<TextMeshProUGUI>();
-
-            for (int s = 0; s < 3; s++)
-            {
-                float size = s == 1 ? 170 : 135;
-                _winStars[s] = UiKit.Star(_winCard, "Star" + s, false, size);
-                _winStars[s].sprite = PawSprite(false);      // the win card shows cat paw prints instead of stars
-                UiKit.Place(_winStars[s].rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2((s - 1) * 175f, s == 1 ? -165f : -190f), new Vector2(size, size));
-                _winStars[s].rectTransform.localRotation = Quaternion.Euler(0, 0, (1 - s) * 12f);
-            }
-
-            _winSub = UiKit.Label(_winCard, "Sub", "", 42, UiKit.Line, false);
-            UiKit.Place(_winSub.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -268), new Vector2(800, 96));
-            _winNote = UiKit.Label(_winCard, "Note", "", 30, Palette.InkSoft, false);
-            UiKit.Place(_winNote.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -366), new Vector2(800, 44));
-
-            _nextBtn = UiKit.Button(_winCard, "Next", "Next level", Green, new Vector2(620, 132), 62, "next");
-            UiKit.Place(RT(_nextBtn), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 150), new Vector2(620, 132));
-            _nextBtn.onClick.AddListener(() => GameController.I.NextLevel());
-            _nextBtn.GetComponent<PressFx>().Kind = PressFx.Voice.Go;
-            UiKit.Feature(_nextBtn);
-            var levels = UiKit.Button(_winCard, "Levels", "Levels", Palette.UiSage, new Vector2(298, 100), 44, "grid");
-            UiKit.Place(RT(levels), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-161, 30), new Vector2(298, 100));
-            levels.onClick.AddListener(() => GameController.I.GoToLevelSelect());
-            var replay = UiKit.Button(_winCard, "Replay", "Again", Palette.UiButton, new Vector2(298, 100), 44, "restart");
-            UiKit.Place(RT(replay), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(161, 30), new Vector2(298, 100));
-            replay.onClick.AddListener(() => GameController.I.RestartLevel());
-            BuildShareButton();     // GameUI6.cs
-        }
-
         // ------------------------------------------------------------------ build: pause & settings
         RectTransform Modal(string name, string title, Color ribbon, float height, out RectTransform root)
         {
@@ -572,36 +356,28 @@ namespace Pawtchwork
             return card;
         }
 
-        void BuildPause()
-        {
-            var card = Modal("Pause", "Paused", Grape, 1100, out _pause);
-            var resume = UiKit.Button(card, "Resume", "Resume", Green, new Vector2(640, 140), 60, "play");
-            UiKit.Place(RT(resume), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -120), new Vector2(640, 140));
-            resume.onClick.AddListener(() => GameController.I.Resume());
-            resume.GetComponent<PressFx>().Kind = PressFx.Voice.Go;
-            var restart = UiKit.Button(card, "Restart", "Start over", Palette.UiSage, new Vector2(640, 128), 54, "restart");
-            UiKit.Place(RT(restart), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -284), new Vector2(640, 128));
-            restart.onClick.AddListener(() => { GameController.I.Resume(); GameController.I.RestartLevel(); });
-            var levels = UiKit.Button(card, "Levels", "All levels", Palette.UiButton, new Vector2(640, 128), 54, "grid");
-            UiKit.Place(RT(levels), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -436), new Vector2(640, 128));
-            levels.onClick.AddListener(() => { if (GameController.I.IsStudio) GameController.I.LeaveStudio(); else GameController.I.GoToLevelSelect(); });
-            _pauseLevels = levels.transform.Find("Top/Content/Label")?.GetComponent<TextMeshProUGUI>();
-            AddToggles(card, -630);
-        }
-
+        RectTransform _settingsCard;
+        float _settingsTall;
         void BuildSettings()
         {
-            var card = Modal("Settings", "Settings", Sky, 1530, out _settings);
-            BuildUnlockRow(card, 334);
-            BuildLanguageRow(card, -150 - 5 * 132);
-            AddToggles(card, -150);
-            AddToggle(card, -150 - 3 * 132, "Larger text", "text", () => SaveData.BigText, v => { SaveData.BigText = v; ApplyTextScale(true); });
-            AddToggle(card, -150 - 4 * 132, "Left-handed", "hand", () => SaveData.LeftHanded, v => { SaveData.LeftHanded = v; ApplyHanded(); });
+            int rows = Notify.Supported ? 8 : 7;
+            const float top = -112f, step = 116f;
+            var card = Modal("Settings", "Settings", Sky, 112f + rows * step + 452f, out _settings);
+            _settingsCard = card; _settingsTall = card.sizeDelta.y;
+            BuildUnlockRow(card, 316);
+            AddSlider(card, top, "Music", "music", () => SaveData.MusicVol, v => SaveData.MusicVol = v);
+            AddSlider(card, top - step, "Sounds", "sound", () => SaveData.SfxVol, v => SaveData.SfxVol = v);
+            AddToggle(card, top - 2 * step, "Haptics", "vibrate", () => SaveData.Haptics, v => SaveData.Haptics = v);
+            AddToggle(card, top - 3 * step, "Larger text", "text", () => SaveData.BigText, v => { SaveData.BigText = v; ApplyTextScale(true); });
+            AddToggle(card, top - 4 * step, "Left-handed", "hand", () => SaveData.LeftHanded, v => { SaveData.LeftHanded = v; ApplyHanded(); });
+            AddToggle(card, top - 5 * step, "Battery saver", "moon", () => SaveData.Saver, v => SaveData.Saver = v);
+            if (Notify.Supported) AddToggle(card, top - 6 * step, "Daily reminder", "heart", () => SaveData.Reminder, v => { SaveData.Reminder = v; Notify.Apply(); });
+            BuildLanguageRow(card, top - (rows - 1) * step);
             var about = UiKit.Button(card, "About", "About", Palette.UiSage, new Vector2(300, 112), 46, "heart");
-            UiKit.Place(RT(about), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-218, 196), new Vector2(300, 112));
+            UiKit.Place(RT(about), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-218, 188), new Vector2(300, 112));
             about.onClick.AddListener(() => ShowAbout(true));
             var reset = UiKit.Button(card, "Reset", "Reset progress", Palette.UiLocked, new Vector2(430, 112), 42, null, Color.white);
-            UiKit.Place(RT(reset), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(160, 196), new Vector2(430, 112));
+            UiKit.Place(RT(reset), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(160, 188), new Vector2(430, 112));
             var resetText = reset.GetComponentInChildren<TextMeshProUGUI>();
             if (resetText != null) { resetText.enableAutoSizing = true; resetText.fontSizeMin = 24; resetText.fontSizeMax = 42; }
             _resetLabel = reset.GetComponentInChildren<TextMeshProUGUI>();
@@ -689,7 +465,6 @@ namespace Pawtchwork
         public void HideAll()
         {
             _title.gameObject.SetActive(false);
-            _select.gameObject.SetActive(false);
             _hud.gameObject.SetActive(false);
             _win.gameObject.SetActive(false);
             _pause.gameObject.SetActive(false);
@@ -710,10 +485,7 @@ namespace Pawtchwork
 
         void RefreshTitle()
         {
-            _titleStars.text = SaveData.TotalStars().ToString();
-            _titleStarsTotal.text = "/ " + LevelData.All.Length * 3;
-            RefreshDailyButton();
-            RefreshContinue();
+            RefreshDock();          // GameUI18.cs
             RefreshSeason();
             RefreshNewDots();       // GameUI12.cs
             RefreshShowDot();       // GameUI14.cs
@@ -732,7 +504,7 @@ namespace Pawtchwork
             _hud.gameObject.SetActive(true);
             var set = GameController.I != null ? GameController.I.Scene : new Setting(Place.Den, DayTime.Morning);
             _hudId.text = (def.id.StartsWith("D-") ? Loc.T("Daily Level") : def.id.StartsWith("S-") ? Loc.T("Cat Show") : Loc.F("Level {0}", def.id)) + "  ·  " + Loc.T(Setting.PlaceName(set.place));
-            _hudTitle.text = def.id.StartsWith("D-") ? System.DateTime.Now.ToString("d MMM", System.Globalization.CultureInfo.InvariantCulture) : Loc.T(def.title);
+            _hudTitle.text = def.id.StartsWith("D-") ? GameController.I.DailyDate.ToString("d MMM", System.Globalization.CultureInfo.InvariantCulture) : Loc.T(def.title);
             HideCoach();
             ResetSlot();        // GameUI17.cs
             if (_tipLaterCo != null) { StopCoroutine(_tipLaterCo); _tipLaterCo = null; }
@@ -871,26 +643,6 @@ namespace Pawtchwork
             AfterToast();
         }
 
-        public void ShowWin(LevelDef def, bool hasNext, int catCount, int stars = 3, bool usedHints = false, string bonus = "")
-        {
-            HideCoach();
-            _hud.gameObject.SetActive(false);
-            _win.gameObject.SetActive(true);
-            string[] lines = { "Everyone found the perfect spot.", "All {0} cats are snoring happily.", "Nap time achieved!", "Snug as can be." };
-            int pick = 0; foreach (char ch in def.id) pick += ch;
-            string line = Loc.F(lines[pick % lines.Length], catCount);
-            // the last quilt of the list: either everything is finished, or the Toy Box was played ahead of the rest
-            bool everything = SaveData.DoneCount() >= LevelData.All.Length;
-            bool show = def.id.StartsWith("S-");       // the weekly Cat Show (GameUI14.cs)
-            _winSub.text = show ? Loc.T("A new Cat Show opens every Monday.") : hasNext ? line : (def.id.StartsWith("D-") ? Loc.T("You finished today's level. Come back tomorrow for a new one!") : (everything ? Loc.T("You tucked in every cat in every level.\nThank you for playing!") : Loc.T("More levels are waiting for you!")));
-            _winRibbonText.text = Loc.T(show ? (stars == 3 ? "Best in Show!" : "Rosette won!") : hasNext || def.id.StartsWith("D-") || !everything ? (stars == 3 ? "Purrfect!" : "Cozy!") : "All done!");
-            _winNote.text = usedHints ? Loc.T("Solve it without hints for a second star.") : (stars < 3 ? Loc.T("Third star:") + " " + bonus : "");
-            _nextBtn.gameObject.SetActive(hasNext);
-            for (int s = 0; s < 3; s++) { _winStars[s].sprite = PawSprite(false); _winStars[s].transform.localScale = Vector3.one; }
-            if (_winCo != null) StopCoroutine(_winCo);
-            _winCo = StartCoroutine(WinRoutine(stars));
-        }
-
         static Sprite _pawFull, _pawEmpty;
         static Sprite PawSprite(bool full)
         {
@@ -899,41 +651,9 @@ namespace Pawtchwork
             return sp;
         }
 
-        IEnumerator WinRoutine(int stars)
-        {
-            float kidsAt = 0.5f + Mathf.Min(stars, 3) * 0.36f;
-            StartCoroutine(UiFx.ModalIn(_win, "Card", kidsAt));
-            for (int s = 0; s < 3; s++) _winStars[s].transform.localScale = s < stars ? Vector3.zero : Vector3.one;
-            yield return new WaitForSecondsRealtime(0.42f);
-            for (int s = 0; s < stars && s < 3; s++)
-            {
-                var img = _winStars[s];
-                var rt = img.rectTransform;
-                Quaternion rest = Quaternion.Euler(0, 0, (1 - s) * 12f);
-                img.sprite = PawSprite(true);
-                // the stamp comes down big and tilted, lands with a squash, and puffs out stars and hearts
-                yield return Ease.Tween(0.2f, t =>
-                {
-                    rt.localScale = Vector3.one * Mathf.Lerp(2.4f, 1f, t);
-                    rt.localRotation = rest * Quaternion.Euler(0, 0, Mathf.Lerp(-28f, 0f, t));
-                }, Ease.InCubic);
-                GameAudio.I?.Star(s);
-                Haptics.Medium();
-                UiFx.Burst(this, _winCard, rt.anchoredPosition, 9, 64f, Pink, Palette.Hex("#FFC93C"), Color.white);
-                yield return Ease.Tween(0.26f, t =>
-                {
-                    float sq = Mathf.Sin(t * Mathf.PI) * (1f - t) * 0.5f;
-                    rt.localScale = new Vector3(1f + sq, 1f - sq * 0.8f, 1f);
-                }, t => t);
-                rt.localScale = Vector3.one;
-                yield return new WaitForSecondsRealtime(0.1f);
-            }
-            _winCo = null;
-        }
-
         public void ShowPause(bool show)
         {
-            if (show) { RefreshToggles(); RefreshPauseFor(); }
+            if (show) { RefreshToggles(); RefreshPauseFor(); RefreshPauseExtras(); }
             AnimateModal(_pause, show);
         }
 
@@ -979,26 +699,6 @@ namespace Pawtchwork
         public void Transition(Action mid)
         {
             StartCoroutine(TransitionRoutine(mid));
-        }
-
-        // a soft cream curtain with a bouncing paw
-        IEnumerator TransitionRoutine(Action mid)
-        {
-            _fade.blocksRaycasts = true;
-            float a0 = _fade.alpha;
-            if (a0 < 0.99f)
-            {
-                _fadePaw.localScale = Vector3.zero;
-                StartCoroutine(Ease.Tween(0.35f, t => _fadePaw.localScale = Vector3.one * t, Ease.OutBack));
-            }
-            yield return Ease.Tween(0.28f * (1f - a0), t => _fade.alpha = Mathf.Lerp(a0, 1f, t), Ease.OutCubic);
-            mid?.Invoke();
-            yield return null;
-            yield return null;
-            StartCoroutine(Ease.Tween(0.25f, t => _fadePaw.localScale = Vector3.one * (1f - t), Ease.OutCubic));
-            yield return Ease.Tween(0.38f, t => _fade.alpha = 1f - t, Ease.OutCubic);
-            _fade.alpha = 0f;
-            _fade.blocksRaycasts = false;
         }
 
         static string ToyWord(CatDef d) => Loc.T(Cast.ToyName(d.toy).ToLower());

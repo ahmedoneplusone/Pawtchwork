@@ -28,13 +28,6 @@ namespace Pawtchwork
         static readonly Color Mint = Palette.Hex("#4FC3A9");
 
         // ------------------------------------------------------------------ title button and the card
-        void BuildStudioButton()
-        {
-            var b = UiKit.RoundButton(_title, "Studio", "palette", Mint, 112);
-            UiKit.Place(RT(b), new Vector2(0, 1), new Vector2(0, 1), new Vector2(22, -186), new Vector2(112, 112));
-            b.onClick.AddListener(() => ShowStudio(true));
-        }
-
         public void ShowStudio(bool show)
         {
             if (_studio == null) BuildStudio();
@@ -52,7 +45,7 @@ namespace Pawtchwork
             var card = Modal("Studio", "Nap Studio", Mint, 1400, out _studio);
             _studioPlace = StudioSelector(card, "Place", -78, d =>
             {
-                _studioPlaceI = (_studioPlaceI + d + 7) % 7;
+                _studioPlaceI = (_studioPlaceI + d + 9) % 9;
                 RefreshStudio();
             });
             _studioTime = StudioSelector(card, "Time", -252, StepStudioTime);

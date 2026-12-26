@@ -8,8 +8,8 @@ namespace Pawtchwork
     {
         void BuildShareButton()
         {
-            var b = UiKit.RoundButton(_winCard, "Share", "share", Sky, 112);
-            UiKit.Place(RT(b), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-30, -100), new Vector2(112, 112));
+            var b = UiKit.Button(_polaroid, "Share", "Share", Sky, new Vector2(236, 100), 42, "share");
+            UiKit.Place(RT(b), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-22, 18), new Vector2(236, 100));
             b.onClick.AddListener(() => GameController.I.ShareQuilt());
         }
 
@@ -24,6 +24,7 @@ namespace Pawtchwork
             if (_letter != null && _letter.gameObject.activeSelf) { AnimateModal(_letter, false); if (_memories != null && _memories.gameObject.activeSelf) RefreshMemories(); return true; }
             if (_memories != null && _memories.gameObject.activeSelf) { ShowMemories(false); if (_title.gameObject.activeSelf) ShowAlbum(true); return true; }
             if (_walls != null && _walls.gameObject.activeSelf) { CloseWallpapers(); return true; }
+            if (_catPage != null && _catPage.gameObject.activeSelf) { ShowCatPage(-1); return true; }
             if (_album != null && _album.gameObject.activeSelf) { ShowAlbum(false); return true; }
             if (_daily != null && _daily.gameObject.activeSelf) { ShowDaily(false); return true; }
             if (_show != null && _show.gameObject.activeSelf) { ShowCatShow(false); return true; }

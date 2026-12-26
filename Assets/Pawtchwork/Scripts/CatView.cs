@@ -377,7 +377,10 @@ namespace Pawtchwork
             string s = Def.name;
             if (Def.HasToy) s += " + " + Cast.ToyName(Def.toy);
             // a kitten is introduced by its mum (it wears her coat, not her personality); your own cat is simply yours
-            string line = Def.kitten ? _who.name + "'s kitten" : Def.own ? "Your cat" : _who.line;
+            string line = Def.kitten ? Loc.F("{0}'s kitten", _who.name) : Loc.T(Def.own ? "Your cat" : _who.line);
+            // the 3D letters cannot draw every script: a language they lack keeps the name alone
+            if (Loc.Current != null && Loc.Current.shaped) line = null;
+            else if (line != null && _nameTag != null && !_nameTag.font.HasCharacters(line)) line = null;
             if (withLine && !string.IsNullOrEmpty(line)) s += "\n<size=58%>" + line + "</size>";
             return s;
         }
@@ -1195,7 +1198,22 @@ namespace Pawtchwork
         }
 
         // show the name tag for a while
-        public void ShowName(float seconds) { _tagHold = Mathf.Max(_tagHold, seconds); }
+        public void ShowName(float seconds) { _tagHold = Mathf.Max(_tagHold, seconds); _tagCat = this; }
+        public void HideName() { _tagHold = 0f; _hover = false; if (_tagCat == this) _tagCat = null; }
+
+        // only one cat wears its name at a time, so names never lie over each other; and not while the cat is carried
+        // over the mat, where it would hide the squares
+        static CatView _tagCat;
+        public bool OverMat;
+
+        // back to the floor in little hops, one for every couple of squares
+        int _hops = 1;
+        public void HopTo(Vector3 pos, float scale)
+        {
+            float d = Vector3.Distance(pos, _pos);
+            MoveTo(pos, scale, true, 0.75f);
+            _hops = Mathf.Clamp(Mathf.RoundToInt(d / 2.1f), 1, 4);
+        }
 
         // a little floating "z" while the cat snores in its sleep
         public void SleepyZ() { if (!Held) Fx.I?.Zzz(HeadWorld + Vector3.up * 0.35f); }
@@ -1205,7 +1223,7 @@ namespace Pawtchwork
         {
             _highlightColor = c;
             _highlightT = seconds;
-            _tagHold = Mathf.Max(_tagHold, seconds);
+            _tagHold = Mathf.Max(_tagHold, seconds); _tagCat = this;
         }
 
         static Transform NewChild(string n, Transform parent)
@@ -1340,7 +1358,7 @@ namespace Pawtchwork
                 if (m && !was)
                 {
                     // act out a wish that just came true
-                    if (w.type == WishType.Friend && other != null) { React(Act.Nuzzle, other.HeadWorld); other.React(Act.Nuzzle, HeadWorld); }
+                    if (w.type == WishType.Friend && other != null) { React(Act.Nuzzle, other.HeadWorld); other.React(Act.Nuzzle, HeadWorld); Fx.I?.Hearts((HeadWorld + other.HeadWorld) * 0.5f + Vector3.up * 0.4f, 4); }
                     else if (w.type == WishType.Sun) React(Act.Bask, HeadWorld);
                     else if (w.type == WishType.Yarn && GameController.I != null) React(Act.BatYarn, GameController.I.NearestYarn(HeadWorld));
                 }
@@ -1377,6 +1395,7 @@ namespace Pawtchwork
             {
                 _hopFrom = _pos;
                 _hopT = 0f;
+                _hops = 1;
                 _hopHeight = hopHeight;
             }
         }
@@ -1397,8 +1416,10 @@ namespace Pawtchwork
         public void SetHeld(bool held)
         {
             Held = held;
+            OverMat = false;
             if (held)
             {
+                _tagCat = this;
                 _sqVel += new Vector3(-3.2f, 6.5f, -3.2f);
                 _hopT = 1f;
                 _hover = true;
@@ -1441,7 +1462,7 @@ namespace Pawtchwork
             _grabLocal = local;
         }
 
-        public void SetHover(bool on) { _hover = on; if (on) _sqVel += new Vector3(1.2f, -1.6f, 1.2f); }
+        public void SetHover(bool on) { _hover = on; if (on) _tagCat = this; if (on) _sqVel += new Vector3(1.2f, -1.6f, 1.2f); }
         public void SetInvalid(bool on) { _invalid = on; }
 
         public void DragTo(Vector3 pos) { _posTarget = pos; }
@@ -1464,8 +1485,8 @@ namespace Pawtchwork
         {
             _purrT = 1.6f + delay;
             _sqVel += new Vector3(-2f, 5f, -2f) * 0.7f;
-            _happyT = 3.5f;
-            _flash = 0.35f;
+            _happyT = 0.5f + delay;
+            _flash = 0.25f;
         }
 
         public Vector3 HeadWorld => _head != null ? _head.position : transform.position;
@@ -1485,10 +1506,10 @@ namespace Pawtchwork
             }
             else if (_hopT < 1f)
             {
-                _hopT = Mathf.Min(1f, _hopT + dt / 0.36f);
-                float e = 1f - (1f - _hopT) * (1f - _hopT);
+                _hopT = Mathf.Min(1f, _hopT + dt / (_hops > 1 ? 0.2f * _hops : 0.36f));
+                float e = _hops > 1 ? _hopT : 1f - (1f - _hopT) * (1f - _hopT);
                 Vector3 p = Vector3.Lerp(_hopFrom, _posTarget, e);
-                p.y += Mathf.Sin(_hopT * Mathf.PI) * _hopHeight;
+                p.y += Mathf.Abs(Mathf.Sin(_hopT * Mathf.PI * _hops)) * _hopHeight * (_hops > 1 ? 1f - 0.35f * _hopT : 1f);
                 _pos = p;
                 if (_hopT >= 1f) Land(0.8f);
             }
@@ -1585,7 +1606,7 @@ namespace Pawtchwork
 
             // name tag: pops in under the head while touched / highlighted
             if (_tagHold > 0f) _tagHold -= dt;
-            bool showTag = _hover || Held || _tagHold > 0f;
+            bool showTag = _tagCat == this && !(Held && OverMat) && (_hover || Held || _tagHold > 0f);
             _tagShow = Mathf.MoveTowards(_tagShow, showTag ? 1f : 0f, dt * (showTag ? 6f : 4f));
             var cam = Camera.main;
             if (_nameTag != null)
@@ -1596,13 +1617,16 @@ namespace Pawtchwork
                 {
                     float pop = _tagShow < 1f ? Ease.OutBack(_tagShow) : 1f;
                     // a pill just below the face (the wish bubbles live above it), kept fully on screen
+                    float fit = 1f;
                     Vector3 p = HeadWorld + Vector3.up * 1.1f - cam.transform.up * (0.98f * _scale);
                     Vector3 sp = cam.WorldToScreenPoint(p);
                     if (sp.z > 0.1f)
                     {
-                        float halfW = Mathf.Max(0.6f, _nameTag.preferredWidth * 0.5f);
+                        // the name's real width in the world, taken from its letters; shrunk when wider than the screen
+                        float worldW = Mathf.Max(1.2f, _nameTag.GetPreferredValues(_nameTag.text).x) * 1.08f;
                         float pxPerUnit = Mathf.Abs(cam.WorldToScreenPoint(p + cam.transform.right).x - sp.x);
-                        float hw = halfW * pxPerUnit + Screen.width * 0.02f;
+                        fit = Mathf.Min(1f, Screen.width * 0.92f / Mathf.Max(1f, worldW * pxPerUnit));
+                        float hw = worldW * 0.5f * fit * pxPerUnit + Screen.width * 0.025f;
                         float hh = 0.3f * pxPerUnit + Screen.height * 0.01f;
                         sp.x = Mathf.Clamp(sp.x, hw, Mathf.Max(hw, Screen.width - hw));
                         sp.y = Mathf.Clamp(sp.y, hh, Mathf.Max(hh, Screen.height - hh));
@@ -1610,7 +1634,8 @@ namespace Pawtchwork
                     }
                     _nameTag.transform.position = p;
                     _nameTag.transform.rotation = cam.transform.rotation;
-                    _nameTag.transform.localScale = Vector3.one * Mathf.Max(0.01f, pop) / Mathf.Max(0.3f, _scale);
+                    float parent = Mathf.Max(0.05f, transform.lossyScale.x);
+                    _nameTag.transform.localScale = Vector3.one * Mathf.Max(0.01f, pop * fit) / parent;
                 }
             }
 

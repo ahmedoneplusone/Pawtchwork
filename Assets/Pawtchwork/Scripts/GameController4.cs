@@ -108,6 +108,7 @@ namespace Pawtchwork
             _pileBase = valid ? bestBase : -1;
             if (over) _quilt.ShowPreview(show, valid); else _quilt.HidePreview();
             _held.SetInvalid(over && !valid);
+            _held.OverMat = over;
             _previewShown = over;
             _previewAnchor = best;
             _previewValid = valid && over;
@@ -205,6 +206,7 @@ namespace Pawtchwork
             _hintsUsed++;
             UpdateBonus();
             GameAudio.I?.Hint();
+            OfferSkip();
         }
     }
 }

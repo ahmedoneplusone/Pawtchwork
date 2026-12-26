@@ -24,9 +24,9 @@ namespace Pawtchwork
             if (!_bakedSizes.TryGetValue(place, out var d))
             {
                 d = new Dictionary<string, float>();
-                var ta = Resources.Load<TextAsset>("Env/" + place + "/sizes");
+                string ta = Art.Text("Env/" + place + "/sizes");
                 if (ta != null)
-                    foreach (var line in ta.text.Split('\n'))
+                    foreach (var line in ta.Split('\n'))
                     {
                         var p = line.Trim().Split(' ');
                         if (p.Length >= 2 && float.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float v)) d[p[0]] = v;
@@ -113,7 +113,7 @@ namespace Pawtchwork
             if (size <= 0f) return null;
             if (!_bakedMats.TryGetValue(key, out var m) || m == null)
             {
-                var tex = Resources.Load<Texture2D>("Env/" + key);
+                var tex = Art.Tex("Env/" + key);
                 if (_bakedShader == null) _bakedShader = Resources.Load<Shader>("Shaders/PawBaked");
                 if (_bakedShader == null) _bakedShader = Shader.Find("Pawtchwork/Baked");
                 if (tex == null || _bakedShader == null) return null;

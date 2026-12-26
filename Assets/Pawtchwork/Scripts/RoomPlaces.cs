@@ -92,7 +92,7 @@ namespace Pawtchwork
                 int d = mb.Vert(new Vector3(-w * 0.5f, h, 0f), Vector3.back, Color.white, new Vector2(0f, 1f));
                 mb.Tri(a, d, c); mb.Tri(a, c, b);
                 var go = PropFactory.Spawn("Flame" + i, mb.ToMesh("FlameBoard"), _flameMats[i], transform, pos + offs[i] * scale + Vector3.up * 0.1f, 0f, false);
-                go.GetComponent<MeshRenderer>().sortingOrder = 300 + i;
+                go.GetComponent<MeshRenderer>().sortingOrder = -100 + i;
                 go.transform.rotation = _camRot;
                 _flameBoards.Add(go.transform); _flameBoardScale.Add(go.transform.localScale);
             }

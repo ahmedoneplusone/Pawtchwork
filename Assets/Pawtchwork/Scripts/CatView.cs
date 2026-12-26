@@ -229,14 +229,24 @@ namespace Pawtchwork
             int stencil = 1 + (index % 200);
             _mat = Look.NewCatMaterial(_coat, _who, def.coat * 13 + index * 7 + def.shape.Length, stencil);
             if (def.own && def.look.eyes > 0) _mat.SetColor("_EyeColor", OwnLook.Eyes[def.look.eyes]);
+            if (def.kitten)
+            {
+                // a baby's coat is paler than its mum's, with a white bib
+                foreach (var k in new[] { "_CoatBase", "_CoatMark", "_CoatMark2" }) _mat.SetColor(k, Color.Lerp(_mat.GetColor(k), Color.white, 0.24f));
+                _mat.SetColor("_CoatBelly", Color.Lerp(_coat.belly, Color.white, 0.8f));
+                _mat.SetVector("_BodyA", new Vector4(1f, _who.blush, 0f, 0f));
+            }
             _outline = Look.NewOutlineMaterial(stencil);
             _outline.SetVector("_EarPivot", _mat.GetVector("_EarPivot"));
             _shells = Look.FurShells;
             if (_shells > 0) { _fur = Look.NewFurMaterial(_mat, _who.fluff); _furLenBase = _fur.GetFloat("_FurLength"); }
 
             // a kitten (chapter 11) is the same curled-up one-square cat, a size smaller in its square
-            Transform rig = transform;
-            if (def.kitten) { rig = NewChild("Kitten", transform); rig.localScale = Vector3.one * 0.84f; }
+            // a hair above the ground: the round tummy dips below its own floor level, and the floor used to hide the
+            // ink line along its lower edge
+            Transform rig = NewChild("Lift", transform);
+            rig.localPosition = new Vector3(0f, 0.08f, 0f);
+            if (def.kitten) { rig = NewChild("Kitten", rig); rig.localScale = Vector3.one * 0.84f; }
             _squash = NewChild("Squash", rig);
             _body = MeshChild("Body", _squash, _parts.body, true);
             _furry.Add(_body.GetComponent<MeshRenderer>());
@@ -247,7 +257,7 @@ namespace Pawtchwork
             _head.localRotation = _headBase = _parts.headRot;
             _head.localScale = Vector3.one * _parts.headScale;
             _furry.Add(MeshChild("HeadMesh", _head, CatFactory.Head(shape), true).GetComponent<MeshRenderer>());
-            _whiskers = MeshChild("Whiskers", _head, CatFactory.Whiskers(shape, _who.whiskers, _coat.darkFur), false);
+            _whiskers = MeshChild("Whiskers", _head, CatFactory.Whiskers(shape, _who.whiskers * (def.kitten ? 0.62f : 1f), _coat.darkFur), false);
             MeshChild("Nose", _head, CatFactory.Nose, false);
             _noseBubble = MeshChild("NoseBubble", _head, CatFactory.NoseBubble, false);
             _noseBubble.gameObject.SetActive(false);
@@ -306,7 +316,7 @@ namespace Pawtchwork
             }
 
             var hat = def.own ? (Hat)def.look.hat : HatFor(def.coat);
-            if (hat != Hat.None) MeshChild("Hat", _head, CatFactory.HatMesh(hat), true);
+            if (hat != Hat.None && !def.kitten) MeshChild("Hat", _head, CatFactory.HatMesh(hat), true);
             var acc = def.own ? def.look.NeckKind : AccessoryFor(def.coat);
             if (acc != Accessory.None)
             {
@@ -1186,6 +1196,8 @@ namespace Pawtchwork
             var mpb = new MaterialPropertyBlock();
             foreach (var r in _renderers)
             {
+                // whiskers are hairs: an ink line round each one turned them into black bars
+                if (_whiskers != null && r.transform == _whiskers) { r.sharedMaterials = new[] { _mat }; continue; }
                 bool f = _shells > 0 && _furry.Contains(r);
                 r.sharedMaterials = f ? furry : plain;
                 if (!f) continue;
@@ -1635,10 +1647,13 @@ namespace Pawtchwork
                         sp.y = Mathf.Clamp(sp.y, hh, Mathf.Max(hh, Screen.height - hh));
                         p = cam.ScreenToWorldPoint(sp);
                     }
-                    _nameTag.transform.position = p;
+                    // drawn halfway to the camera, at half the size: it looks the same, and nothing on the floor (a
+                    // neighbour's back, a table) can cut a letter off
+                    _nameTag.transform.position = Vector3.Lerp(cam.transform.position, p, 0.5f);
+                    _nameTag.renderer.sortingOrder = 3000;
                     _nameTag.transform.rotation = cam.transform.rotation;
                     float parent = Mathf.Max(0.05f, transform.lossyScale.x);
-                    _nameTag.transform.localScale = Vector3.one * Mathf.Max(0.01f, pop * fit) / parent;
+                    _nameTag.transform.localScale = Vector3.one * Mathf.Max(0.01f, pop * fit * 0.5f) / parent;
                 }
             }
 

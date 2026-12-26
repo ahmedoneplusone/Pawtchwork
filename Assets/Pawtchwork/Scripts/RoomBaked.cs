@@ -128,12 +128,14 @@ namespace Pawtchwork
             }
             // each picture a hair above the one before, so overlapping shadows never fight
             _bakedLayer++;
-            var go = PropFactory.Spawn("Baked_" + name, _bakedQuad, m, transform, new Vector3(pos.x, Layout.FloorY + lift + 0.004f + 0.0012f * _bakedLayer, pos.z), yaw, false);
+            var go = PropFactory.Spawn("Baked_" + name, _bakedQuad, m, transform, new Vector3(pos.x, Layout.FloorY + lift + 0.002f + 0.00005f * _bakedLayer, pos.z), yaw, false);
             float stretch = _bakedStretch.TryGetValue(key, out float st) ? st : 1f;
             go.transform.localScale = new Vector3(size * scale, 1f, size * scale * stretch);
             var mr = go.GetComponent<MeshRenderer>();
             mr.receiveShadows = true;
-            mr.sortingOrder = _bakedLayer;
+            // the pictures sort among themselves, and below everything else that is see-through: the cats' shadows, the
+            // light and above all the wish bubbles (order 0) must never disappear under a rug
+            mr.sortingOrder = _bakedLayer - 500;
             return go;
         }
     }

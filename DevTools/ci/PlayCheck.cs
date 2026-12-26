@@ -268,6 +268,28 @@ public sealed class PlayCheck : MonoBehaviour
                     for (int c = 0; c < 15; c++) for (int k = 0; k < (c * 7) % 40; k++) SaveData.AddPet(c);
                     break;
                 case "keep": _keepBoard = p[1] == "1"; break;
+                case "lowest":      // how low each part of each cat reaches (the floor is at -0.06)
+                    foreach (var cv in GameController.I.Cats)
+                    {
+                        string line = cv.Def.name + " y " + cv.transform.position.y.ToString("F3") + " s " + cv.transform.lossyScale.x.ToString("F2");
+                        foreach (var mf in cv.GetComponentsInChildren<MeshFilter>())
+                        {
+                            float lo = 99f; var verts = mf.sharedMesh.vertices; var mx = mf.transform.localToWorldMatrix;
+                            foreach (var q in verts) lo = Mathf.Min(lo, mx.MultiplyPoint3x4(q).y);
+                            line += " " + mf.name + " " + lo.ToString("F3");
+                        }
+                        Say(line);
+                    }
+                    break;
+                case "pix":         // pix x y: everything under this pixel (from the top left)
+                {
+                    var cam = Camera.main;
+                    var ray = cam.ScreenPointToRay(new Vector3(float.Parse(p[1]), Screen.height - float.Parse(p[2]), 0f));
+                    foreach (var r in UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+                        if (r.enabled && r.bounds.IntersectRay(ray, out float dist))
+                            Say("  " + r.name + " of " + (r.transform.parent != null ? r.transform.parent.name : "-") + " at " + dist.ToString("F2") + " queue " + (r.sharedMaterial != null ? r.sharedMaterial.renderQueue + " " + r.sharedMaterial.name : "") + " order " + r.sortingOrder);
+                    break;
+                }
                 case "faces":       // the album portraits, into /tmp/shots/face_N.png
                     for (int c = 0; c < 15; c++)
                     {

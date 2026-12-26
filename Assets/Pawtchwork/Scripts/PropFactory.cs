@@ -50,6 +50,13 @@ namespace Pawtchwork
                         return cover;
                     });
                     y += h;
+                    if (i < n - 1) continue;
+                    // the top cover carries a cream label with a paw on it
+                    mb.Ellipsoid(new Vector3(0f, h * 0.5f, 0f), new Vector3(0.15f, 0.012f, 0.15f), Palette.Paper, 20, 6);
+                    Color pawC = Palette.Hex("#8A5A3C");
+                    mb.Ellipsoid(new Vector3(0f, h * 0.5f + 0.01f, -0.03f), new Vector3(0.056f, 0.012f, 0.045f), pawC, 14, 6);
+                    for (int k = 0; k < 4; k++)
+                        mb.Ellipsoid(new Vector3(-0.069f + k * 0.046f, h * 0.5f + 0.01f, 0.03f + (k == 1 || k == 2 ? 0.028f : 0f)), new Vector3(0.02f, 0.012f, 0.026f), pawC, 10, 5);
                 }
                 mb.Xf = Matrix4x4.identity;
                 return mb.ToMesh("Books");
@@ -120,46 +127,29 @@ namespace Pawtchwork
             return Cached("clutter" + variant, () =>
             {
                 var mb = new MeshBuilder();
-                switch (variant)
+                // left-behind socks, lying flat: cream, with a cuff, heel, toe and stripes in one strong colour (cream
+                // stands out on every mat), so what has to be tidied up is a sock at a glance
+                Color[] strong = { Palette.Hex("#E8463C"), Palette.Hex("#2F7BE0"), Palette.Hex("#8B55DB"), Palette.Hex("#C2347E") };
+                Color c0 = Palette.Hex("#FFF6E6"), c1 = strong[variant], dark = UiKit.Shade(c1, -0.55f);
+                float F(Vector3 p)
                 {
-                    case 0: // striped sock
-                    {
-                        var pts = new List<Vector3>();
-                        for (int i = 0; i <= 12; i++)
-                        {
-                            float t = i / 12f;
-                            float ang = Mathf.Lerp(0f, 1.3f, Mathf.SmoothStep(0.45f, 1f, t));
-                            float x = -0.28f + Mathf.Min(t, 0.6f) * 0.8f + Mathf.Sin(ang) * Mathf.Max(0f, t - 0.6f) * 0.5f;
-                            float z = -0.12f + (1f - Mathf.Cos(ang)) * Mathf.Max(0f, t - 0.6f) * 0.8f;
-                            pts.Add(new Vector3(x, 0.08f, z));
-                        }
-                        mb.Tube(pts, 0.1f, 0.09f, Palette.Fabric[0], 12, true, s =>
-                            s > 0.88f ? Palette.Fabric[4] : (s < 0.12f ? Palette.Paper : (Mathf.Repeat(s * 7f, 1f) < 0.5f ? Palette.Fabric[0] : Palette.Fabric[2])));
-                        break;
-                    }
-                    case 1: // fluffy slipper
-                    {
-                        mb.RoundBox(new Vector3(0f, 0.06f, 0f), new Vector3(0.36f, 0.12f, 0.66f), 0.06f, Palette.Fabric[3], 3);
-                        mb.Ellipsoid(new Vector3(0f, 0.13f, 0.17f), new Vector3(0.2f, 0.11f, 0.2f), Palette.Fabric[3], 16, 10);
-                        mb.Ellipsoid(new Vector3(0f, 0.24f, 0.17f), new Vector3(0.09f, 0.08f, 0.09f), Palette.Paper, 12, 8);
-                        break;
-                    }
-                    case 2: // crumpled newspaper
-                    {
-                        float F(Vector3 p) => Sdf.Sphere(p - new Vector3(0, 0.2f, 0), 0.22f) + (Sdf.Noise(p * 9f, 4) - 0.5f) * 0.09f;
-                        var m = SdfMesher.Build(F, new Bounds(new Vector3(0, 0.2f, 0), Vector3.one * 0.56f), 0.04f,
-                            (p, n) => Mathf.Repeat(p.y * 25f + Sdf.Noise(p * 4f, 2) * 3f, 1f) < 0.25f ? Palette.InkSoft : Palette.Paper, "Newspaper");
-                        return m;
-                    }
-                    default: // mitten
-                    {
-                        mb.RoundBox(new Vector3(0f, 0.07f, 0.02f), new Vector3(0.36f, 0.13f, 0.5f), 0.1f, Palette.Fabric[1], 3);
-                        mb.Ellipsoid(new Vector3(0.2f, 0.07f, 0.06f), new Vector3(0.09f, 0.07f, 0.14f), Palette.Fabric[1], 12, 8, Quaternion.Euler(0, -30, 0));
-                        mb.RoundBox(new Vector3(0f, 0.07f, -0.24f), new Vector3(0.4f, 0.15f, 0.14f), 0.06f, Palette.Paper, 2);
-                        break;
-                    }
+                    float leg = Sdf.Taper(p, new Vector3(-0.17f, 0.1f, 0.34f), new Vector3(-0.14f, 0.1f, -0.1f), 0.125f, 0.13f);
+                    float foot = Sdf.Taper(p, new Vector3(-0.12f, 0.1f, -0.17f), new Vector3(0.24f, 0.1f, -0.25f), 0.135f, 0.12f);
+                    float d = Sdf.SMin(leg, foot, 0.06f);
+                    d = Sdf.SMax(d, p.z - 0.4f, 0.02f);                                             // the open end
+                    d = Mathf.Min(d, Sdf.RoundBox(p - new Vector3(-0.17f, 0.1f, 0.35f), new Vector3(0.15f, 0.12f, 0.055f), 0.05f));  // the turned cuff
+                    d = Sdf.SMax(d, -Sdf.Ellipsoid(p - new Vector3(-0.17f, 0.1f, 0.42f), new Vector3(0.1f, 0.075f, 0.05f)), 0.01f);
+                    return Sdf.SMax(d, 0.012f - p.y, 0.02f);
                 }
-                return mb.ToMesh("Clutter" + variant);
+                return SdfMesher.Build(F, new Bounds(new Vector3(0.02f, 0.12f, 0.02f), new Vector3(0.84f, 0.32f, 0.92f)), 0.02f, (p, n) =>
+                {
+                    if (p.z > 0.375f && Mathf.Abs(p.x + 0.17f) < 0.095f && Mathf.Abs(p.y - 0.1f) < 0.07f) return dark;
+                    if (p.z > 0.285f) return c1;
+                    if (p.x > 0.2f) return c1;                                                      // toe
+                    if ((new Vector2(p.x + 0.2f, p.z + 0.24f)).magnitude < 0.13f) return c1;        // heel
+                    float along = p.z > -0.05f && p.x < 0f ? p.z : p.x + 0.01f;
+                    return Mathf.Repeat(along * 8.4f + 0.1f, 1f) < 0.42f ? c1 : c0;
+                }, "Sock" + variant);
             });
         }
 

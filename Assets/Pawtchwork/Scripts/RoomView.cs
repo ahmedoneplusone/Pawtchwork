@@ -337,13 +337,14 @@ namespace Pawtchwork
             int d = foam.Vert(new Vector3(-w * 0.5f, fy + 0.01f, shore + 1.4f), Vector3.up, Color.white, new Vector2(0f, 0f));
             foam.Quad(a, b, c, d, Vector3.up);
             _water = Prop("Foam", foam.ToMesh("Foam"), new Vector3(_rug.center.x, 0f, 0f), 0f, 1f, Look.Water, false).transform;
+            _water.GetComponent<MeshRenderer>().sortingOrder = -900;
             // the damp sand the waves leave behind: a darker band along the whole shore, right from the water's edge (it
             // runs on under the foam, so no dry gap shows as the waves draw back) up to a wavy line where they reached.
             // Its colour is not lit by the scene, so at night it is a dark, moonlit damp band, not daytime sand.
             var wet = new MeshBuilder();
             Color wetC = _set.Night ? Palette.WithAlpha(Palette.Hex("#141A33"), 0.6f) : Palette.WithAlpha(Palette.Hex("#9A7A4E"), 0.5f);
             wet.FlatQuad(new Vector3(_rug.center.x, fy + 0.004f, shore - 0.3f), new Vector2(40f, 1.8f), wetC, new Vector4(0f, 0f, 40f / 3.2f, 1f), Vector3.up);
-            Prop("WetSand", wet.ToMesh("WetSand"), Vector3.zero, 0f, 1f, Look.WetSand, false);
+            Prop("WetSand", wet.ToMesh("WetSand"), Vector3.zero, 0f, 1f, Look.WetSand, false).GetComponent<MeshRenderer>().sortingOrder = -1000;
         }
 
         // ------------------------------------------------------------------ gulls gliding over the beach (their shadows)

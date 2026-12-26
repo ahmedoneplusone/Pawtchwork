@@ -519,7 +519,7 @@ public sealed class PlayCheck : MonoBehaviour
             foreach (int i in new[] { 11, 111, 120 })
             {
                 yield return Level(i);
-                U.ShowTip(Loc.T(G.Level.tip ?? "")); yield return W(0.5f); Check(lang + " " + G.Level.id + " tip");
+                U.ShowTip(Loc.T(G.Level.tip ?? "")); yield return W(1.5f); Check(lang + " " + G.Level.id + " tip");
                 G.PeekCat(0); yield return W(0.4f); Check(lang + " " + G.Level.id + " wish");
             }
             if (lang == "de") yield return Shot("50_german");

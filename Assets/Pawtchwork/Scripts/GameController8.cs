@@ -105,7 +105,9 @@ namespace Pawtchwork
             if (s == null) yield break;
             _hintsUsed = hints; _bonusLost = lost;
             foreach (int o in once) _placedOnce.Add(o);
-            yield return new WaitForSeconds(0.7f + _cats.Count * 0.07f);
+            yield return null;
+            while (!_arrived) yield return null;
+            yield return new WaitForSeconds(0.3f);
             if (Current != State.Playing && Current != State.Paused) yield break;
             CancelDrag(); StopPetting();
             Restore(s);
@@ -141,7 +143,7 @@ namespace Pawtchwork
         // true when this tap only glowed the squares
         bool GlowFirst(CatView target)
         {
-            if (target == _glowCat && Time.time < _glowUntil) { _glowCat = null; return false; }
+            if (target == _glowCat && Time.time < _glowUntil) { _glowCat = null; target.StopHighlight(); return false; }
             _glowCat = target;
             _glowUntil = Time.time + GlowTime;
             _quilt.ShowHint(target.CurrentCells(target.Def.solAnchor, target.Def.solRot), GlowTime);

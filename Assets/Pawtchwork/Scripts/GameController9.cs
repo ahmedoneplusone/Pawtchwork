@@ -25,7 +25,7 @@ namespace Pawtchwork
             GameAudio.I?.Win(Level.chapter);
             Haptics.Success();
             GameUI.I.HudAway();
-            foreach (var cv in _cats) { cv.ShowBubbles(false); cv.HideName(); }
+            foreach (var cv in _cats) { cv.ShowBubbles(false); cv.HideName(); cv.StopHighlight(); }
             Fx.I?.Confetti(_quilt.QuiltBounds.center, Mathf.Max(Board.W, Board.H) * 0.5f, 12);
             // one after another they nuzzle into place and drop off
             float each = Mathf.Min(0.24f, 1.7f / Mathf.Max(1, _cats.Count));
@@ -72,17 +72,21 @@ namespace Pawtchwork
         }
 
         // a square photo of the mat, in the level's own light
-        Texture2D WinPhoto()
+        Texture2D WinPhoto() => Snap(1f, 900, 900, 1f);
+
+        // also makes the wide chapter pictures for the map (Resources/Map), closer in
+        public Texture2D Snap(float aspect, int w, int h, float near)
         {
             Vector3 c = _camCenter; float d = _camDist, yaw = _camYaw;
             var pos = _cam.transform.position; var rot = _cam.transform.rotation;
             float dim = Look.DimNow;
-            Look.Dim(0f);
+            Look.Dim(-0.3f);        // a photo is a touch brighter
             float keepAspect = _aspectOverride;
-            _aspectOverride = 1f; _photoView = true;
+            _aspectOverride = aspect; _photoView = true;
             FrameCamera(false, false);
+            _camDist *= near;
             ApplyCamera(0f);
-            var tex = RenderView(900, 900);
+            var tex = RenderView(w, h);
             _aspectOverride = keepAspect; _photoView = false;
             _camCenter = c; _camDist = d;
             _cam.transform.position = pos; _cam.transform.rotation = rot;

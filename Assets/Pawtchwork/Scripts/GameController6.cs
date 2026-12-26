@@ -48,7 +48,9 @@ namespace Pawtchwork
         IEnumerator StudioRestore()
         {
             if (_studioSpots.Count == 0) yield break;
-            yield return new WaitForSeconds(0.55f + 0.07f * _cats.Count);
+            yield return null;
+            while (!_arrived) yield return null;
+            yield return new WaitForSeconds(0.2f);
             foreach (var cv in _cats)
             {
                 if (cv == null || cv.Placed || cv.Held || !_studioSpots.TryGetValue(StudioKey(cv.Def), out var s)) continue;

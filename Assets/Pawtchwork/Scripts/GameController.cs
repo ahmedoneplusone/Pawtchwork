@@ -311,8 +311,10 @@ namespace Pawtchwork
             else _introT = 1f;
         }
 
+        bool _arrived;          // every cat has popped in: only now may they be sent anywhere else
         IEnumerator SpawnCats()
         {
+            _arrived = false;
             foreach (var cv in _cats) cv.transform.localScale = Vector3.zero;
             yield return new WaitForSeconds(0.35f);
             foreach (var cv in _cats)
@@ -323,6 +325,7 @@ namespace Pawtchwork
                 GameAudio.I?.Pop();
                 yield return new WaitForSeconds(0.07f);
             }
+            _arrived = true;
             GameAudio.I?.Greet();
             StartCoroutine(WakeUpStretch());
             // introduce the cats that friend / avoid wishes talk about, so "Biscuit" has a face

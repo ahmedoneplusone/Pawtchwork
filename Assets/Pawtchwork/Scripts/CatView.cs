@@ -1239,6 +1239,8 @@ namespace Pawtchwork
             _tagHold = Mathf.Max(_tagHold, seconds); _tagCat = this;
         }
 
+        public void StopHighlight() { _highlightT = 0f; }
+
         static Transform NewChild(string n, Transform parent)
         {
             var go = new GameObject(n);

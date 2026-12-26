@@ -1,0 +1,1197 @@
+#en
+No Helping Hands left. Tap a tidied spot or a fold tab to take one back.
+Helping Hands: {0}
+Helping Hands tidy a mess or unfold the blanket, one hand each. Tap a tidied spot or a fold tab to get it back.
+Somebody left a sock! Tap it to tidy up. It costs one Helping Hand.
+Only one Helping Hand, but two messes. Which one should go?
+The blanket is folded! Tap the folded edge to open it up. It costs one Helping Hand.
+One Helping Hand: unfold the blanket, or tidy the mess? Only one way works.
+Your paws: {0}
+Earn more paws to unlock more furniture.
+Paws needed: {0}
+Welcome back! Everyone kept their spot.
+{0} fits on the glowing squares. Tap the bulb again to put it there.
+Too tricky? You can skip this level from the pause button and come back later.
+Skip for now
+Third paw:
+Not this time. Start over to try again.
+No hints used
+Battery saver
+Daily reminder
+The cats are getting sleepy. Come and tuck them in!
+Tap a day to play its level
+Easy
+Normal
+Tricky
+{0}'s kitten
+I trust you
+Cats
+Daily
+Show
+Home
+Studio
+Coat
+Eyes
+Hat
+Collar
+Best friends!
+{0} more pets until the next heart
+{0} naps
+{0} pets
+Pet {0}
+Loves {0}
+Keeps away from {0}
+Gets along with everyone
+Naps most with
+sunny squares
+cool shade
+a soft pillow
+a ball of yarn
+cardboard boxes
+the warm fire
+a cool breeze
+a snug corner
+Cat Café
+Snowy Balcony
+Your cat
+Share
+#es
+No quedan Manos amigas. Toca un sitio ordenado o una pestaña para recuperar una.
+Manos amigas: {0}
+Las Manos amigas ordenan un desastre o despliegan la manta, una cada vez. Toca un sitio ordenado o una pestaña para recuperarla.
+¡Alguien dejó un calcetín! Tócalo para recogerlo. Cuesta una Mano amiga.
+Solo una Mano amiga, pero dos desastres. ¿Cuál recoges?
+¡La manta está doblada! Toca el borde doblado para abrirla. Cuesta una Mano amiga.
+Una Mano amiga: ¿desplegar la manta o recoger el desastre? Solo una opción funciona.
+Tus patitas: {0}
+Gana más patitas para desbloquear más muebles.
+Patitas necesarias: {0}
+¡Hola de nuevo! Todos siguen en su sitio.
+{0} cabe en las casillas brillantes. Toca otra vez la bombilla para ponerlo ahí.
+¿Muy difícil? Puedes saltar este nivel desde el botón de pausa y volver luego.
+Saltar por ahora
+Tercera patita:
+Esta vez no. Empieza de nuevo para intentarlo.
+Sin usar pistas
+Ahorro de batería
+Recordatorio diario
+Los gatos tienen sueño. ¡Ven a arroparlos!
+Toca un día para jugar su nivel
+Fácil
+Normal
+Difícil
+Gatito de {0}
+Confío en ti
+Gatos
+Diario
+Concurso
+Casa
+Estudio
+Pelaje
+Ojos
+Gorro
+Collar
+¡Mejores amigos!
+{0} caricias más para el próximo corazón
+{0} siestas
+{0} caricias
+Acaricia a {0}
+Le encanta: {0}
+Se aleja de {0}
+Se lleva bien con todos
+Duerme más con
+las casillas con sol
+la sombra fresca
+una almohada blanda
+un ovillo de lana
+las cajas de cartón
+el fuego calentito
+una brisa fresca
+un rincón acogedor
+Café de gatos
+Balcón nevado
+Tu gato
+Compartir
+#pt
+Acabaram as Mãozinhas. Toque em um lugar arrumado ou em uma aba para recuperar uma.
+Mãozinhas: {0}
+As Mãozinhas arrumam uma bagunça ou desdobram a manta, uma de cada vez. Toque em um lugar arrumado ou em uma aba para recuperá-la.
+Alguém deixou uma meia! Toque nela para arrumar. Custa uma Mãozinha.
+Só uma Mãozinha, mas duas bagunças. Qual delas sai?
+A manta está dobrada! Toque na borda dobrada para abrir. Custa uma Mãozinha.
+Uma Mãozinha: desdobrar a manta ou arrumar a bagunça? Só um jeito funciona.
+Suas patinhas: {0}
+Ganhe mais patinhas para desbloquear mais móveis.
+Patinhas necessárias: {0}
+Que bom que voltou! Todos ficaram no lugar.
+{0} cabe nos quadrados brilhantes. Toque na lâmpada de novo para colocar ali.
+Muito difícil? Você pode pular esta fase no botão de pausa e voltar depois.
+Pular por enquanto
+Terceira patinha:
+Desta vez não. Recomece para tentar de novo.
+Sem usar dicas
+Economia de bateria
+Lembrete diário
+Os gatos estão com sono. Venha colocá-los na cama!
+Toque em um dia para jogar a fase dele
+Fácil
+Normal
+Difícil
+Filhote de {0}
+Confio em você
+Gatos
+Diário
+Concurso
+Casa
+Estúdio
+Pelagem
+Olhos
+Chapéu
+Coleira
+Melhores amigos!
+Mais {0} carinhos até o próximo coração
+{0} sonecas
+{0} carinhos
+Fazer carinho em {0}
+Adora: {0}
+Fica longe de {0}
+Se dá bem com todos
+Cochila mais com
+os quadrados com sol
+a sombra fresca
+uma almofada macia
+um novelo de lã
+as caixas de papelão
+o fogo quentinho
+uma brisa fresca
+um cantinho aconchegante
+Café dos gatos
+Varanda com neve
+Seu gato
+Compartilhar
+#fr
+Plus de Coups de main. Touchez un endroit rangé ou un rabat pour en récupérer un.
+Coups de main : {0}
+Un Coup de main range un objet ou déplie la couverture. Touchez un endroit rangé ou un rabat pour le récupérer.
+Quelqu'un a oublié une chaussette ! Touchez-la pour ranger. Cela coûte un Coup de main.
+Un seul Coup de main, mais deux choses à ranger. Laquelle choisir ?
+La couverture est pliée ! Touchez le bord plié pour l'ouvrir. Cela coûte un Coup de main.
+Un Coup de main : déplier la couverture ou ranger ? Une seule solution marche.
+Vos pattes : {0}
+Gagnez plus de pattes pour débloquer d'autres meubles.
+Pattes nécessaires : {0}
+Bon retour ! Tout le monde est resté à sa place.
+{0} tient sur les cases brillantes. Touchez encore l'ampoule pour l'y poser.
+Trop difficile ? Vous pouvez passer ce niveau depuis le bouton pause et y revenir plus tard.
+Passer pour l'instant
+Troisième patte :
+Pas cette fois. Recommencez pour réessayer.
+Aucun indice utilisé
+Économie de batterie
+Rappel quotidien
+Les chats ont sommeil. Venez les border !
+Touchez un jour pour jouer son niveau
+Facile
+Normal
+Difficile
+Chaton de {0}
+J'ai confiance en toi
+Chats
+Du jour
+Concours
+Maison
+Studio
+Pelage
+Yeux
+Chapeau
+Collier
+Meilleurs amis !
+Encore {0} caresses jusqu'au prochain cœur
+{0} siestes
+{0} caresses
+Caresser {0}
+Adore : {0}
+Évite {0}
+S'entend avec tout le monde
+Dort le plus avec
+les cases au soleil
+l'ombre fraîche
+un coussin moelleux
+une pelote de laine
+les boîtes en carton
+le bon feu chaud
+une brise fraîche
+un petit coin douillet
+Café des chats
+Balcon enneigé
+Votre chat
+Partager
+#de
+Keine Helfenden Hände mehr. Tippe auf eine aufgeräumte Stelle oder eine Klappe, um eine zurückzuholen.
+Helfende Hände: {0}
+Helfende Hände räumen auf oder klappen die Decke auf, je eine Hand. Tippe auf eine aufgeräumte Stelle oder Klappe, um sie zurückzuholen.
+Da liegt eine Socke! Tippe sie an, um aufzuräumen. Das kostet eine Helfende Hand.
+Nur eine Helfende Hand, aber zweimal Unordnung. Was räumst du weg?
+Die Decke ist gefaltet! Tippe auf den gefalteten Rand, um sie zu öffnen. Das kostet eine Helfende Hand.
+Eine Helfende Hand: Decke aufklappen oder aufräumen? Nur ein Weg klappt.
+Deine Pfoten: {0}
+Verdiene mehr Pfoten, um mehr Möbel freizuschalten.
+Benötigte Pfoten: {0}
+Willkommen zurück! Alle sind liegen geblieben.
+{0} passt auf die leuchtenden Felder. Tippe noch einmal auf die Birne, um die Katze dort hinzulegen.
+Zu knifflig? Du kannst das Level über die Pause-Taste überspringen und später zurückkommen.
+Erst mal überspringen
+Dritte Pfote:
+Diesmal nicht. Starte neu, um es noch mal zu versuchen.
+Keine Tipps benutzt
+Akku sparen
+Tägliche Erinnerung
+Die Katzen werden müde. Komm und deck sie zu!
+Tippe auf einen Tag, um sein Level zu spielen
+Leicht
+Normal
+Knifflig
+Kätzchen von {0}
+Ich vertraue dir
+Katzen
+Täglich
+Schau
+Zuhause
+Studio
+Fell
+Augen
+Hut
+Halsband
+Beste Freunde!
+Noch {0}-mal streicheln bis zum nächsten Herz
+{0} Nickerchen
+{0}-mal gestreichelt
+{0} streicheln
+Liebt: {0}
+Geht {0} aus dem Weg
+Versteht sich mit allen
+Schläft am liebsten neben
+sonnige Felder
+kühlen Schatten
+ein weiches Kissen
+ein Wollknäuel
+Pappkartons
+das warme Feuer
+eine kühle Brise
+eine gemütliche Ecke
+Katzencafé
+Verschneiter Balkon
+Deine Katze
+Teilen
+#it
+Mani d'aiuto finite. Tocca un punto riordinato o un lembo per riprenderne una.
+Mani d'aiuto: {0}
+Le Mani d'aiuto riordinano o aprono la coperta, una per volta. Tocca un punto riordinato o un lembo per riaverla.
+Qualcuno ha lasciato un calzino! Toccalo per riordinare. Costa una Mano d'aiuto.
+Una sola Mano d'aiuto, ma due cose in disordine. Quale togli?
+La coperta è piegata! Tocca il bordo piegato per aprirla. Costa una Mano d'aiuto.
+Una Mano d'aiuto: aprire la coperta o riordinare? Solo un modo funziona.
+Le tue zampe: {0}
+Guadagna altre zampe per sbloccare altri mobili.
+Zampe necessarie: {0}
+Bentornato! Sono rimasti tutti al loro posto.
+{0} sta sulle caselle luminose. Tocca di nuovo la lampadina per metterlo lì.
+Troppo difficile? Puoi saltare il livello dal pulsante di pausa e tornare più tardi.
+Salta per ora
+Terza zampa:
+Non questa volta. Ricomincia per riprovare.
+Nessun aiuto usato
+Risparmio batteria
+Promemoria giornaliero
+I gatti hanno sonno. Vieni a rimboccare le coperte!
+Tocca un giorno per giocare il suo livello
+Facile
+Normale
+Difficile
+Gattino di {0}
+Mi fido di te
+Gatti
+Oggi
+Concorso
+Casa
+Studio
+Manto
+Occhi
+Cappello
+Collare
+Migliori amici!
+Ancora {0} carezze per il prossimo cuore
+{0} pisolini
+{0} carezze
+Accarezza {0}
+Adora: {0}
+Sta lontano da {0}
+Va d'accordo con tutti
+Dorme di più con
+le caselle al sole
+l'ombra fresca
+un cuscino morbido
+un gomitolo di lana
+le scatole di cartone
+il fuoco caldo
+una brezza fresca
+un angolino accogliente
+Caffè dei gatti
+Balcone innevato
+Il tuo gatto
+Condividi
+#id
+Tangan Bantuan habis. Ketuk tempat yang sudah dirapikan atau lipatan untuk mengambilnya kembali.
+Tangan Bantuan: {0}
+Tangan Bantuan merapikan barang atau membuka lipatan selimut, satu tangan sekali pakai. Ketuk tempat yang sudah dirapikan atau lipatan untuk mengambilnya kembali.
+Ada kaus kaki tertinggal! Ketuk untuk merapikan. Perlu satu Tangan Bantuan.
+Hanya satu Tangan Bantuan, tapi ada dua yang berantakan. Pilih yang mana?
+Selimutnya terlipat! Ketuk tepi lipatan untuk membukanya. Perlu satu Tangan Bantuan.
+Satu Tangan Bantuan: buka selimut, atau rapikan? Hanya satu cara yang berhasil.
+Cakarmu: {0}
+Kumpulkan lebih banyak cakar untuk membuka perabot lain.
+Cakar yang dibutuhkan: {0}
+Selamat datang kembali! Semua masih di tempatnya.
+{0} pas di kotak yang bersinar. Ketuk lampu lagi untuk menaruhnya di sana.
+Terlalu sulit? Kamu bisa melewati level ini dari tombol jeda dan kembali nanti.
+Lewati dulu
+Cakar ketiga:
+Belum kali ini. Mulai ulang untuk mencoba lagi.
+Tanpa petunjuk
+Hemat baterai
+Pengingat harian
+Kucing-kucing mulai mengantuk. Ayo tidurkan mereka!
+Ketuk satu hari untuk memainkan levelnya
+Mudah
+Normal
+Sulit
+Anak {0}
+Aku percaya padamu
+Kucing
+Harian
+Lomba
+Rumah
+Studio
+Bulu
+Mata
+Topi
+Kalung
+Sahabat terbaik!
+{0} elusan lagi sampai hati berikutnya
+{0} tidur siang
+{0} elusan
+Elus {0}
+Suka {0}
+Menjauh dari {0}
+Akrab dengan semua
+Paling sering tidur dengan
+kotak yang cerah
+tempat teduh
+bantal empuk
+gulungan benang
+kotak kardus
+api yang hangat
+angin sejuk
+sudut yang nyaman
+Kafe Kucing
+Balkon Bersalju
+Kucingmu
+Bagikan
+#ms
+Tangan Bantuan sudah habis. Ketik tempat yang dikemas atau lipatan untuk mengambilnya semula.
+Tangan Bantuan: {0}
+Tangan Bantuan mengemas barang atau membuka lipatan selimut, satu tangan setiap kali. Ketik tempat yang dikemas atau lipatan untuk mengambilnya semula.
+Ada stoking tertinggal! Ketik untuk mengemas. Perlu satu Tangan Bantuan.
+Hanya satu Tangan Bantuan, tetapi ada dua yang bersepah. Pilih yang mana?
+Selimut terlipat! Ketik tepi lipatan untuk membukanya. Perlu satu Tangan Bantuan.
+Satu Tangan Bantuan: buka selimut, atau kemas? Hanya satu cara berjaya.
+Tapak anda: {0}
+Kumpul lebih banyak tapak untuk membuka lagi perabot.
+Tapak diperlukan: {0}
+Selamat kembali! Semua masih di tempatnya.
+{0} muat di petak yang bercahaya. Ketik mentol sekali lagi untuk meletaknya di situ.
+Terlalu sukar? Anda boleh langkau tahap ini dari butang jeda dan kembali kemudian.
+Langkau dahulu
+Tapak ketiga:
+Bukan kali ini. Mula semula untuk mencuba lagi.
+Tanpa petunjuk
+Jimat bateri
+Peringatan harian
+Kucing-kucing sudah mengantuk. Mari tidurkan mereka!
+Ketik satu hari untuk bermain tahapnya
+Mudah
+Biasa
+Sukar
+Anak {0}
+Saya percaya awak
+Kucing
+Harian
+Pertandingan
+Rumah
+Studio
+Bulu
+Mata
+Topi
+Kolar
+Sahabat baik!
+{0} belaian lagi untuk hati seterusnya
+{0} tidur siang
+{0} belaian
+Belai {0}
+Suka {0}
+Menjauhi {0}
+Mesra dengan semua
+Paling kerap tidur dengan
+petak yang cerah
+tempat teduh
+bantal lembut
+bebola benang
+kotak kadbod
+api yang hangat
+angin sejuk
+sudut yang selesa
+Kafe Kucing
+Balkoni Bersalji
+Kucing anda
+Kongsi
+#tr
+Yardım Eli kalmadı. Birini geri almak için toplanmış bir yere ya da bir kıvrıma dokun.
+Yardım Elleri: {0}
+Yardım Elleri dağınıklığı toplar ya da battaniyeyi açar, her biri için bir el gerekir. Geri almak için toplanmış bir yere ya da kıvrıma dokun.
+Biri çorabını unutmuş! Toplamak için dokun. Bir Yardım Eli harcar.
+Tek bir Yardım Eli var ama iki dağınıklık. Hangisi gitsin?
+Battaniye katlı! Açmak için katlı kenara dokun. Bir Yardım Eli harcar.
+Bir Yardım Eli: battaniyeyi mi açmalı, dağınıklığı mı toplamalı? Yalnızca biri işe yarar.
+Patilerin: {0}
+Daha çok mobilya açmak için daha çok pati kazan.
+Gereken pati: {0}
+Tekrar hoş geldin! Herkes yerinde duruyor.
+{0} parlayan karelere sığıyor. Oraya koymak için ampule tekrar dokun.
+Çok mu zor? Bu bölümü duraklat düğmesinden atlayıp sonra dönebilirsin.
+Şimdilik atla
+Üçüncü pati:
+Bu sefer olmadı. Yeniden denemek için baştan başla.
+İpucu kullanılmadı
+Pil tasarrufu
+Günlük hatırlatma
+Kedilerin uykusu geldi. Gel de üstlerini ört!
+Bölümünü oynamak için bir güne dokun
+Kolay
+Normal
+Zor
+{0} adlı kedinin yavrusu
+Sana güveniyorum
+Kediler
+Günlük
+Yarışma
+Ev
+Stüdyo
+Tüy
+Gözler
+Şapka
+Tasma
+En iyi arkadaşlar!
+Sonraki kalbe {0} okşama kaldı
+{0} şekerleme
+{0} okşama
+Okşa: {0}
+Sevdiği: {0}
+Uzak durduğu: {0}
+Herkesle iyi geçinir
+En çok birlikte uyuduğu
+güneşli kareler
+serin gölge
+yumuşak bir yastık
+bir yün yumağı
+karton kutular
+sıcak ateş
+serin bir esinti
+rahat bir köşe
+Kedi Kafe
+Karlı Balkon
+Senin kedin
+Paylaş
+#pl
+Brak Pomocnych Dłoni. Dotknij posprzątanego miejsca lub zakładki, aby jedną odzyskać.
+Pomocne Dłonie: {0}
+Pomocne Dłonie sprzątają bałagan lub rozkładają koc, po jednej na raz. Dotknij posprzątanego miejsca lub zakładki, aby ją odzyskać.
+Ktoś zostawił skarpetkę! Dotknij, aby posprzątać. Kosztuje jedną Pomocną Dłoń.
+Tylko jedna Pomocna Dłoń, a bałagany dwa. Który ma zniknąć?
+Koc jest złożony! Dotknij złożonej krawędzi, aby go rozłożyć. Kosztuje jedną Pomocną Dłoń.
+Jedna Pomocna Dłoń: rozłożyć koc czy posprzątać bałagan? Działa tylko jeden sposób.
+Twoje łapki: {0}
+Zdobądź więcej łapek, aby odblokować więcej mebli.
+Potrzebne łapki: {0}
+Witaj z powrotem! Wszyscy zostali na miejscach.
+{0} pasuje na świecące pola. Dotknij żarówki jeszcze raz, aby położyć tam kota.
+Za trudne? Możesz pominąć ten poziom przyciskiem pauzy i wrócić później.
+Pomiń na razie
+Trzecia łapka:
+Nie tym razem. Zacznij od nowa, aby spróbować jeszcze raz.
+Bez podpowiedzi
+Oszczędzanie baterii
+Codzienne przypomnienie
+Koty robią się śpiące. Przyjdź i otul je!
+Dotknij dnia, aby zagrać w jego poziom
+Łatwy
+Normalny
+Trudny
+Kociątko: mama {0}
+Ufam ci
+Koty
+Codzienny
+Wystawa
+Dom
+Studio
+Futro
+Oczy
+Czapka
+Obroża
+Najlepsi przyjaciele!
+Do następnego serca brakuje głasków: {0}
+Drzemki: {0}
+Głaski: {0}
+Głaszcz: {0}
+Uwielbia: {0}
+Unika: {0}
+Dogaduje się ze wszystkimi
+Najczęściej drzemie z
+słoneczne pola
+chłodny cień
+miękka poduszka
+kłębek wełny
+kartonowe pudełka
+ciepły ogień
+chłodny wietrzyk
+przytulny kącik
+Kocia kawiarnia
+Zaśnieżony balkon
+Twój kot
+Udostępnij
+#ru
+Помощники закончились. Нажмите на убранное место или отворот, чтобы вернуть одного.
+Помощники: {0}
+Помощник убирает вещь или разворачивает плед. Нажмите на убранное место или отворот, чтобы вернуть его.
+Кто-то оставил носок! Нажмите, чтобы убрать. Нужен один помощник.
+Помощник один, а беспорядка два. Что убрать?
+Плед сложен! Нажмите на сложенный край, чтобы развернуть. Нужен один помощник.
+Один помощник: развернуть плед или убрать беспорядок? Подходит только одно.
+Ваши лапки: {0}
+Соберите больше лапок, чтобы открыть новую мебель.
+Нужно лапок: {0}
+С возвращением! Все остались на своих местах.
+{0} помещается на светящихся клетках. Нажмите на лампочку ещё раз, чтобы положить кота туда.
+Слишком сложно? Уровень можно пропустить через кнопку паузы и вернуться позже.
+Пока пропустить
+Третья лапка:
+Не в этот раз. Начните заново, чтобы попробовать ещё.
+Без подсказок
+Экономия заряда
+Ежедневное напоминание
+Котикам пора спать. Приходите их укрыть!
+Нажмите на день, чтобы сыграть его уровень
+Легко
+Обычно
+Сложно
+Котёнок, мама {0}
+Я тебе доверяю
+Коты
+Каждый день
+Выставка
+Дом
+Студия
+Шубка
+Глаза
+Шапка
+Ошейник
+Лучшие друзья!
+До следующего сердечка осталось погладить: {0}
+Снов: {0}
+Поглажен: {0}
+Погладить: {0}
+Любит: {0}
+Избегает: {0}
+Дружит со всеми
+Чаще всего спит рядом
+солнечные клетки
+прохладная тень
+мягкая подушка
+клубок пряжи
+картонные коробки
+тёплый огонь
+прохладный ветерок
+уютный уголок
+Котокафе
+Снежный балкон
+Ваш кот
+Поделиться
+#vi
+Hết Bàn Tay Giúp Đỡ. Chạm vào chỗ đã dọn hoặc nếp gấp để lấy lại một cái.
+Bàn Tay Giúp Đỡ: {0}
+Mỗi Bàn Tay Giúp Đỡ dọn một món đồ hoặc mở một nếp chăn. Chạm vào chỗ đã dọn hoặc nếp gấp để lấy lại.
+Ai đó bỏ quên chiếc tất! Chạm để dọn. Tốn một Bàn Tay Giúp Đỡ.
+Chỉ có một Bàn Tay Giúp Đỡ mà có hai chỗ bừa. Dọn chỗ nào?
+Chăn đang gấp! Chạm vào mép gấp để mở ra. Tốn một Bàn Tay Giúp Đỡ.
+Một Bàn Tay Giúp Đỡ: mở chăn hay dọn đồ? Chỉ một cách đúng.
+Dấu chân của bạn: {0}
+Kiếm thêm dấu chân để mở khóa thêm đồ nội thất.
+Cần dấu chân: {0}
+Chào mừng trở lại! Ai cũng vẫn ở chỗ cũ.
+{0} vừa với các ô phát sáng. Chạm vào bóng đèn lần nữa để đặt vào đó.
+Khó quá? Bạn có thể bỏ qua màn này từ nút tạm dừng rồi quay lại sau.
+Tạm bỏ qua
+Dấu chân thứ ba:
+Lần này chưa được. Chơi lại từ đầu để thử lại.
+Không dùng gợi ý
+Tiết kiệm pin
+Nhắc nhở hằng ngày
+Lũ mèo buồn ngủ rồi. Hãy đến ru chúng ngủ nhé!
+Chạm vào một ngày để chơi màn của ngày đó
+Dễ
+Thường
+Khó
+Con của {0}
+Mình tin bạn
+Mèo
+Hằng ngày
+Hội thi
+Nhà
+Phòng chụp
+Bộ lông
+Mắt
+Mũ
+Vòng cổ
+Bạn thân nhất!
+Vuốt ve thêm {0} lần để có trái tim tiếp theo
+{0} giấc ngủ
+{0} lần vuốt ve
+Vuốt ve {0}
+Thích {0}
+Tránh xa {0}
+Hòa thuận với tất cả
+Hay ngủ cùng nhất
+các ô có nắng
+bóng râm mát
+gối mềm
+cuộn len
+thùng các tông
+lửa ấm
+gió mát
+góc ấm cúng
+Quán cà phê mèo
+Ban công tuyết
+Mèo của bạn
+Chia sẻ
+#zh-Hans
+帮手用完了。点一下已整理的地方或折角可以收回一个。
+帮手：{0}
+每个帮手可以整理一处杂物或展开一次毯子。点一下已整理的地方或折角可以收回。
+有人落下了一只袜子！点一下收拾好。需要一个帮手。
+只有一个帮手，却有两处杂物。该收拾哪一处？
+毯子折起来了！点一下折边把它展开。需要一个帮手。
+一个帮手：展开毯子，还是收拾杂物？只有一种方法行得通。
+你的爪印：{0}
+获得更多爪印来解锁更多家具。
+需要爪印：{0}
+欢迎回来！大家都还在原位。
+{0}正好放进发光的格子。再点一次灯泡就放过去。
+太难了？可以在暂停按钮里跳过这一关，以后再来。
+先跳过
+第三个爪印：
+这次没达成。重新开始再试一次。
+没有使用提示
+省电模式
+每日提醒
+猫咪们困了。快来哄它们睡觉吧！
+点一天来玩那天的关卡
+简单
+普通
+困难
+{0}的小猫
+我信任你
+猫咪
+每日
+猫展
+小家
+工作室
+毛色
+眼睛
+帽子
+项圈
+最好的朋友！
+再摸 {0} 次就有下一颗心
+小睡 {0} 次
+抚摸 {0} 次
+摸摸{0}
+喜欢{0}
+躲着{0}
+和大家都合得来
+最常一起睡的
+有阳光的格子
+凉爽的树荫
+柔软的枕头
+毛线球
+纸箱
+温暖的火
+凉爽的微风
+舒服的角落
+猫咪咖啡馆
+雪中阳台
+你的猫
+分享
+#zh-Hant
+幫手用完了。點一下已整理的地方或摺角可以收回一個。
+幫手：{0}
+每個幫手可以整理一處雜物或展開一次毯子。點一下已整理的地方或摺角可以收回。
+有人落下了一隻襪子！點一下收拾好。需要一個幫手。
+只有一個幫手，卻有兩處雜物。該收拾哪一處？
+毯子摺起來了！點一下摺邊把它展開。需要一個幫手。
+一個幫手：展開毯子，還是收拾雜物？只有一種方法行得通。
+你的爪印：{0}
+獲得更多爪印來解鎖更多家具。
+需要爪印：{0}
+歡迎回來！大家都還在原位。
+{0}正好放進發光的格子。再點一次燈泡就放過去。
+太難了？可以在暫停按鈕裡跳過這一關，以後再來。
+先跳過
+第三個爪印：
+這次沒達成。重新開始再試一次。
+沒有使用提示
+省電模式
+每日提醒
+貓咪們睏了。快來哄牠們睡覺吧！
+點一天來玩那天的關卡
+簡單
+普通
+困難
+{0}的小貓
+我信任你
+貓咪
+每日
+貓展
+小家
+工作室
+毛色
+眼睛
+帽子
+項圈
+最好的朋友！
+再摸 {0} 次就有下一顆心
+小睡 {0} 次
+撫摸 {0} 次
+摸摸{0}
+喜歡{0}
+躲著{0}
+和大家都合得來
+最常一起睡的
+有陽光的格子
+涼爽的樹蔭
+柔軟的枕頭
+毛線球
+紙箱
+溫暖的火
+涼爽的微風
+舒服的角落
+貓咪咖啡館
+雪中陽台
+你的貓
+分享
+#ja
+おたすけの手がありません。片づけた場所か折り返しをタップすると戻せます。
+おたすけの手：{0}
+おたすけの手は、ひとつで片づけか毛布を広げるのに使えます。片づけた場所か折り返しをタップすると戻ります。
+くつしたの忘れもの！タップして片づけよう。おたすけの手をひとつ使います。
+おたすけの手はひとつ、散らかりはふたつ。どちらを片づける？
+毛布が折れています！折り目をタップして広げよう。おたすけの手をひとつ使います。
+おたすけの手はひとつ。毛布を広げる？それとも片づける？正解はひとつだけ。
+あなたの肉球：{0}
+肉球を集めて家具を増やそう。
+必要な肉球：{0}
+おかえりなさい！みんなそのまま待っていました。
+{0}は光るマスにぴったり。もう一度電球をタップすると置けます。
+むずかしい？一時停止ボタンからとばして、あとで戻れます。
+今はとばす
+3つめの肉球：
+今回は残念。最初からもう一度。
+ヒントなし
+バッテリー節約
+毎日のお知らせ
+ねこたちが眠そうです。寝かしつけに来てね！
+日付をタップするとその日のレベルで遊べます
+やさしい
+ふつう
+むずかしい
+{0}の子ねこ
+信じてるよ
+ねこ
+毎日
+ショー
+おうち
+スタジオ
+毛色
+目
+ぼうし
+首輪
+大親友！
+次のハートまであと{0}回なでなで
+お昼寝{0}回
+なでなで{0}回
+{0}をなでる
+好き：{0}
+{0}が苦手
+みんなと仲よし
+よくいっしょに寝る相手
+日なたのマス
+涼しい日かげ
+ふかふかのまくら
+毛糸玉
+ダンボール箱
+あたたかい火
+涼しい風
+居心地のいいすみっこ
+ねこカフェ
+雪のバルコニー
+あなたのねこ
+シェア
+#ko
+도움의 손이 없어요. 정리한 곳이나 접힌 부분을 눌러 되찾으세요.
+도움의 손: {0}
+도움의 손 하나로 물건을 치우거나 담요를 펼 수 있어요. 정리한 곳이나 접힌 부분을 누르면 되돌아와요.
+누가 양말을 두고 갔어요! 눌러서 치우세요. 도움의 손이 하나 들어요.
+도움의 손은 하나, 어질러진 곳은 둘. 어느 쪽을 치울까요?
+담요가 접혀 있어요! 접힌 가장자리를 눌러 펼치세요. 도움의 손이 하나 들어요.
+도움의 손 하나: 담요를 펼까요, 물건을 치울까요? 한 가지만 맞아요.
+내 발자국: {0}
+발자국을 더 모아 가구를 열어 보세요.
+필요한 발자국: {0}
+다시 오셨네요! 모두 제자리에 있어요.
+{0}은(는) 빛나는 칸에 맞아요. 전구를 다시 누르면 그 자리에 놓아요.
+너무 어렵나요? 일시정지 버튼에서 이 레벨을 건너뛰고 나중에 돌아올 수 있어요.
+일단 건너뛰기
+세 번째 발자국:
+이번엔 아쉬워요. 처음부터 다시 해 보세요.
+힌트 없이
+배터리 절약
+매일 알림
+고양이들이 졸려요. 와서 재워 주세요!
+날짜를 누르면 그날의 레벨을 해요
+쉬움
+보통
+어려움
+{0}의 아기 고양이
+널 믿어
+고양이
+매일
+대회
+집
+스튜디오
+털
+눈
+모자
+목걸이
+최고의 친구!
+다음 하트까지 쓰다듬기 {0}번
+낮잠 {0}번
+쓰다듬기 {0}번
+{0} 쓰다듬기
+좋아하는 것: {0}
+피하는 고양이: {0}
+모두와 잘 지내요
+자주 함께 자는 친구
+햇볕 드는 칸
+시원한 그늘
+푹신한 베개
+털실 뭉치
+종이 상자
+따뜻한 불
+시원한 바람
+아늑한 구석
+고양이 카페
+눈 내리는 발코니
+내 고양이
+공유
+#ar
+لم تبق أيدٍ مساعدة. اضغط على مكان مرتّب أو طيّة لتستعيد واحدة.
+الأيدي المساعدة: {0}
+كل يد مساعدة ترتّب شيئًا واحدًا أو تفتح طيّة من البطانية. اضغط على مكان مرتّب أو طيّة لتستعيدها.
+نسي أحدهم جوربًا! اضغط عليه لترتيبه. يكلّف يدًا مساعدة واحدة.
+يد مساعدة واحدة وفوضيان. أيّهما ترتّب؟
+البطانية مطويّة! اضغط على الحافة المطويّة لفتحها. يكلّف يدًا مساعدة واحدة.
+يد مساعدة واحدة: تفتح البطانية أم ترتّب الفوضى؟ طريقة واحدة فقط تنجح.
+آثار مخالبك: {0}
+اجمع المزيد من آثار المخالب لفتح أثاث أكثر.
+آثار المخالب المطلوبة: {0}
+أهلًا بعودتك! بقي الجميع في أماكنهم.
+{0} يناسب المربعات المضيئة. اضغط على المصباح مرة أخرى لوضعه هناك.
+صعبة جدًا؟ يمكنك تخطّي هذه المرحلة من زر الإيقاف والعودة لاحقًا.
+تخطَّ الآن
+الأثر الثالث:
+ليس هذه المرة. ابدأ من جديد لتحاول مرة أخرى.
+بدون تلميحات
+توفير البطارية
+تذكير يومي
+القطط بدأت تنعس. تعال وغطّها!
+اضغط على يوم لتلعب مرحلته
+سهل
+عادي
+صعب
+صغير {0}
+أنا أثق بك
+القطط
+اليومي
+المسابقة
+البيت
+الاستوديو
+الفرو
+العيون
+القبعة
+الطوق
+أعزّ الأصدقاء!
+بقي {0} من المسحات للقلب التالي
+الغفوات: {0}
+المسحات: {0}
+داعب {0}
+يحب {0}
+يبتعد عن {0}
+ينسجم مع الجميع
+ينام غالبًا مع
+المربعات المشمسة
+الظل البارد
+وسادة ناعمة
+كرة صوف
+صناديق الكرتون
+النار الدافئة
+النسيم البارد
+ركنًا دافئًا
+مقهى القطط
+الشرفة الثلجية
+قطتك
+مشاركة
+#ur
+مددگار ہاتھ ختم ہو گئے۔ ایک واپس لینے کے لیے صاف کی ہوئی جگہ یا تہہ کو دبائیں۔
+مددگار ہاتھ: {0}
+ہر مددگار ہاتھ ایک چیز سمیٹتا ہے یا کمبل کی ایک تہہ کھولتا ہے۔ واپس لینے کے لیے صاف جگہ یا تہہ کو دبائیں۔
+کوئی موزہ چھوڑ گیا! سمیٹنے کے لیے دبائیں۔ ایک مددگار ہاتھ لگے گا۔
+مددگار ہاتھ ایک ہے مگر بکھری چیزیں دو۔ کون سی ہٹائیں؟
+کمبل تہہ کیا ہوا ہے! کھولنے کے لیے تہہ والے کنارے کو دبائیں۔ ایک مددگار ہاتھ لگے گا۔
+ایک مددگار ہاتھ: کمبل کھولیں یا چیز سمیٹیں؟ صرف ایک طریقہ درست ہے۔
+آپ کے پنجے: {0}
+مزید فرنیچر کھولنے کے لیے مزید پنجے حاصل کریں۔
+درکار پنجے: {0}
+خوش آمدید! سب اپنی جگہ پر ہیں۔
+{0} چمکتے خانوں میں پورا آتا ہے۔ وہاں رکھنے کے لیے بلب کو دوبارہ دبائیں۔
+بہت مشکل ہے؟ آپ وقفے کے بٹن سے یہ لیول چھوڑ کر بعد میں واپس آ سکتے ہیں۔
+ابھی چھوڑ دیں
+تیسرا پنجہ:
+اس بار نہیں۔ دوبارہ کوشش کے لیے نئے سرے سے شروع کریں۔
+کوئی اشارہ نہیں لیا
+بیٹری کی بچت
+روزانہ یاد دہانی
+بلیوں کو نیند آ رہی ہے۔ آئیں اور انہیں سلائیں!
+کسی دن کا لیول کھیلنے کے لیے اس دن کو دبائیں
+آسان
+عام
+مشکل
+{0} کا بچہ
+مجھے تم پر بھروسہ ہے
+بلیاں
+روزانہ
+مقابلہ
+گھر
+اسٹوڈیو
+کھال
+آنکھیں
+ٹوپی
+پٹا
+بہترین دوست!
+اگلے دل تک {0} بار اور سہلائیں
+{0} جھپکیاں
+{0} بار سہلایا
+{0} کو سہلائیں
+پسند: {0}
+{0} سے دور رہتی ہے
+سب کے ساتھ گھل مل جاتی ہے
+زیادہ تر کس کے ساتھ سوتی ہے
+دھوپ والے خانے
+ٹھنڈی چھاؤں
+نرم تکیہ
+اون کا گولا
+گتے کے ڈبے
+گرم آگ
+ٹھنڈی ہوا
+آرام دہ کونا
+کیٹ کیفے
+برفیلی بالکونی
+آپ کی بلی
+شیئر کریں
+#hi
+मददगार हाथ खत्म हो गए। एक वापस लेने के लिए साफ़ की गई जगह या मोड़ पर टैप करें।
+मददगार हाथ: {0}
+हर मददगार हाथ एक चीज़ समेटता है या कंबल का एक मोड़ खोलता है। वापस लेने के लिए साफ़ जगह या मोड़ पर टैप करें।
+कोई मोज़ा छोड़ गया! समेटने के लिए टैप करें। एक मददगार हाथ लगेगा।
+मददगार हाथ एक है, पर बिखरी चीज़ें दो। कौन सी हटाएँ?
+कंबल मुड़ा हुआ है! खोलने के लिए मुड़े किनारे पर टैप करें। एक मददगार हाथ लगेगा।
+एक मददगार हाथ: कंबल खोलें या चीज़ समेटें? सिर्फ़ एक तरीका सही है।
+आपके पंजे: {0}
+और फ़र्नीचर खोलने के लिए और पंजे जीतें।
+ज़रूरी पंजे: {0}
+वापसी पर स्वागत है! सब अपनी जगह पर हैं।
+{0} चमकते खानों में आ जाता है। वहाँ रखने के लिए बल्ब पर फिर टैप करें।
+बहुत मुश्किल है? आप पॉज़ बटन से यह लेवल छोड़कर बाद में लौट सकते हैं।
+अभी छोड़ें
+तीसरा पंजा:
+इस बार नहीं। फिर कोशिश के लिए शुरू से खेलें।
+कोई संकेत नहीं लिया
+बैटरी बचत
+रोज़ की याद
+बिल्लियों को नींद आ रही है। आइए, उन्हें सुलाइए!
+किसी दिन का लेवल खेलने के लिए उस दिन पर टैप करें
+आसान
+सामान्य
+मुश्किल
+{0} का बच्चा
+मुझे तुम पर भरोसा है
+बिल्लियाँ
+रोज़ाना
+शो
+घर
+स्टूडियो
+रंग
+आँखें
+टोपी
+पट्टा
+पक्के दोस्त!
+अगले दिल तक {0} बार और सहलाएँ
+{0} झपकियाँ
+{0} बार सहलाया
+{0} को सहलाएँ
+पसंद: {0}
+{0} से दूर रहती है
+सबसे बनती है
+सबसे ज़्यादा किसके साथ सोती है
+धूप वाले खाने
+ठंडी छाँव
+मुलायम तकिया
+ऊन का गोला
+गत्ते के डिब्बे
+गर्म आग
+ठंडी हवा
+आरामदायक कोना
+कैट कैफ़े
+बर्फ़ीली बालकनी
+आपकी बिल्ली
+शेयर करें
+#bn
+সাহায্যের হাত শেষ। একটি ফিরে পেতে গোছানো জায়গায় বা ভাঁজে ট্যাপ করুন।
+সাহায্যের হাত: {0}
+প্রতিটি সাহায্যের হাত একটি জিনিস গোছায় বা কম্বলের একটি ভাঁজ খোলে। ফিরে পেতে গোছানো জায়গায় বা ভাঁজে ট্যাপ করুন।
+কেউ মোজা ফেলে গেছে! গোছাতে ট্যাপ করুন। একটি সাহায্যের হাত লাগবে।
+সাহায্যের হাত একটি, কিন্তু অগোছালো জায়গা দুটি। কোনটি সরাবেন?
+কম্বল ভাঁজ করা! খুলতে ভাঁজ করা কিনারায় ট্যাপ করুন। একটি সাহায্যের হাত লাগবে।
+একটি সাহায্যের হাত: কম্বল খুলবেন, নাকি গোছাবেন? একটি উপায়ই কাজ করে।
+আপনার থাবা: {0}
+আরও আসবাব খুলতে আরও থাবা জিতুন।
+দরকারি থাবা: {0}
+আবার স্বাগতম! সবাই নিজের জায়গায় আছে।
+{0} জ্বলজ্বলে ঘরে এঁটে যায়। সেখানে রাখতে বাল্বে আবার ট্যাপ করুন।
+খুব কঠিন? বিরতি বোতাম থেকে এই লেভেল এড়িয়ে পরে ফিরতে পারেন।
+আপাতত এড়িয়ে যান
+তৃতীয় থাবা:
+এবার হলো না। আবার চেষ্টা করতে নতুন করে শুরু করুন।
+কোনো ইঙ্গিত নেওয়া হয়নি
+ব্যাটারি সাশ্রয়
+প্রতিদিনের স্মরণ
+বিড়ালদের ঘুম পাচ্ছে। এসে ঘুম পাড়িয়ে দিন!
+কোনো দিনের লেভেল খেলতে সেই দিনে ট্যাপ করুন
+সহজ
+সাধারণ
+কঠিন
+{0}-এর ছানা
+তোমাকে বিশ্বাস করি
+বিড়াল
+দৈনিক
+শো
+বাড়ি
+স্টুডিও
+লোম
+চোখ
+টুপি
+কলার
+সেরা বন্ধু!
+পরের হৃদয় পেতে আরও {0} বার আদর করুন
+{0}টি ঘুম
+{0} বার আদর
+{0}-কে আদর করুন
+পছন্দ: {0}
+{0} থেকে দূরে থাকে
+সবার সঙ্গে মেশে
+সবচেয়ে বেশি যার সঙ্গে ঘুমায়
+রোদেলা ঘর
+ঠান্ডা ছায়া
+নরম বালিশ
+উলের বল
+কার্ডবোর্ডের বাক্স
+উষ্ণ আগুন
+ঠান্ডা হাওয়া
+আরামের কোণ
+ক্যাট ক্যাফে
+তুষারঢাকা বারান্দা
+আপনার বিড়াল
+শেয়ার
+#th
+มือช่วยเหลือหมดแล้ว แตะจุดที่เก็บแล้วหรือส่วนที่พับเพื่อเอาคืนหนึ่งอัน
+มือช่วยเหลือ: {0}
+มือช่วยเหลือหนึ่งอันเก็บของได้หนึ่งชิ้นหรือคลี่ผ้าห่มได้หนึ่งครั้ง แตะจุดที่เก็บแล้วหรือส่วนที่พับเพื่อเอาคืน
+มีคนลืมถุงเท้าไว้! แตะเพื่อเก็บ ใช้มือช่วยเหลือหนึ่งอัน
+มีมือช่วยเหลืออันเดียว แต่รกสองจุด จะเก็บจุดไหนดี?
+ผ้าห่มพับอยู่! แตะขอบที่พับเพื่อคลี่ออก ใช้มือช่วยเหลือหนึ่งอัน
+มือช่วยเหลือหนึ่งอัน: คลี่ผ้าห่มหรือเก็บของ? มีวิธีเดียวที่ได้ผล
+อุ้งเท้าของคุณ: {0}
+สะสมอุ้งเท้าเพิ่มเพื่อปลดล็อกเฟอร์นิเจอร์อีก
+อุ้งเท้าที่ต้องใช้: {0}
+ยินดีต้อนรับกลับ! ทุกตัวยังอยู่ที่เดิม
+{0} พอดีกับช่องที่เรืองแสง แตะหลอดไฟอีกครั้งเพื่อวางตรงนั้น
+ยากไปไหม? ข้ามด่านนี้ได้จากปุ่มหยุดชั่วคราวแล้วค่อยกลับมา
+ข้ามไปก่อน
+อุ้งเท้าที่สาม:
+รอบนี้ยังไม่ได้ เริ่มใหม่เพื่อลองอีกครั้ง
+ไม่ใช้คำใบ้
+ประหยัดแบตเตอรี่
+เตือนทุกวัน
+แมวๆ เริ่มง่วงแล้ว มากล่อมนอนกันเถอะ!
+แตะวันเพื่อเล่นด่านของวันนั้น
+ง่าย
+ปกติ
+ยาก
+ลูกของ {0}
+ฉันไว้ใจเธอ
+แมว
+รายวัน
+ประกวด
+บ้าน
+สตูดิโอ
+ขน
+ตา
+หมวก
+ปลอกคอ
+เพื่อนซี้!
+ลูบอีก {0} ครั้งจะได้หัวใจดวงถัดไป
+งีบ {0} ครั้ง
+ลูบ {0} ครั้ง
+ลูบ {0}
+ชอบ{0}
+อยู่ห่างจาก {0}
+เข้ากับทุกตัวได้
+นอนด้วยบ่อยที่สุด
+ช่องที่มีแดด
+ร่มเงาเย็นๆ
+หมอนนุ่ม
+ก้อนไหมพรม
+กล่องกระดาษ
+ไฟอุ่นๆ
+ลมเย็นๆ
+มุมอบอุ่น
+คาเฟ่แมว
+ระเบียงหิมะ
+แมวของคุณ
+แชร์

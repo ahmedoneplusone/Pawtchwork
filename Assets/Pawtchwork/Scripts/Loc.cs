@@ -82,6 +82,7 @@ namespace Pawtchwork
             if (!LocFonts.CanShow(l)) l = Langs[0];     // this device has no font for it: stay in English
             _cur = l;
             _table = LocData.Table(l.code);
+            if (_table != null) LocData2.AddTo(_table, l.code);
             Version++;
         }
 

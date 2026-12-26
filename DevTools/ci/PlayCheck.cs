@@ -268,6 +268,22 @@ public sealed class PlayCheck : MonoBehaviour
                     for (int c = 0; c < 15; c++) for (int k = 0; k < (c * 7) % 40; k++) SaveData.AddPet(c);
                     break;
                 case "keep": _keepBoard = p[1] == "1"; break;
+                case "chapter":     // chapter n near: the map's picture of chapter n, from the level on the screen
+                    File.WriteAllBytes(Dir + "/ch_" + p[1] + ".png", G.Snap(2f, 1200, 600, float.Parse(p[2], System.Globalization.CultureInfo.InvariantCulture)).EncodeToPNG());
+                    break;
+                case "state":
+                {
+                    int on = 0; foreach (var cv in G.Cats) if (cv.Placed) on++;
+                    Say("state " + G.Current + " level " + (G.Level != null ? G.Level.id : "-") + " cats on mat " + on + "/" + G.Cats.Count);
+                    break;
+                }
+                case "tap":         // tap cat times: quick taps on a cat
+                {
+                    var cv = G.Cats[int.Parse(p[1])];
+                    for (int i = 0; i < int.Parse(p[2]); i++) Call(G, "TapCat", new object[] { cv });
+                    break;
+                }
+                case "set": typeof(SaveData).GetProperty(p[1]).SetValue(null, Arg(p[2])); break;
                 case "lowest":      // how low each part of each cat reaches (the floor is at -0.06)
                     foreach (var cv in GameController.I.Cats)
                     {

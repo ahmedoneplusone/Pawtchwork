@@ -51,7 +51,7 @@ namespace Pawtchwork
             var ink = Solid(new Color(0.29f, 0.21f, 0.31f));
             Graphics.DrawTexture(new Rect(Pad - 8, Pad - 8, Photo + 16, Photo + 16), ink);
             Graphics.DrawTexture(new Rect(Pad, Pad, Photo, Photo), shot, src, 0, 0, 0, 0);
-            var logo = Resources.Load<Texture2D>("Art/Logo");
+            var logo = Art.Tex("Art/Logo");
             if (logo != null)
             {
                 float lw = 600f, lh = lw * logo.height / logo.width;

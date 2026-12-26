@@ -33,7 +33,7 @@ namespace Pawtchwork
             UiKit.Stretch(gl.rectTransform, UiKit.Outline + 14f, UiKit.Outline + 4f, UiKit.Outline + 14f, PawBadgeH * 0.56f);
             Stitches.Add(root, Palette.WithAlpha(Color.white, 0.62f), 22f, UiKit.Outline + 6f, 0.8f);
 
-            _pawsText = UiKit.Sticker(root, "Text", "Helping Paws", 36, TextAlignmentOptions.Left);
+            _pawsText = UiKit.Sticker(root, "Text", "Helping Hands", 36, TextAlignmentOptions.Left);
             _pawsText.textWrappingMode = TextWrappingModes.NoWrap;
             _pawsText.enableAutoSizing = true; _pawsText.fontSizeMin = 20; _pawsText.fontSizeMax = 36;
             UiKit.Place(_pawsText.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(PawBadgePad, 1f), new Vector2(300, PawBadgeH - 12f));
@@ -48,15 +48,15 @@ namespace Pawtchwork
             {
                 GameAudio.I?.Click();
                 StartCoroutine(UiFx.Swing(root, PawBadgeTilt, 7f, 0.8f));
-                ShowTip(Loc.T("Helping Paws tidy a mess or unfold the blanket, one paw each. Tap a tidied spot or a fold tab to get it back."));
+                ShowTip(Loc.T("Helping Hands tidy a mess or unfold the blanket, one hand each. Tap a tidied spot or a fold tab to get it back."));
             });
             _pawsChip = root;
         }
 
-        // the label without its number: "Helping Paws: {0}" ends in the count in every language
+        // the label without its number: "Helping Hands: {0}" ends in the count in every language
         static string PawsLabel()
         {
-            string f = Loc.T("Helping Paws: {0}");
+            string f = Loc.T("Helping Hands: {0}");
             int i = f.IndexOf("{0}", System.StringComparison.Ordinal);
             if (i >= 0) f = f.Remove(i, 3);
             return f.Trim().TrimEnd(':', '：').Trim();
@@ -121,7 +121,7 @@ namespace Pawtchwork
             UiKit.Place(gl.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -8f), new Vector2(PawTokenD * 0.52f, PawTokenD * 0.26f));
             var seam = Stitches.Add(tok, Palette.WithAlpha(Color.white, 0.7f), 999f, 9f, 0.5f);
             seam.name = "Seam";
-            var ic = UiKit.Image(tok, "Icon", Color.white, UiKit.Icon("paw"));
+            var ic = UiKit.Image(tok, "Icon", Color.white, UiKit.Icon("hand"));
             UiKit.Stretch(ic.rectTransform, 13f, 12f, 13f, 14f);
             ic.preserveAspect = true;
             return tok;

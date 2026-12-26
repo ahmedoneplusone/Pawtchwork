@@ -116,22 +116,47 @@ namespace Pawtchwork
             }
         }
 
-        // the cat in the logo blinks now and then (a closed-eye patch laid over its head for a moment)
+        // the cat in the logo is awake: it blinks now and then, its eyes follow a finger on the title (or wander by
+        // themselves), and it squeezes them shut with joy when it is tapped. Each pose is a patch laid over its face.
         void BlinkLogo()
         {
             float dt = Time.unscaledDeltaTime;
-            if (_logoBlinkT >= 0f)
-            {
-                _logoBlinkT += dt;
-                if (_logoBlinkT > 0.14f) { _logoBlinkT = -1f; _logoBlink.SetActive(false); }
-                return;
-            }
+            string pose = "";
+            _logoHappy -= dt;
             _logoBlinkTimer -= dt;
-            if (_logoBlinkTimer > 0f) return;
-            _logoBlinkTimer = UnityEngine.Random.Range(2.4f, 5.5f);
-            _logoBlinkT = 0f;
-            _logoBlink.SetActive(true);
+            if (_logoBlinkTimer < 0f) { _logoBlinkT = 0.14f; _logoBlinkTimer = UnityEngine.Random.Range(2.4f, 5.5f); }
+            _logoBlinkT -= dt;
+            var ptr = UnityEngine.InputSystem.Pointer.current;
+            if (ptr != null && ptr.press.isPressed && !AnyPanelOpen())
+            {
+                Vector2 at = RectTransformUtility.WorldToScreenPoint(_canvas.worldCamera, _logoFace.rectTransform.position);
+                Vector2 d = ptr.position.ReadValue() - at;
+                float size = Mathf.Max(20f, Screen.width * 0.06f);
+                if (d.magnitude < size) { if (_logoHappy < -0.6f) { _logoHappy = 1.1f; GameAudio.I?.Trill(1.08f, 5); Haptics.Light(); } }
+                else _logoLook = Mathf.Abs(d.x) > Mathf.Abs(d.y) * 0.9f ? (d.x < 0f ? "left" : "right") : d.y < 0f ? "down" : "up";
+                _logoLookT = 1.2f;
+            }
+            else
+            {
+                _logoLookT -= dt;
+                if (_logoLookT < 0f)
+                {
+                    // on its own: mostly straight ahead, now and then a glance aside or down at the sleeping cats
+                    _logoLookT = UnityEngine.Random.Range(1.4f, 3.2f);
+                    float r = UnityEngine.Random.value;
+                    _logoLook = r < 0.55f ? "" : r < 0.7f ? "left" : r < 0.78f ? "right" : "down";
+                }
+            }
+            pose = _logoHappy > 0f ? "happy" : _logoBlinkT > 0f ? "sleep" : _logoLook;
+            if (pose == _logoPose) return;
+            _logoPose = pose;
+            var tex = pose.Length > 0 ? Art.Tex("Art/Logo_" + pose) : null;
+            if (tex != null) _logoFace.texture = tex;
+            _logoBlink.SetActive(tex != null);
         }
+        RawImage _logoFace;
+        string _logoPose = "", _logoLook = "";
+        float _logoHappy = -1f, _logoLookT = 2f;
 
         void AnimateLogo(float time)
         {
@@ -229,7 +254,7 @@ namespace Pawtchwork
                 _logo.gameObject.AddComponent<UiWave>();
 
                 // closed-eye patch over the cat's head; its box inside the logo comes from logo.py
-                var blinkTex = Art.Tex("Art/LogoBlink");
+                var blinkTex = Art.Tex("Art/Logo_sleep");
                 var boxText = Resources.Load<TextAsset>("Art/LogoBlinkBox");
                 string[] f = boxText != null ? boxText.text.Split(new[] { ' ', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries) : null;
                 if (blinkTex != null && f != null && f.Length >= 6
@@ -245,6 +270,7 @@ namespace Pawtchwork
                     bi.raycastTarget = false;
                     var wave = b.gameObject.AddComponent<UiWave>();
                     wave.U0 = x0 / lw; wave.U1 = x1 / lw;
+                    _logoFace = bi;
                     _logoBlink = b.gameObject;
                     _logoBlink.SetActive(false);
                 }

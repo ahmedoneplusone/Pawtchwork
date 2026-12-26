@@ -1018,7 +1018,7 @@ namespace Pawtchwork
             {
                 GameAudio.I?.Deny();
                 GameUI.I.PulsePaws();
-                GameUI.I.Toast(Board.pawsTotal > 0 ? "No Helping Paws left. Tap a tidied spot or a fold tab to take one back." : "Nothing to tidy here.");
+                GameUI.I.Toast(Board.pawsTotal > 0 ? "No Helping Hands left. Tap a tidied spot or a fold tab to take one back." : "Nothing to tidy here.");
                 return false;
             }
             Board.pawsLeft--;

@@ -132,7 +132,7 @@ namespace Pawtchwork
         {
             foreach (Transform c in _decorGrid) Destroy(c.gameObject);
             int stars = HomeDecor.Stars;
-            _decorStars.text = Loc.F("Your stars: {0}", stars) + "\n" + Loc.T("Earn more stars to unlock more furniture.");
+            _decorStars.text = Loc.F("Your paws: {0}", stars) + "\n" + Loc.T("Earn more paws to unlock more furniture.");
             for (int i = 0; i < HomeDecor.All.Length; i++)
             {
                 var it = HomeDecor.All[i];
@@ -187,7 +187,7 @@ namespace Pawtchwork
             if (!HomeDecor.Unlocked(it))
             {
                 StartCoroutine(StudioShake(cell));
-                TopToast(Loc.F("Stars needed: {0}", it.stars));
+                TopToast(Loc.F("Paws needed: {0}", it.stars));
                 return;
             }
             SaveData.SetHomeOut(it.id, !SaveData.HomeOut(it.id));

@@ -107,7 +107,7 @@ namespace Pawtchwork
         {
             // as tall as Settings, which it opens over, so only one card and one ribbon show
             var card = Modal("About", "About", Grape, 1530, out _about);
-            var logoTex = Resources.Load<Texture2D>("Art/Logo");
+            var logoTex = Art.Tex("Art/Logo");
             float y = -110f;
             if (logoTex != null)
             {

@@ -393,7 +393,7 @@ namespace Pawtchwork
                 C(11, "T4", 6, 4, 3, W(WishType.Avoid, 4)),
                 C(13, "V5", 0, 1, 1),
                 C(14, "N5r", 4, 5, 3, W(WishType.Friend, 0))),
-            L("9-6", "Cat Tetris", 0, "", new[] { "....pp.", ".....y.", "bss....", ".ss....", ".ss....", "......." },
+            L("9-6", "Fit to Purr", 0, "", new[] { "....pp.", ".....y.", "bss....", ".ss....", ".ss....", "......." },
                 C(4, "I4", 6, 1, 0, W(WishType.Friend, 2)),
                 C(2, "I4", 5, 1, 0, W(WishType.Friend, 0)),
                 C(6, "I2", 6, 5, 2).Toy(1, 0),

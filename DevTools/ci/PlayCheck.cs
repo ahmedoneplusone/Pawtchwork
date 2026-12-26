@@ -490,10 +490,11 @@ public sealed class PlayCheck : MonoBehaviour
             if (!string.IsNullOrEmpty(G.Level.tip)) U.ShowTip(Loc.T(G.Level.tip));
             yield return W(quick ? 3f : 1.5f); Check(id + " tip");      // the camera has settled
             for (int c = 0; c < G.Cats.Count; c++) { G.PeekCat(c); yield return null; yield return null; Check(id + " wish " + c); }
-            for (int h = 0; h < 48 && G.Current == GameController.State.Playing; h++) { G.Hint(); yield return W(0.12f); }
+            for (int h = 0; h < 48 && G.Current == GameController.State.Playing; h++) { G.Hint(); G.Hint(); yield return W(0.12f); }
             float end = Time.realtimeSinceStartup + 4f;
             while (G.Current == GameController.State.Playing && Time.realtimeSinceStartup < end) yield return null;
             if (G.Current == GameController.State.Won) won++; else Say("NOT WON " + id + " state " + G.Current);
+            if (all % 10 == 0) Say("levels so far " + won + " of " + all + ", last " + id);
         }
         Say("levels won " + won + " of " + all);
 

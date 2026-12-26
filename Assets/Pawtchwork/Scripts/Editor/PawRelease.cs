@@ -33,10 +33,10 @@ namespace Pawtchwork.EditorTools
 
         public static string SetVersion()
         {
-            PlayerSettings.bundleVersion = "2.3.0";
-            PlayerSettings.Android.bundleVersionCode = 21;
-            PlayerSettings.iOS.buildNumber = "21";
-            return "version 2.3.0 (21)";
+            PlayerSettings.bundleVersion = "2.3.1";
+            PlayerSettings.Android.bundleVersionCode = 22;
+            PlayerSettings.iOS.buildNumber = "22";
+            return "version 2.3.1 (22)";
         }
 
         // ------------------------------------------------------------------ fonts

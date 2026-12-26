@@ -89,11 +89,11 @@ namespace Pawtchwork.EditorTools
         {
             PlayerSettings.companyName = "Alhaq";
             PlayerSettings.productName = "Nyatto";      // renamed from Meowsaic on 14 Nov 2026; the bundle id stays com.alhaq.meowsaic
-            PlayerSettings.bundleVersion = "2.3.0";
+            PlayerSettings.bundleVersion = "2.3.1";
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, BundleId);
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, BundleId);
-            PlayerSettings.Android.bundleVersionCode = 21;
-            PlayerSettings.iOS.buildNumber = "21";
+            PlayerSettings.Android.bundleVersionCode = 22;
+            PlayerSettings.iOS.buildNumber = "22";
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.allowedAutorotateToPortrait = true;
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;

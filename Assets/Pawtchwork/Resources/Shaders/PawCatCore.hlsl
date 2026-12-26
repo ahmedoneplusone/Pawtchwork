@@ -21,7 +21,12 @@ CBUFFER_START(UnityPerMaterial)
     float4 _HeadA;      // inner ear radius, ear root z, fur-free face radius x / z
     float4 _EarPivot;   // ear root x (mirrored for the left ear), ear root z
     float4 _EarPose;    // left / right swing (radians), left / right flatten (0..1)
-    float4 _BodyA;      // chest spot, blush strength
+    float4 _BodyA;      // chest spot, blush strength, fur extras (1 stars, 2 waffle, 3 rosettes), belly stripe
+    half4 _EyeColor2, _EyeColorB, _EyeColorB2;   // the iris runs from _EyeColor (top) to _EyeColor2 (bottom); B: the left eye
+    float4 _EyeFx;      // swirl
+    float4 _FaceMap;    // the painted head: corner xz, 1 / size, on
+    half4 _ClothA, _ClothB;
+    float4 _ClothC;     // clothes on the body: start, end (squares from the head), kind, open front
     float _Invalid, _Flash;
     float4 _JellyLag, _JellyPivot, _JellyParams;
     half _Gloss;

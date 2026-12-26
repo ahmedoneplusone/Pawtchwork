@@ -176,29 +176,10 @@ namespace Pawtchwork
 
         // who wears a hat: Mochi a bobble hat, Biscuit a straw hat, Bean a beret, Waffle a party hat, Nutmeg a nightcap;
         // on its birthday (Days.cs) a cat with no hat of its own wears a party hat
-        public static Hat HatFor(int coat)
-        {
-            switch (coat)
-            {
-                case 0: return Hat.Beanie;
-                case 1: return Hat.Straw;
-                case 4: return Hat.Beret;
-                case 8: return Hat.Party;
-                case 11: return Hat.Nightcap;
-                default: return Days.IsBirthday(coat) ? Hat.Party : Hat.None;
-            }
-        }
+        // the hat a cat wears: its own; on its birthday, a party hat
+        public static int HatFor(int coat) => Days.IsBirthday(coat) ? (int)Hat.Party : OwnLook.HatOfCat + coat;
 
-        public static Accessory AccessoryFor(int coat)
-        {
-            switch (coat % 14)
-            {
-                case 2: case 10: return Accessory.Fish;
-                case 3: case 6: case 9: case 12: return Accessory.Collar;
-                case 5: case 7: case 13: return Accessory.Bow;
-                default: return Accessory.None;
-            }
-        }
+        public static int NeckFor(int coat) => coat == Cast.ScarfCoat ? OwnLook.NeckScarf : CatModels.Has(coat, CatModels.Piece.Neck) ? OwnLook.NeckOfCat + coat : 0;
 
         static Vector3 Flat(Vector3 v) { v.y = 0f; return v; }
 
@@ -228,13 +209,15 @@ namespace Pawtchwork
 
             int stencil = 1 + (index % 200);
             _mat = Look.NewCatMaterial(_coat, _who, def.coat * 13 + index * 7 + def.shape.Length, stencil);
-            if (def.own && def.look.eyes > 0) _mat.SetColor("_EyeColor", OwnLook.Eyes[def.look.eyes]);
+            _mat.SetVector("_BodyA", _mat.GetVector("_BodyA"));
+            CatModels.Dress(_mat, def.coat, !def.own && !def.kitten && Shapes.Cells[def.shape].Length > 1);
+            if (def.own && def.look.eyes > 0) CatModels.Eyes(_mat, OwnLook.Eyes[def.look.eyes]);
             if (def.kitten)
             {
                 // a baby's coat is paler than its mum's, with a white bib
                 foreach (var k in new[] { "_CoatBase", "_CoatMark", "_CoatMark2" }) _mat.SetColor(k, Color.Lerp(_mat.GetColor(k), Color.white, 0.24f));
                 _mat.SetColor("_CoatBelly", Color.Lerp(_coat.belly, Color.white, 0.8f));
-                _mat.SetVector("_BodyA", new Vector4(1f, _who.blush, 0f, 0f));
+                var ba = _mat.GetVector("_BodyA"); _mat.SetVector("_BodyA", new Vector4(1f, ba.y, ba.z, ba.w));
             }
             _outline = Look.NewOutlineMaterial(stencil);
             _outline.SetVector("_EarPivot", _mat.GetVector("_EarPivot"));
@@ -256,8 +239,10 @@ namespace Pawtchwork
             _head.localPosition = _headPosBase = _parts.headPos;
             _head.localRotation = _headBase = _parts.headRot;
             _head.localScale = Vector3.one * _parts.headScale;
-            _furry.Add(MeshChild("HeadMesh", _head, CatFactory.Head(shape), true).GetComponent<MeshRenderer>());
-            _whiskers = MeshChild("Whiskers", _head, CatFactory.Whiskers(shape, _who.whiskers * (def.kitten ? 0.62f : 1f), _coat.darkFur), false);
+            _furry.Add(MeshChild("HeadMesh", _head, CatModels.Get(def.coat, CatModels.Piece.Head) ?? CatFactory.Head(shape), true).GetComponent<MeshRenderer>());
+            _whiskers = MeshChild("Whiskers", _head, CatModels.Get(def.coat, CatModels.Piece.Whiskers) ?? CatFactory.Whiskers(shape, _who.whiskers * (def.kitten ? 0.62f : 1f), _coat.darkFur), false);
+            var faceBits = CatModels.Get(def.coat, CatModels.Piece.Face);
+            if (faceBits != null) MeshChild("FaceBits", _head, faceBits, true);
             MeshChild("Nose", _head, CatFactory.Nose, false);
             _noseBubble = MeshChild("NoseBubble", _head, CatFactory.NoseBubble, false);
             _noseBubble.gameObject.SetActive(false);
@@ -315,22 +300,34 @@ namespace Pawtchwork
                 _furry.Add(_limbs[i].GetComponent<MeshRenderer>());
             }
 
-            var hat = def.own ? (Hat)def.look.hat : HatFor(def.coat);
-            if (hat != Hat.None && !def.kitten) MeshChild("Hat", _head, CatFactory.HatMesh(hat), true);
-            var acc = def.own ? def.look.NeckKind : AccessoryFor(def.coat);
-            if (acc != Accessory.None)
+            // what it wears: every cat its own hat and its own thing round the neck; your cat what you picked
+            int hat = def.own ? def.look.hat : HatFor(def.coat);
+            if (hat != 0 && !def.kitten)
             {
-                _acc = MeshChild("Accessory", _squash, CatFactory.AccessoryMesh(acc, def.own ? def.look.NeckColour : def.coat % 4), true);   // a character always wears the same colour
+                int from = hat - OwnLook.HatOfCat;
+                var ht = MeshChild("Hat", _head, from >= 0 ? CatModels.Get(from, CatModels.Piece.Hat) : CatFactory.HatMesh((Hat)hat), true);
+                if (from >= 0 && from != def.coat)
+                {
+                    // a hat borrowed from another cat is let out or taken in for this head
+                    var mine = CatModels.Heads[def.coat]; var its = CatModels.Heads[from];
+                    ht.localScale = new Vector3(mine.wide / its.wide, 1f, mine.high / its.high);
+                }
+            }
+            int neck = def.own ? def.look.neck : def.kitten ? 0 : NeckFor(def.coat);
+            var neckMesh = OwnLook.NeckMesh(neck);
+            if (neckMesh != null)
+            {
+                _acc = MeshChild("Accessory", _squash, neckMesh, true);
                 _acc.localPosition = _parts.chestPos;
                 _acc.localRotation = _accBase = _parts.chestRot;
                 _acc.localScale = Vector3.one * _parts.accScale;
             }
 
-            if (def.own ? def.look.Scarf : def.coat == Cast.ScarfCoat) BuildScarf();
+            if (neck == OwnLook.NeckScarf) BuildScarf();
             if (def.HasToy) BuildToy();
             else if (_parts.widePlush) BuildWidePlush();
             // a cat holding a plush does not wear its little fish charm: next to the plush it looks like a second toy
-            if (_acc != null && acc == Accessory.Fish && (def.HasToy || _parts.widePlush)) _acc.gameObject.SetActive(false);
+            if (_acc != null && neck == OwnLook.NeckFish && (def.HasToy || _parts.widePlush)) _acc.gameObject.SetActive(false);
             for (int i = 0; i < _paws.Length; i++) { _paws[i].localPosition = _pawBase[i]; _paws[i].localRotation = _pawRotBase[i]; _paws[i].localScale = Vector3.one * _parts.pawScale; }
             PoseLimbs();
 

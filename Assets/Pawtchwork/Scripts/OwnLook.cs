@@ -11,9 +11,28 @@ namespace Pawtchwork
     {
         public int coat, eyes, hat, neck;
 
-        public const int Hats = 6;              // Hat.None..Hat.Nightcap
-        public const int Necks = 11;            // 0 nothing, 1-4 bell collars, 5-8 bows, 9 the little fish, 10 a scarf
-        public const int NeckScarf = 10;
+        // hats: 0 none, 1-5 the plain ones (Hat), HatOfCat + n the hat of cat n
+        public const int HatOfCat = 6;
+        // round the neck: 0 nothing, 1-4 bell collars, 5-8 bows, 9 the little fish, 10 a scarf, NeckOfCat + n what cat n wears
+        public const int NeckFish = 9, NeckScarf = 10, NeckOfCat = 11;
+
+        // what the page offers, in this order
+        public static readonly int[] HatPage = Page(new[] { 0 }, HatOfCat, CatModels.Piece.Hat);
+        public static readonly int[] NeckPage = Page(new[] { 0, 1, 2, 3, 4, NeckScarf }, NeckOfCat, CatModels.Piece.Neck);
+        static int[] Page(int[] first, int start, CatModels.Piece piece)
+        {
+            var l = new System.Collections.Generic.List<int>(first);
+            for (int c = 0; c < Cast.All.Length; c++) if (CatModels.Has(c, piece)) l.Add(start + c);
+            return l.ToArray();
+        }
+
+        public static Mesh NeckMesh(int neck)
+        {
+            if (neck >= NeckOfCat) return CatModels.Get(neck - NeckOfCat, CatModels.Piece.Neck);
+            if (neck >= 1 && neck <= 4) return CatFactory.AccessoryMesh(Accessory.Collar, neck - 1);
+            if (neck >= 5 && neck <= 8) return CatFactory.AccessoryMesh(Accessory.Bow, neck - 5);
+            return neck == NeckFish ? CatFactory.AccessoryMesh(Accessory.Fish, 0) : null;
+        }
 
         // 0 is the coat's own eye colour
         public static readonly Color[] Eyes =
@@ -42,19 +61,13 @@ namespace Pawtchwork
             var l = this;
             l.coat = ((coat % Palette.Coats.Length) + Palette.Coats.Length) % Palette.Coats.Length;
             l.eyes = Mathf.Clamp(eyes, 0, Eyes.Length - 1);
-            if (l.hat < 0 || l.hat >= Hats) l.hat = (int)CatView.HatFor(l.coat);
-            if (l.neck < 0 || l.neck >= Necks)
-            {
-                var a = CatView.AccessoryFor(l.coat);
-                l.neck = l.coat == Cast.ScarfCoat ? NeckScarf : a == Accessory.Collar ? 1 + l.coat % 4 : a == Accessory.Bow ? 5 + l.coat % 4 : a == Accessory.Fish ? 9 : 0;
-            }
+            int cats = Cast.All.Length;
+            if (l.hat < 0 || l.hat >= HatOfCat + cats) l.hat = HatOfCat + l.coat;
+            if (l.neck < 0 || l.neck >= NeckOfCat + cats) l.neck = CatView.NeckFor(l.coat);
             return l;
         }
 
-        public Accessory NeckKind => neck >= 1 && neck <= 4 ? Accessory.Collar : neck >= 5 && neck <= 8 ? Accessory.Bow : neck == 9 ? Accessory.Fish : Accessory.None;
-        public int NeckColour => neck >= 1 && neck <= 8 ? (neck - 1) % 4 : 0;
-        public bool Scarf => neck == NeckScarf;
-        public string Key { get { var f = Full(); return "1." + f.coat + "." + f.eyes + "." + f.hat + "." + f.neck; } }
+        public string Key { get { var f = Full(); return "2." + f.coat + "." + f.eyes + "." + f.hat + "." + f.neck; } }
 
         public CatDef Def(string name) => new CatDef { name = name, shape = "L3", own = true, coat = Full().coat, look = Full() };
 

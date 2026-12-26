@@ -336,17 +336,18 @@ public sealed class PlayCheck : MonoBehaviour
                 case "gear":        // pictures of the hats and collars for the own-cat page
                 {
                     var plain = Look.VertexLit;
-                    for (int h = 1; h < OwnLook.Hats; h++)
+                    foreach (int h in OwnLook.HatPage)
                     {
+                        if (h == 0) continue;
                         Texture2D pic = null;
-                        yield return Portrait.Thing(CatFactory.HatMesh((Hat)h), plain, 256, t => pic = t);
+                        yield return Portrait.Thing(CatModels.Get(h - OwnLook.HatOfCat, CatModels.Piece.Hat), plain, 256, t => pic = t);
                         File.WriteAllBytes(Dir + "/hat_" + h + ".png", pic.EncodeToPNG());
                     }
-                    for (int k = 1; k < OwnLook.NeckScarf; k++)
+                    foreach (int k in OwnLook.NeckPage)
                     {
+                        if (k == 0 || k == OwnLook.NeckScarf) continue;
                         Texture2D pic = null;
-                        var l = new OwnLook { neck = k };
-                        yield return Portrait.Thing(CatFactory.AccessoryMesh(l.NeckKind, l.NeckColour), plain, 256, t => pic = t);
+                        yield return Portrait.Thing(OwnLook.NeckMesh(k), plain, 256, t => pic = t);
                         File.WriteAllBytes(Dir + "/neck_" + k + ".png", pic.EncodeToPNG());
                     }
                     Texture2D sc = null;

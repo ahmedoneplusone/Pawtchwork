@@ -69,13 +69,12 @@ namespace Pawtchwork
                 if (r.name == "HeadMesh") hb = bx;
                 cb = new Vector4(Mathf.Min(cb.x, bx.x), Mathf.Min(cb.y, bx.y), Mathf.Max(cb.z, bx.z), Mathf.Max(cb.w, bx.w));
             }
-            // your own cat's collar, bow or scarf peeks out under its chin
-            if (def.own && cv.NeckT != null)
+            // what it wears round its neck peeks out under its chin
+            if (cv.NeckT != null)
             {
                 var n = cv.NeckT;
                 n.SetParent(head, false);
-                bool fish = def.look.NeckKind == Accessory.Fish;
-                n.localPosition = new Vector3(0f, 0.2f, fish ? -0.17f : def.look.NeckKind == Accessory.Bow ? -0.335f : -0.3f); n.localRotation = Quaternion.identity; n.localScale = Vector3.one;
+                n.localPosition = new Vector3(0f, 0.2f, def.own && def.look.neck == OwnLook.NeckFish ? -0.17f : -0.31f); n.localRotation = Quaternion.identity; n.localScale = Vector3.one;
                 foreach (var r in n.GetComponentsInChildren<Renderer>())
                 {
                     r.enabled = true;

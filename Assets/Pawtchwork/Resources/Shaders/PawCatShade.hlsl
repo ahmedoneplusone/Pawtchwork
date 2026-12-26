@@ -4,6 +4,58 @@
 
 int Pat() { return (int)round(_Pattern); }
 
+TEXTURE2D(_FaceTex);
+SAMPLER(sampler_FaceTex);
+
+// little four-pointed sparkles scattered over a surface; 1 inside one
+float PawSparkles(float2 q, float density, float size)
+{
+    float2 g = q * density, cell = floor(g);
+    float h = PawHash31(float3(cell, 3.7)), h2 = PawHash31(float3(cell, 9.1));
+    float2 d = abs(frac(g) - float2(0.3 + 0.4 * h, 0.3 + 0.4 * h2));
+    float r = size * (0.45 + 0.75 * PawHash31(float3(cell, 5.3)));
+    float v = sqrt(d.x) + sqrt(d.y);
+    return PawFill((v * v - r) * 0.5 / density) * step(0.25, h2);
+}
+
+// what a cat wears on its body: pyjamas, a starry cape, a raincoat, a jumper
+half3 PawCloth(half3 c, float spine, float lateral)
+{
+    int kind = (int)round(_ClothC.z);
+    if (kind == 0) return c;
+    float hem = _ClothC.y + 0.018 * sin(lateral * 42.0);
+    float in0 = PawFill(max(_ClothC.x - spine, spine - hem));
+    if (_ClothC.w > 0.001) in0 *= 1.0 - PawFill(abs(lateral) - _ClothC.w * saturate(0.35 + (spine - _ClothC.x)));
+    half3 k = _ClothA.rgb;
+    if (kind == 1)
+    {
+        k = lerp(k, _ClothB.rgb, PawAAStep(0.5, abs(frac(lateral * 7.0 + 0.25) * 2.0 - 1.0)));
+        k = lerp(k, _ClothB.rgb, PawFill(abs(spine - hem + 0.03) - 0.018));
+        float b = min(length(float2(lateral, spine - 0.62)), min(length(float2(lateral, spine - 0.84)), length(float2(lateral, spine - 1.06))));
+        k = lerp(k, _Ink.rgb, PawFill(b - 0.032));
+        k = lerp(k, half3(1.0, 0.58, 0.05), PawFill(b - 0.022));
+    }
+    else if (kind == 2)
+    {
+        k = lerp(k, k * 0.55, smoothstep(_ClothC.x, hem, spine) * 0.7);
+        k = lerp(k, _ClothB.rgb, PawSparkles(float2(lateral, spine), 6.5, 0.3));
+        k = lerp(k, _ClothB.rgb, PawFill(abs(spine - hem + 0.03) - 0.012));
+    }
+    else if (kind == 3)
+    {
+        k = lerp(k, _ClothB.rgb, PawFill(abs(spine - hem + 0.05) - 0.016));
+        k = lerp(k, _ClothB.rgb, PawFill(abs(abs(lateral) - _ClothC.w * saturate(0.35 + (spine - _ClothC.x)) - 0.03) - 0.01));
+    }
+    else
+    {
+        k = lerp(k, _ClothB.rgb, PawAAStep(0.5, frac(spine * 5.5)));
+        k = lerp(k, k * 0.8, PawFill(abs(spine - hem + 0.03) - 0.02));
+    }
+    // the hem throws a soft shadow on the fur under it
+    c *= lerp(1.0, 0.82, (1.0 - smoothstep(0.0, 0.05, spine - hem)) * step(hem, spine));
+    return lerp(c, k, in0);
+}
+
 half3 BodyCoat(float3 p, float spine, float spineN, float belly, float lateral)
 {
     int pat = Pat();
@@ -39,6 +91,7 @@ half3 BodyCoat(float3 p, float spine, float spineN, float belly, float lateral)
     {
         float cell = PawCellular(p * 3.6 + _Seed);
         c = lerp(c, _CoatMark.rgb, (1.0 - PawAAStep(0.3, cell)) * (1.0 - bellyIn));
+        if (_BodyA.z > 2.5) c = lerp(c, lerp(_CoatBase.rgb, _CoatMark.rgb, 0.35), (1.0 - PawAAStep(0.17, cell)) * (1.0 - bellyIn));
         c = lerp(c, _CoatBelly.rgb, bellyIn * 0.85);
     }
     else if (pat == 7) // socks
@@ -53,13 +106,31 @@ half3 BodyCoat(float3 p, float spine, float spineN, float belly, float lateral)
     {
         c = lerp(c, _CoatBelly.rgb, bellyIn * 0.55);
     }
+    if (_BodyA.w > 0.5)
+    {
+        // a pale tummy runs down even the longest cat, with a zigzag edge
+        float zig = (abs(frac(spine * 6.0) - 0.5) - 0.25) * 0.05;
+        float strip = max(abs(lateral) - 0.092 - zig, max(0.34 - spine, (spineN - 0.95) * 2.0));
+        float on = PawFill(strip);
+        c = lerp(c, _CoatBelly.rgb, on);
+        if (_BodyA.z > 1.5 && _BodyA.z < 2.5)
+        {
+            float2 w = abs(frac(float2(lateral / 0.075 + 0.5, spine / 0.075)) - 0.5) * 0.075;
+            c = lerp(c, lerp(_CoatBase.rgb, half3(0.72, 0.33, 0.08), 0.5), PawFill(min(w.x, w.y) - 0.008) * PawFill(strip + 0.012));
+        }
+    }
+    if (_BodyA.z > 0.5 && _BodyA.z < 1.5)
+    {
+        c = lerp(c, half3(0.08, 0.10, 0.36), 0.45 * smoothstep(0.1, 0.24, abs(lateral)));
+        c = lerp(c, half3(1.0, 0.72, 0.18), PawSparkles(float2(lateral, spine) + 7.3, 5.5, 0.24));
+    }
     if (_BodyA.x > 0.5)
     {
         // a white locket on the chest
         float spot = length(float2((spine - 0.8) / 0.2, lateral / 0.125)) - 1.0;
         c = lerp(c, half3(0.97, 0.96, 0.93), bellyIn * (1.0 - smoothstep(-0.3, 0.05, spot)));
     }
-    return c;
+    return PawCloth(c, spine, lateral);
 }
 
 // ---------------------------------------------------------------- the face
@@ -136,29 +207,38 @@ half3 PawEye(half3 c, float2 q, float s, float on)
         float2 pc = (left ? _Look.xy : _Look.zw) * float2(R, Ry) * 0.4;
         float dil = 1.0 + 0.5 * _EyeMode.w;
         float slit = _EyeB.z * saturate(1.0 - _EyeMode.w);
-        float2 pd = (d - pc) / float2(1.0 - 0.7 * slit, 1.0 + 0.2 * slit);
-        half3 eye = _EyeColor.rgb;
-        if (_EyeStyle > 0.5)
+        // a big glassy eye: the iris runs from deep at the top to bright at the bottom, with fine rays, a glowing
+        // crescent and a dark ring; behind it the white of the eye
+        float2 ic = d - pc, dn = d / float2(R, Ry);
+        float irisR = m * (_EyeStyle > 0.5 ? 0.76 : 0.88);
+        float ri = length(ic) / irisR, iy = ic.y / irisR;
+        float an = atan2(ic.y, ic.x);
+        half3 deep = left ? _EyeColorB.rgb : _EyeColor.rgb, bright = left ? _EyeColorB2.rgb : _EyeColor2.rgb;
+        half3 iris = lerp(bright, deep, smoothstep(-0.75, 0.65, iy));
+        float rays = (0.5 + 0.5 * sin(an * 24.0 + sin(an * 7.0) * 2.0)) * smoothstep(0.25, 0.6, ri) * smoothstep(1.0, 0.7, ri);
+        iris = lerp(iris, half3(1, 1, 1), 0.14 * rays);
+        iris = lerp(iris, saturate(bright * 1.2), 0.8 * smoothstep(0.15, 0.0, abs(ri - 0.7)) * smoothstep(0.1, -0.6, iy));
+        if (_EyeFx.x > 0.5) iris = lerp(iris, half3(1.0, 0.93, 0.66), 0.85 * smoothstep(-0.1, 0.25, sin(an * 2.0 * s + ri * 17.0)) * smoothstep(1.0, 0.9, ri));
+        iris *= 1.0 - 0.6 * smoothstep(0.82, 1.0, ri);
+        half3 eye = lerp(half3(1.0, 0.985, 0.94), half3(0.58, 0.66, 0.86), 0.6 * smoothstep(0.2, 1.0, dn.y));
+        eye = lerp(eye, iris, PawFill(length(ic) - irisR));
+        float pr = irisR * 0.62 * _EyeB.y * dil;
+        float2 pd = ic / float2(1.0 - 0.62 * slit, 1.0 + 0.15 * slit);
+        float pupil = PawFill(length(pd) - pr);
+        eye = lerp(eye, half3(0.012, 0.005, 0.014), pupil);
+        eye = lerp(eye, deep * 0.8, 0.75 * pupil * smoothstep(pr * 0.95, pr * 0.3, length(ic + float2(0.0, pr * 0.8))));
+        // the upper lid's shadow, then the lights: a big one, a small one, a tiny one and, for the dreamers, a star
+        eye *= lerp(1.0, 0.6, smoothstep(top - Ry * 0.75, top, d.y));
+        float hk = (1.0 + 0.45 * _EyeB.w) * lerp(0.72, 1.0, saturate(_EyeB.y));
+        eye = lerp(eye, half3(1, 1, 1), PawFill(length((d - pc * 0.6 - float2(-0.28, 0.32) * m) / float2(0.92, 1.0)) - m * 0.235 * hk));
+        eye = lerp(eye, half3(1, 1, 1), PawFill(length(d - pc * 0.6 - float2(0.27, -0.30) * m) - m * 0.11 * hk) * 0.95);
+        eye = lerp(eye, half3(1, 1, 1), PawFill(length(d - pc * 0.6 - float2(0.34, 0.2) * m) - m * 0.055 * hk) * 0.9);
+        if (_EyeB.w > 0.85)
         {
-            eye = lerp(half3(1, 1, 1), _EyeColor.rgb, PawFill(length(d - pc) - m * 0.72));
-            eye = lerp(eye, _Ink.rgb, PawFill(length(pd) - m * 0.4 * _EyeB.y * dil));
+            float2 st = abs(d - pc * 0.6 - float2(0.08, -0.5) * m) / m;
+            float sv = sqrt(st.x) + sqrt(st.y);
+            eye = lerp(eye, half3(1, 1, 1), PawFill((sv * sv - 0.22) * m * 0.5));
         }
-        else
-        {
-            eye = lerp(eye, _Ink.rgb, PawFill(length(pd) - m * 0.56 * _EyeB.y * dil));
-        }
-        // depth: the iris is darker under the upper lid and at its rim, and lighter in a crescent at the bottom
-        float2 dn = d / float2(R, Ry);
-        float py = (d.y - pc.y) / m;
-        half3 iris = _EyeColor.rgb;
-        float pupilMask = PawFill(length(pd) - m * (_EyeStyle > 0.5 ? 0.4 : 0.56) * _EyeB.y * dil);
-        float glow = PawFill(length(d - pc - float2(0.0, -0.34) * m) - m * 0.4) * (1.0 - pupilMask);
-        eye = lerp(eye, saturate(eye * 1.35 + 0.1), glow * 0.55);
-        eye *= lerp(1.0, 0.62, smoothstep(0.72, 1.0, length(dn)));
-        eye *= lerp(1.0, 0.7, smoothstep(top - Ry * 0.7, top, d.y));
-        float hk = 1.0 + 0.6 * _EyeB.w;
-        eye = lerp(eye, half3(1, 1, 1), PawFill(length(d - pc - float2(-0.27, 0.3) * m) - m * 0.23 * hk));
-        eye = lerp(eye, half3(1, 1, 1), PawFill(length(d - pc - float2(0.25, -0.25) * m) - m * 0.1 * hk) * 0.9);
         // a soft shadow round the eye sets it into the face
         c = lerp(c, c * 0.84, (1.0 - smoothstep(0.0, 0.03, shape)) * on * step(0.02, 1.0 - saturate(lid)));
         c = lerp(c, _Ink.rgb, outer * on);
@@ -295,8 +375,12 @@ half3 HeadCoat(float3 p, float3 n)
     float fsc = max(_MouthB.w, 0.4);
     float2 fq = (q - float2(0, -0.045)) / fsc + float2(0, -0.045);
 
+    bool painted = _FaceMap.w > 0.5;
+    if (painted) c = SAMPLE_TEXTURE2D(_FaceTex, sampler_FaceTex, (q - _FaceMap.xy) * _FaceMap.z).rgb;
+
     // coat markings
-    if (pat == 1)
+    if (painted) {}
+    else if (pat == 1)
     {
         float m = PawSeg(q, float2(-0.075, 0.15), float2(-0.088, 0.29));
         m = min(m, PawSeg(q, float2(0.0, 0.16), float2(0.0, 0.31)));
@@ -327,7 +411,7 @@ half3 HeadCoat(float3 p, float3 n)
     }
 
     // muzzle
-    if (pat != 4 && pat != 8 && pat != 5)
+    if (!painted && pat != 4 && pat != 8 && pat != 5)
     {
         float mz = length((fq - float2(0, -0.118)) / float2(0.165, 0.11)) - 1.0;
         float amt = (pat == 3 || pat == 7) ? 1.0 : 0.8;
@@ -340,7 +424,7 @@ half3 HeadCoat(float3 p, float3 n)
     }
 
     // face marks
-    int mark = (int)round(_MouthB.z);
+    int mark = painted ? 0 : (int)round(_MouthB.z);
     if (mark == 1)
     {
         // a moustache: two dark blobs under the nose, lifted at the ends
@@ -360,7 +444,7 @@ half3 HeadCoat(float3 p, float3 n)
     }
 
     // inner ears
-    [unroll] for (int k = 0; k < 2; k++)
+    if (!painted) [unroll] for (int k = 0; k < 2; k++)
     {
         float4 g = k == 0 ? _EarInL : _EarInR;
         float ear = PawTaper2D(q, g.xy, g.zw, _HeadA.x, 0.012);
@@ -369,7 +453,7 @@ half3 HeadCoat(float3 p, float3 n)
     }
 
     // blush
-    [unroll] for (int b = 0; b < 2; b++)
+    if (!painted) [unroll] for (int b = 0; b < 2; b++)
     {
         float s = b == 0 ? -1.0 : 1.0;
         float bl2 = length((fq - float2(s * 0.25, -0.075)) / float2(0.06, 0.035)) - 1.0;

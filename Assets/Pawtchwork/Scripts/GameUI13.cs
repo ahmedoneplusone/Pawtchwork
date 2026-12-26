@@ -227,13 +227,15 @@ namespace Pawtchwork
             }
             for (int i = _ownGrid.childCount - 1; i >= 0; i--) Destroy(_ownGrid.GetChild(i).gameObject);
             _ownRings.Clear();
-            int n = tab == 0 ? Cast.All.Length : tab == 1 ? OwnLook.Eyes.Length : tab == 2 ? OwnLook.Hats : OwnLook.Necks;
+            int n = tab == 0 ? Cast.All.Length : tab == 1 ? OwnLook.Eyes.Length : tab == 2 ? OwnLook.HatPage.Length : OwnLook.NeckPage.Length;
+            int cols = n > 15 ? 6 : 5; float step = n > 15 ? 120f : 142f, size = n > 15 ? 110f : 128f;
             for (int c = 0; c < n; c++)
             {
                 int pick = c;
                 var cell = UiKit.Rect("Look" + c, _ownGrid);
-                int col = c % 5, row = c / 5;
-                UiKit.Place(cell, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2((col - 2) * 142f, -row * 142f), new Vector2(128, 128));
+                int id = tab == 2 ? OwnLook.HatPage[c] : tab == 3 ? OwnLook.NeckPage[c] : c;
+                int col = c % cols, row = c / cols;
+                UiKit.Place(cell, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2((col - (cols - 1) * 0.5f) * step, -row * step), new Vector2(size, size));
                 var r = UiKit.Image(cell, "Ring", UiKit.Line, UiKit.Circle, true);
                 r.type = Image.Type.Simple;
                 UiKit.Stretch(r.rectTransform);
@@ -266,13 +268,13 @@ namespace Pawtchwork
                     var fi = f2.AddComponent<RawImage>();
                     int pad = tab == 0 ? 5 : 14;
                     UiKit.Stretch(fi.rectTransform, pad, pad, pad, pad);
-                    fi.texture = tab == 0 ? TexGen.CatFace(c) : Art.Tex("Own/" + (tab == 2 ? "hat_" : "neck_") + c);
+                    fi.texture = tab == 0 ? TexGen.CatFace(c) : Art.Tex("Own/" + (tab == 2 ? "hat_" : "neck_") + id);
                     fi.raycastTarget = false;
                 }
                 var b = cell.gameObject.AddComponent<Button>();
                 b.transition = Selectable.Transition.None;
                 b.targetGraphic = r;
-                b.onClick.AddListener(() => PickOwn(pick, true));
+                b.onClick.AddListener(() => PickOwn(id, true));
                 _ownRings.Add(r);
             }
             MarkOwn();
@@ -280,7 +282,7 @@ namespace Pawtchwork
 
         void MarkOwn()
         {
-            int now = _ownTab == 0 ? _look.coat : _ownTab == 1 ? _look.eyes : _ownTab == 2 ? _look.hat : _look.neck;
+            int now = _ownTab == 0 ? _look.coat : _ownTab == 1 ? _look.eyes : _ownTab == 2 ? System.Array.IndexOf(OwnLook.HatPage, _look.hat) : System.Array.IndexOf(OwnLook.NeckPage, _look.neck);
             for (int i = 0; i < _ownRings.Count; i++)
             {
                 bool on = i == now;

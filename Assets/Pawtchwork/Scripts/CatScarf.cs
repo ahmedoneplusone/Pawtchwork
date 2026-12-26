@@ -20,7 +20,7 @@ namespace Pawtchwork
         const int ScarfN = 13;
         const float ScarfSeg = 0.072f, ScarfHalfW = 0.072f, ScarfThick = 0.016f;
         float _scarfLen = 1f;               // a kitten's ends are shorter, so they stay on her own square
-        static readonly Color ScarfA = Palette.Hex("#2FA39D"), ScarfB = Palette.Hex("#F4C44F");
+        static readonly Color ScarfA = Palette.Hex("#FF7A90"), ScarfB = Palette.Hex("#FFF1E2");
         static Mesh _wrapMesh;
 
         public static Mesh ScarfWrapMesh()

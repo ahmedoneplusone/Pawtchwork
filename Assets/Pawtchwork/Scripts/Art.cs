@@ -16,6 +16,16 @@ namespace Pawtchwork
             return Resources.Load<Texture2D>(path);
         }
 
+        public static byte[] Bytes(string path)
+        {
+#if UNITY_STANDALONE_LINUX && !UNITY_EDITOR
+            string dir = System.Environment.GetEnvironmentVariable("NYATTO_ART");
+            if (!string.IsNullOrEmpty(dir) && System.IO.File.Exists(dir + "/" + path + ".bytes")) return System.IO.File.ReadAllBytes(dir + "/" + path + ".bytes");
+#endif
+            var ta = Resources.Load<TextAsset>(path);
+            return ta != null ? ta.bytes : null;
+        }
+
         public static string Text(string path)
         {
 #if UNITY_STANDALONE_LINUX && !UNITY_EDITOR

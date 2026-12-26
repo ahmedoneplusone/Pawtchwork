@@ -303,21 +303,21 @@ namespace Pawtchwork
 
         public static readonly Coat[] Coats =
         {
-            new Coat { label = "Marmalade", baseC = Hex("#F5A23B"), belly = Hex("#FFE7C6"), mark = Hex("#DB7426"), mark2 = Hex("#DB7426"), pattern = Pattern.Tabby, nose = Hex("#F4848E"), stripes = 3.1f, eye = Hex("#3B8FE8"), sclera = true },
-            new Coat { label = "Midnight", baseC = Hex("#27232C"), belly = Hex("#332E39"), mark = Hex("#27232C"), mark2 = Hex("#27232C"), pattern = Pattern.Solid, nose = Hex("#5A4E5F"), eye = Hex("#9BE86A"), darkFur = true },
-            new Coat { label = "Calico", baseC = Hex("#FFFBF6"), belly = Hex("#FFFFFF"), mark = Hex("#EE8A35"), mark2 = Hex("#2F2A30"), pattern = Pattern.Calico, nose = Hex("#E86C6C"), eye = Hex("#F5B83D") },
-            new Coat { label = "Smoky", baseC = Hex("#5E5960"), belly = Hex("#76717A"), mark = Hex("#4C474F"), mark2 = Hex("#4C474F"), pattern = Pattern.Solid, nose = Hex("#8C7B86"), eye = Hex("#FF8A26"), darkFur = true },
-            new Coat { label = "Silver Tabby", baseC = Hex("#D8D3CB"), belly = Hex("#F4F1EC"), mark = Hex("#8A847D"), mark2 = Hex("#8A847D"), pattern = Pattern.Tabby, nose = Hex("#E7909C"), stripes = 3.6f, eye = Hex("#7BC96B") },
-            new Coat { label = "Tuxedo", baseC = Hex("#2A2730"), belly = Hex("#FFFFFF"), mark = Hex("#2A2730"), mark2 = Hex("#2A2730"), pattern = Pattern.Tuxedo, nose = Hex("#E57E8C"), eye = Hex("#3CCFC4"), darkFur = true },
-            new Coat { label = "Siamese", baseC = Hex("#F2E7D8"), belly = Hex("#FBF6EE"), mark = Hex("#5A4033"), mark2 = Hex("#5A4033"), pattern = Pattern.Points, nose = Hex("#6B4A3E"), eye = Hex("#4FB0F2"), sclera = true },
-            new Coat { label = "Blue", baseC = Hex("#7F8DA6"), belly = Hex("#9EABC0"), mark = Hex("#6E7B93"), mark2 = Hex("#6E7B93"), pattern = Pattern.Solid, nose = Hex("#B98A9A"), eye = Hex("#7FD35B") },
-            new Coat { label = "Brown Tabby", baseC = Hex("#A3714B"), belly = Hex("#EDD4B2"), mark = Hex("#5C3A25"), mark2 = Hex("#5C3A25"), pattern = Pattern.Tabby, nose = Hex("#D97A7E"), stripes = 3.0f, eye = Hex("#F2C434") },
-            new Coat { label = "Snow", baseC = Hex("#FAF8F4"), belly = Hex("#FFFFFF"), mark = Hex("#97A1B3"), mark2 = Hex("#97A1B3"), pattern = Pattern.Mask, nose = Hex("#F2939F"), eye = Hex("#5AB4F0"), sclera = true },
-            new Coat { label = "Tortie", baseC = Hex("#3B2F2D"), belly = Hex("#4A3B38"), mark = Hex("#D9823A"), mark2 = Hex("#F2B26A"), pattern = Pattern.Patches, nose = Hex("#C97F76"), eye = Hex("#F5B83D"), darkFur = true },
-            new Coat { label = "Ginger & White", baseC = Hex("#FFFFFF"), belly = Hex("#FFFFFF"), mark = Hex("#F09B44"), mark2 = Hex("#F09B44"), pattern = Pattern.Patches, nose = Hex("#F08A94"), eye = Hex("#7CCB5C") },
-            new Coat { label = "Cinnamon Spots", baseC = Hex("#E3AE72"), belly = Hex("#FAEBD6"), mark = Hex("#8A5330"), mark2 = Hex("#8A5330"), pattern = Pattern.Spots, nose = Hex("#D9787E"), eye = Hex("#7FD35B") },
-            new Coat { label = "Socks", baseC = Hex("#8B8792"), belly = Hex("#FFFFFF"), mark = Hex("#6F6B76"), mark2 = Hex("#6F6B76"), pattern = Pattern.Socks, nose = Hex("#E58C98"), eye = Hex("#FFD23A") },
-            new Coat { label = "Lilac Cream", baseC = Hex("#E3CED8"), belly = Hex("#FBF3F6"), mark = Hex("#CBAFBD"), mark2 = Hex("#CBAFBD"), pattern = Pattern.Solid, nose = Hex("#EC8DA4"), eye = Hex("#5DBE8E") },
+            new Coat { label = "Marmalade", baseC = Hex("#F5A23B"), belly = Hex("#FFE7C6"), mark = Hex("#DB7426"), mark2 = Hex("#DB7426"), pattern = Pattern.Tabby, nose = Hex("#F4848E"), stripes = 3.1f, eye = Hex("#4299E3"), sclera = true },
+            new Coat { label = "Midnight", baseC = Hex("#2B2536"), belly = Hex("#40374F"), mark = Hex("#2B2536"), mark2 = Hex("#2B2536"), pattern = Pattern.Solid, nose = Hex("#8D7196"), eye = Hex("#84CE53"), darkFur = true },
+            new Coat { label = "Calico", baseC = Hex("#FFF8F0"), belly = Hex("#FFFFFF"), mark = Hex("#F08B35"), mark2 = Hex("#2F2A34"), pattern = Pattern.Calico, nose = Hex("#EE6C7C"), eye = Hex("#E0A53B") },
+            new Coat { label = "Smoky", baseC = Hex("#6A6474"), belly = Hex("#8D8798"), mark = Hex("#4D4757"), mark2 = Hex("#4D4757"), pattern = Pattern.Tabby, stripes = 3.4f, nose = Hex("#A58496"), eye = Hex("#E9852D"), darkFur = true },
+            new Coat { label = "Silver Tabby", baseC = Hex("#DAD8DC"), belly = Hex("#FAF7F2"), mark = Hex("#8B8795"), mark2 = Hex("#6F6B7A"), pattern = Pattern.Tabby, nose = Hex("#F08C9C"), stripes = 3.6f, eye = Hex("#73C570") },
+            new Coat { label = "Tuxedo", baseC = Hex("#2D2937"), belly = Hex("#FFFFFF"), mark = Hex("#2D2937"), mark2 = Hex("#2D2937"), pattern = Pattern.Tuxedo, nose = Hex("#EE7F90"), eye = Hex("#4CC2B2"), darkFur = true },
+            new Coat { label = "Siamese", baseC = Hex("#F6EAD9"), belly = Hex("#FFF9F0"), mark = Hex("#5B3D38"), mark2 = Hex("#5B3D38"), pattern = Pattern.Points, nose = Hex("#4C302C"), eye = Hex("#5EB1EB"), sclera = true },
+            new Coat { label = "Blue", baseC = Hex("#8593BA"), belly = Hex("#B9C4E2"), mark = Hex("#6B78A3"), mark2 = Hex("#6B78A3"), pattern = Pattern.Solid, nose = Hex("#C98AA6"), eye = Hex("#7EC256") },
+            new Coat { label = "Brown Tabby", baseC = Hex("#B27A4C"), belly = Hex("#F3DBB5"), mark = Hex("#5F3A28"), mark2 = Hex("#5F3A28"), pattern = Pattern.Tabby, nose = Hex("#E07F84"), stripes = 3.0f, eye = Hex("#DBB12D") },
+            new Coat { label = "Snow", baseC = Hex("#FFFDFA"), belly = Hex("#FFFFFF"), mark = Hex("#A9B6D0"), mark2 = Hex("#A9B6D0"), pattern = Pattern.Mask, nose = Hex("#FF93A6"), eye = Hex("#72BBF3"), sclera = true },
+            new Coat { label = "Tortie", baseC = Hex("#40312F"), belly = Hex("#5A4641"), mark = Hex("#E48A3C"), mark2 = Hex("#F7BC72"), pattern = Pattern.Patches, nose = Hex("#D98A80"), eye = Hex("#E4BD41"), darkFur = true },
+            new Coat { label = "Ginger & White", baseC = Hex("#FFFFFF"), belly = Hex("#FFFFFF"), mark = Hex("#F3A04A"), mark2 = Hex("#F3A04A"), pattern = Pattern.Patches, nose = Hex("#F58C98"), eye = Hex("#83C75B") },
+            new Coat { label = "Cinnamon Spots", baseC = Hex("#E9B677"), belly = Hex("#FFF0DA"), mark = Hex("#8F5631"), mark2 = Hex("#8F5631"), pattern = Pattern.Spots, nose = Hex("#E27F86"), eye = Hex("#809AC6") },
+            new Coat { label = "Socks", baseC = Hex("#9A95A6"), belly = Hex("#FFFFFF"), mark = Hex("#7A7588"), mark2 = Hex("#7A7588"), pattern = Pattern.Socks, nose = Hex("#EE92A0"), eye = Hex("#E3C33D") },
+            new Coat { label = "Lilac Cream", baseC = Hex("#E9D3E4"), belly = Hex("#FFF6FB"), mark = Hex("#C5A3C4"), mark2 = Hex("#C5A3C4"), pattern = Pattern.Solid, nose = Hex("#FF7F9F"), eye = Hex("#63CCA8") },
         };
 
         public static Color WithAlpha(Color c, float a) { c.a = a; return c; }

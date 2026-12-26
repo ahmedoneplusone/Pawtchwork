@@ -84,6 +84,8 @@ namespace Pawtchwork
 
     public static class Cast
     {
+        static Cast() { CatModels.Fit(All); }
+
         public static readonly Persona[] All =
         {
             // 0 Mochi, marmalade tabby: the mascot. One brain cell, on loan.

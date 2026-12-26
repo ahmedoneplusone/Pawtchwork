@@ -32,6 +32,15 @@ Shader "Pawtchwork/Cat"
         _EarPivot ("Ear pivot", Vector) = (0.27,0.27,0,0)
         _EarPose ("Ear pose", Vector) = (0,0,0,0)
         _BodyA ("Body (chest spot, blush)", Vector) = (0,1,0,0)
+        _EyeColor2 ("Eye bottom", Color) = (1,0.95,0.6,1)
+        _EyeColorB ("Left eye", Color) = (1,0.82,0.2,1)
+        _EyeColorB2 ("Left eye bottom", Color) = (1,0.95,0.6,1)
+        _EyeFx ("Eye extras", Vector) = (0,0,0,0)
+        _FaceTex ("Painted head", 2D) = "white" {}
+        _FaceMap ("Painted head map", Vector) = (-0.62,-0.46,0.806,0)
+        _ClothA ("Cloth", Color) = (1,1,1,1)
+        _ClothB ("Cloth trim", Color) = (1,1,1,1)
+        _ClothC ("Cloth (start, end, kind, open)", Vector) = (0,0,0,0)
         _Invalid ("Invalid", Range(0,1)) = 0
         _Flash ("Flash", Range(0,1)) = 0
         _JellyLag ("Jelly Lag (world)", Vector) = (0,0,0,0)

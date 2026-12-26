@@ -5,8 +5,8 @@ using UnityEngine.UI;
 
 namespace Pawtchwork
 {
-    // Your own cat: on the first visit to the title a card asks you to make one - pick its look (one of the cast's
-    // fifteen coats, with whatever that cat wears) and give it a name (type one, or roll the dice). It then naps on
+    // Your own cat: on the first visit to the title a card asks you to make one - pick its coat, eyes, hat
+    // and collar, each on its own (OwnLook.cs), and give it a name (type one, or roll the dice). It then naps on
     // the title quilt in the first cat's place (GameController.LoadLevel), waves its name when tapped, is counted
     // apart when petted (SaveData.OwnPets), has a birthday on the day it was made (Days.OwnBirthday) and leads the
     // Cat Album on a card of its own; tapping that card changes it again.
@@ -15,7 +15,6 @@ namespace Pawtchwork
         RectTransform _own;
         TMP_InputField _ownInput;
         RawImage _ownFace;
-        int _ownCoat;
         readonly System.Collections.Generic.List<Image> _ownRings = new System.Collections.Generic.List<Image>();
 
         static readonly string[] OwnNames =
@@ -46,14 +45,16 @@ namespace Pawtchwork
             if (show) _own.SetAsLastSibling();      // over the album when opened from it
             AnimateModal(_own, show);
             if (!show) return;
-            _ownCoat = SaveData.HasOwnCat ? SaveData.OwnCoat : Random.Range(0, Cast.All.Length);
+            _look = SaveData.HasOwnCat ? OwnLook.Saved.Full() : new OwnLook { coat = Random.Range(0, Cast.All.Length), hat = -1, neck = -1 }.Full();
+            _ownFace.texture = SaveData.HasOwnCat ? OwnLook.Face() : TexGen.CatFace(_look.coat);
             _ownInput.text = SaveData.HasOwnCat ? SaveData.OwnName : OwnNames[Random.Range(0, OwnNames.Length)];
-            PickOwnCoat(_ownCoat, false);
+            OwnTab(0);
+            StartCoroutine(DrawOwn());
         }
 
         void BuildOwnCat()
         {
-            var card = Modal("OwnCat", "Your Cat", Palette.Hex("#FF8FB1"), 1290, out _own);
+            var card = Modal("OwnCat", "Your Cat", Palette.Hex("#FF8FB1"), 1330, out _own);
             // its face, big
             var ring = UiKit.Image(card, "Ring", UiKit.Line, UiKit.Circle);
             ring.type = Image.Type.Simple;
@@ -112,37 +113,19 @@ namespace Pawtchwork
                 StartCoroutine(Pop(field, 0.35f, 0.85f));
             });
 
-            // its look: the fifteen coats
-            var lookLabel = UiKit.Title(card, "LookLabel", "Pick a look", 46);
-            UiKit.Place(lookLabel.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0, -588), new Vector2(700, 64));
-            var grid = UiKit.Rect("Looks", card);
-            UiKit.Place(grid, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -632), new Vector2(720, 430));
-            _ownRings.Clear();
-            for (int c = 0; c < Cast.All.Length; c++)
+            // its look, a part at a time: coat, eyes, hat, collar
+            string[] tabs = { "Coat", "Eyes", "Hat", "Collar" };
+            _ownTabs.Clear();
+            for (int t = 0; t < tabs.Length; t++)
             {
-                int coat = c;
-                var cell = UiKit.Rect("Coat" + c, grid);
-                int col = c % 5, row = c / 5;
-                UiKit.Place(cell, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2((col - 2) * 142f, -row * 142f), new Vector2(128, 128));
-                var r = UiKit.Image(cell, "Ring", UiKit.Line, UiKit.Circle, true);
-                r.type = Image.Type.Simple;
-                UiKit.Stretch(r.rectTransform);
-                var bg = UiKit.Image(r.transform, "Bg", Palette.Hex("#FFE3C7"), UiKit.Circle);
-                bg.type = Image.Type.Simple;
-                UiKit.Stretch(bg.rectTransform, 5, 5, 5, 5);
-                var f2 = new GameObject("Face", typeof(RectTransform));
-                f2.layer = 5;
-                f2.transform.SetParent(r.transform, false);
-                var fi = f2.AddComponent<RawImage>();
-                UiKit.Stretch(fi.rectTransform, 5, 5, 5, 5);
-                fi.texture = TexGen.CatFace(c);
-                fi.raycastTarget = false;
-                var b = cell.gameObject.AddComponent<Button>();
-                b.transition = Selectable.Transition.None;
-                b.targetGraphic = r;
-                b.onClick.AddListener(() => PickOwnCoat(coat, true));
-                _ownRings.Add(r);
+                int tab = t;
+                var tb = UiKit.Button(card, "Tab" + t, tabs[t], Palette.UiButton, new Vector2(172, 84), 38);
+                UiKit.Place(RT(tb), new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2((t - 1.5f) * 184f, -604), new Vector2(172, 84));
+                tb.onClick.AddListener(() => OwnTab(tab));
+                _ownTabs.Add(tb);
             }
+            _ownGrid = UiKit.Rect("Looks", card);
+            UiKit.Place(_ownGrid, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -672), new Vector2(720, 430));
 
             var later = UiKit.Button(card, "Later", "Later", Palette.UiButton, new Vector2(320, 112), 46);
             UiKit.Place(RT(later), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-180, 46), new Vector2(320, 112));
@@ -217,7 +200,7 @@ namespace Pawtchwork
             _ownCardFace.gameObject.SetActive(has);
             _ownCardPaw.SetActive(!has);
             _ownCardHat.SetActive(bd);
-            if (has) _ownCardFace.texture = TexGen.CatFace(SaveData.OwnCoat);
+            if (has) _ownCardFace.texture = OwnLook.Face();
             _ownCardName.text = has ? SaveData.OwnName : "?";
             _ownCardLine.text = !has ? "Make your own cat" : (bd ? "Happy birthday!" : "your very own cat");
             _ownCardStats.SetActive(has);
@@ -225,20 +208,113 @@ namespace Pawtchwork
             _ownCardBday.text = bd ? "Today!" : Days.OwnBirthdayText();
         }
 
-        void PickOwnCoat(int coat, bool tapped)
+        readonly System.Collections.Generic.List<Button> _ownTabs = new System.Collections.Generic.List<Button>();
+        RectTransform _ownGrid;
+        OwnLook _look;
+        int _ownTab, _ownDraw;
+        Texture2D _ownDrawn;            // the portrait of the look on the card
+        string _ownDrawnKey;
+
+        // one part of the look: a grid of round choices
+        void OwnTab(int tab)
         {
-            _ownCoat = coat;
-            _ownFace.texture = TexGen.CatFace(coat);
+            _ownTab = tab;
+            for (int i = 0; i < _ownTabs.Count; i++)
+            {
+                var col = i == tab ? Palette.Hex("#FF8FB1") : Palette.Hex("#D9BFA5");
+                _ownTabs[i].transform.Find("Top/Face").GetComponent<Image>().color = col;
+                _ownTabs[i].transform.Find("Lip").GetComponent<Image>().color = UiKit.Shade(col, -0.28f);
+            }
+            for (int i = _ownGrid.childCount - 1; i >= 0; i--) Destroy(_ownGrid.GetChild(i).gameObject);
+            _ownRings.Clear();
+            int n = tab == 0 ? Cast.All.Length : tab == 1 ? OwnLook.Eyes.Length : tab == 2 ? OwnLook.Hats : OwnLook.Necks;
+            for (int c = 0; c < n; c++)
+            {
+                int pick = c;
+                var cell = UiKit.Rect("Look" + c, _ownGrid);
+                int col = c % 5, row = c / 5;
+                UiKit.Place(cell, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2((col - 2) * 142f, -row * 142f), new Vector2(128, 128));
+                var r = UiKit.Image(cell, "Ring", UiKit.Line, UiKit.Circle, true);
+                r.type = Image.Type.Simple;
+                UiKit.Stretch(r.rectTransform);
+                var bg = UiKit.Image(r.transform, "Bg", Palette.Hex("#FFE3C7"), UiKit.Circle);
+                bg.type = Image.Type.Simple;
+                UiKit.Stretch(bg.rectTransform, 5, 5, 5, 5);
+                if (tab == 1)
+                {
+                    // an eye: the colour, a pupil and a glint
+                    var eye = UiKit.Image(r.transform, "Eye", OwnLook.Eyes[c].a > 0f ? OwnLook.Eyes[c] : Palette.Coats[_look.coat].eye, UiKit.Circle);
+                    eye.type = Image.Type.Simple;
+                    UiKit.Stretch(eye.rectTransform, 16, 16, 16, 16);
+                    var pupil = UiKit.Image(r.transform, "Pupil", UiKit.Line, UiKit.Circle);
+                    pupil.type = Image.Type.Simple;
+                    UiKit.Stretch(pupil.rectTransform, 40, 36, 40, 36);
+                    var glint = UiKit.Image(r.transform, "Glint", Color.white, UiKit.Circle);
+                    glint.type = Image.Type.Simple;
+                    UiKit.Place(glint.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-14, 16), new Vector2(20, 20));
+                }
+                else if (tab > 1 && c == 0)
+                {
+                    var none = UiKit.Image(r.transform, "None", Palette.WithAlpha(UiKit.Line, 0.45f), UiKit.Icon("close"));
+                    UiKit.Place(none.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(56, 56));
+                }
+                else
+                {
+                    var f2 = new GameObject("Face", typeof(RectTransform));
+                    f2.layer = 5;
+                    f2.transform.SetParent(r.transform, false);
+                    var fi = f2.AddComponent<RawImage>();
+                    int pad = tab == 0 ? 5 : 14;
+                    UiKit.Stretch(fi.rectTransform, pad, pad, pad, pad);
+                    fi.texture = tab == 0 ? TexGen.CatFace(c) : Art.Tex("Own/" + (tab == 2 ? "hat_" : "neck_") + c);
+                    fi.raycastTarget = false;
+                }
+                var b = cell.gameObject.AddComponent<Button>();
+                b.transition = Selectable.Transition.None;
+                b.targetGraphic = r;
+                b.onClick.AddListener(() => PickOwn(pick, true));
+                _ownRings.Add(r);
+            }
+            MarkOwn();
+        }
+
+        void MarkOwn()
+        {
+            int now = _ownTab == 0 ? _look.coat : _ownTab == 1 ? _look.eyes : _ownTab == 2 ? _look.hat : _look.neck;
             for (int i = 0; i < _ownRings.Count; i++)
             {
-                bool on = i == coat;
+                bool on = i == now;
                 _ownRings[i].color = on ? Palette.Hex("#FF7AA2") : UiKit.Line;
                 _ownRings[i].rectTransform.localScale = Vector3.one * (on ? 1.08f : 1f);
             }
+        }
+
+        void PickOwn(int pick, bool tapped)
+        {
+            if (_ownTab == 0) _look.coat = pick;
+            else if (_ownTab == 1) _look.eyes = pick;
+            else if (_ownTab == 2) _look.hat = pick;
+            else _look.neck = pick;
+            MarkOwn();
+            StartCoroutine(DrawOwn());
             if (!tapped) return;
-            GameAudio.I?.Trill(1f + ((coat * 37 + 11) % 9 - 4) * 0.028f);
+            GameAudio.I?.Trill(1f + ((pick * 37 + 11) % 9 - 4) * 0.028f);
             Haptics.Light();
             StartCoroutine(Pop(_ownFace.rectTransform.parent as RectTransform, 0.4f, 0.8f));
+        }
+
+        // the big face shows the cat with everything on, taken from its real 3D head
+        IEnumerator DrawOwn()
+        {
+            int turn = ++_ownDraw;
+            var l = _look;
+            yield return new WaitForSecondsRealtime(0.08f);         // a few quick taps make one picture
+            if (turn != _ownDraw) yield break;
+            Texture2D pic = null;
+            yield return Portrait.Make(l.Def("You"), 256, t => pic = t);
+            if (turn != _ownDraw || pic == null) yield break;
+            _ownDrawn = pic; _ownDrawnKey = l.Key;
+            _ownFace.texture = pic;
         }
 
         void SaveOwnCat()
@@ -246,7 +322,8 @@ namespace Pawtchwork
             string name = (_ownInput.text ?? "").Trim();
             if (name.Length == 0) name = OwnNames[Random.Range(0, OwnNames.Length)];
             bool first = !SaveData.HasOwnCat;
-            SaveData.OwnCoat = _ownCoat;
+            _look.Save();
+            if (_ownDrawnKey == _look.Key) OwnLook.Keep(_look, _ownDrawn);
             SaveData.OwnName = name;
             if (first || SaveData.OwnBorn.Length != 8) SaveData.OwnBorn = Days.Today.ToString("yyyyMMdd");
             SaveData.OwnAsked = true;

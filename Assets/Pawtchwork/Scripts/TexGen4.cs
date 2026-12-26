@@ -11,11 +11,13 @@ namespace Pawtchwork
         // all: Resources/Cut/face_N.png, baked by Tools/Faces); the drawing below is only the fallback. It is a
         // simplified drawing of the same face the 3D head wears: eye size and spacing, where the pupils rest, lids and
         // brows, mouth, teeth, tongue, ears and cheeks.
+        public static Texture2D FaceOf(CatDef d) => d.own ? OwnLook.Face() : CatFace(d.coat);
+
         public static Texture2D CatFace(int coatIndex)
         {
             coatIndex = ((coatIndex % Palette.Coats.Length) + Palette.Coats.Length) % Palette.Coats.Length;
             if (_faces.TryGetValue(coatIndex, out var cached) && cached != null) return cached;
-            var painted = Resources.Load<Texture2D>("Cut/face_" + coatIndex);
+            var painted = Art.Tex("Cut/face_" + coatIndex);
             if (painted != null) { _faces[coatIndex] = painted; return painted; }
             const int S = 128;
             var coat = Palette.Coats[coatIndex];

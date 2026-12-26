@@ -228,6 +228,7 @@ namespace Pawtchwork
 
             int stencil = 1 + (index % 200);
             _mat = Look.NewCatMaterial(_coat, _who, def.coat * 13 + index * 7 + def.shape.Length, stencil);
+            if (def.own && def.look.eyes > 0) _mat.SetColor("_EyeColor", OwnLook.Eyes[def.look.eyes]);
             _outline = Look.NewOutlineMaterial(stencil);
             _outline.SetVector("_EarPivot", _mat.GetVector("_EarPivot"));
             _shells = Look.FurShells;
@@ -304,18 +305,18 @@ namespace Pawtchwork
                 _furry.Add(_limbs[i].GetComponent<MeshRenderer>());
             }
 
-            var hat = HatFor(def.coat);
+            var hat = def.own ? (Hat)def.look.hat : HatFor(def.coat);
             if (hat != Hat.None) MeshChild("Hat", _head, CatFactory.HatMesh(hat), true);
-            var acc = AccessoryFor(def.coat);
+            var acc = def.own ? def.look.NeckKind : AccessoryFor(def.coat);
             if (acc != Accessory.None)
             {
-                _acc = MeshChild("Accessory", _squash, CatFactory.AccessoryMesh(acc, def.coat % 4), true);   // a character always wears the same colour
+                _acc = MeshChild("Accessory", _squash, CatFactory.AccessoryMesh(acc, def.own ? def.look.NeckColour : def.coat % 4), true);   // a character always wears the same colour
                 _acc.localPosition = _parts.chestPos;
                 _acc.localRotation = _accBase = _parts.chestRot;
                 _acc.localScale = Vector3.one * _parts.accScale;
             }
 
-            if (def.coat == Cast.ScarfCoat) BuildScarf();
+            if (def.own ? def.look.Scarf : def.coat == Cast.ScarfCoat) BuildScarf();
             if (def.HasToy) BuildToy();
             else if (_parts.widePlush) BuildWidePlush();
             // a cat holding a plush does not wear its little fish charm: next to the plush it looks like a second toy
@@ -1277,13 +1278,13 @@ namespace Pawtchwork
                 var go = b.root.gameObject;
                 if ((w.type == WishType.Friend || w.type == WishType.Avoid) && w.other >= 0 && w.other < all.Length)
                 {
-                    int oc = all[w.other].Def.coat;
+                    int oc = all[w.other].Def.coat; bool mine = all[w.other].Def.own;
                     var face = NewChild("Face", b.root);
                     var fm = new MeshBuilder();
                     fm.FlatQuad(new Vector3(-0.2f, -0.19f, -0.06f), new Vector2(0.36f, 0.36f), Color.white, new Vector4(0, 0, 1, 1), Vector3.back);
                     face.gameObject.AddComponent<MeshFilter>().sharedMesh = fm.ToMesh("Face");
                     var fr = face.gameObject.AddComponent<MeshRenderer>();
-                    fr.sharedMaterial = Look.Sprite("face" + (oc % Palette.Coats.Length), TexGen.CatFace(oc), false, 3210, true);
+                    fr.sharedMaterial = Look.Sprite(mine ? "faceOwn" + all[w.other].Def.look.Key : "face" + (oc % Palette.Coats.Length), TexGen.FaceOf(all[w.other].Def), false, 3210, true);
                     fr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 }
                 go.AddComponent<MeshFilter>().sharedMesh = mb.ToMesh("Bubble");
@@ -1489,6 +1490,8 @@ namespace Pawtchwork
             _flash = 0.25f;
         }
 
+        public Transform HeadT => _head;
+        public Transform NeckT => _scarfWrap != null ? _scarfWrap : _acc;
         public Vector3 HeadWorld => _head != null ? _head.position : transform.position;
 
         // ------------------------------------------------------------------ update

@@ -58,7 +58,7 @@ namespace Pawtchwork
                 var fgo = new GameObject("Face", typeof(RectTransform));
                 fgo.transform.SetParent(ring.transform, false);
                 var face = fgo.AddComponent<RawImage>();
-                face.texture = TexGen.CatFace(cats[i].Def.coat);
+                face.texture = TexGen.FaceOf(cats[i].Def);
                 face.raycastTarget = false;
                 UiKit.Stretch(face.rectTransform, 2, 2, 2, 2);
                 var badge = UiKit.Image(root, "Badge", Green, UiKit.Circle);

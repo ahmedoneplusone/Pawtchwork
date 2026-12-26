@@ -161,7 +161,7 @@ namespace Pawtchwork
             {
                 _bdayOn = c;
                 if (_bday != null) { Destroy(_bday.gameObject); _bday = null; _bdayText = null; }
-                if (c >= 0) BuildBirthday(own ? SaveData.OwnCoat : c);
+                if (own || c >= 0) BuildBirthday(own ? -1 : c);
             }
             if (_bday == null) return;
             _bdayText.text = Loc.F("It's {0}'s birthday today!", own ? SaveData.OwnName : Cast.All[c].name);
@@ -191,7 +191,7 @@ namespace Pawtchwork
             pgo.transform.SetParent(ring.transform, false);
             var pic = pgo.AddComponent<RawImage>();
             UiKit.Stretch(pic.rectTransform, 11, 11, 11, 11);
-            pic.texture = TexGen.CatFace(c);
+            pic.texture = c < 0 ? OwnLook.Face() : TexGen.CatFace(c);
             pic.raycastTarget = false;
             var hat = UiKit.Image(ring.transform, "Hat", Color.white, UiKit.Icon("partyhat"));
             UiKit.Place(hat.rectTransform, new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(-14f, -4f), new Vector2(66f, 66f));

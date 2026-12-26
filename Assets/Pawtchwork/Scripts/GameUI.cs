@@ -544,8 +544,7 @@ namespace Pawtchwork
             ClaimSlot(_tipCard);
             _tipText.text = text;
             FitSlot(_tipCard, _tipText, text, SlotAvatar + SlotPadR, SlotPadY * 2f);
-            int coat = GameController.I != null && GameController.I.Cats.Count > 0 ? GameController.I.Cats[0].Def.coat : 0;
-            var face = TexGen.CatFace(coat);
+            var face = GameController.I != null && GameController.I.Cats.Count > 0 ? TexGen.FaceOf(GameController.I.Cats[0].Def) : TexGen.CatFace(0);
             _tipAvatar.sprite = Sprite.Create(face, new UnityEngine.Rect(0, 0, face.width, face.height), new Vector2(0.5f, 0.5f), 100f);
             _tipCard.gameObject.SetActive(true);
             _tipCo = StartCoroutine(TipRoutine());

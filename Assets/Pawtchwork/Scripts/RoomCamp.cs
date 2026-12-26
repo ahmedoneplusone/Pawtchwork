@@ -93,25 +93,7 @@ namespace Pawtchwork
         // the campfire as camera-facing storybook flames (a top-down camera only ever sees the top of a 3D flame)
         void FireCamp(Vector3 pos, float scale, float glowSize)
         {
-            var gc = GameController.I;
-            _camRot = Quaternion.Euler(gc != null ? gc.CameraPitch : 80f, 0f, 0f);
-            _flameBoards.Clear(); _flameBoardScale.Clear();
-            var mat = Look.Sprite("flameSprite", TexGen.FlameSprite, false, 3070);
-            Vector3[] offs = { new Vector3(0f, 0f, 0f), new Vector3(-0.17f, 0f, 0.05f), new Vector3(0.18f, 0f, -0.02f) };
-            float[] sizes = { 1f, 0.62f, 0.68f };
-            for (int i = 0; i < offs.Length; i++)
-            {
-                var mb = new MeshBuilder();
-                float w = 0.62f * sizes[i] * scale, h = 1.0f * sizes[i] * scale;
-                int a = mb.Vert(new Vector3(-w * 0.5f, 0f, 0f), Vector3.back, Color.white, new Vector2(0f, 0f));
-                int b = mb.Vert(new Vector3(w * 0.5f, 0f, 0f), Vector3.back, Color.white, new Vector2(1f, 0f));
-                int c = mb.Vert(new Vector3(w * 0.5f, h, 0f), Vector3.back, Color.white, new Vector2(1f, 1f));
-                int d = mb.Vert(new Vector3(-w * 0.5f, h, 0f), Vector3.back, Color.white, new Vector2(0f, 1f));
-                mb.Tri(a, d, c); mb.Tri(a, c, b);
-                var go = PropFactory.Spawn("Flame" + i, mb.ToMesh("FlameBoard"), mat, transform, pos + offs[i] + Vector3.up * 0.05f, 0f, false);
-                go.transform.rotation = _camRot;
-                _flameBoards.Add(go.transform); _flameBoardScale.Add(go.transform.localScale);
-            }
+            Flames(pos, scale);     // RoomPlaces.cs
             Glow(pos, glowSize, Palette.Hex("#FFB25A"), 0.55f, true);
             Glow(pos, glowSize * 0.42f, Palette.Hex("#FFD27A"), 0.6f, true);
             _firePos = pos; _hasFire = true;

@@ -567,6 +567,8 @@ namespace Pawtchwork
                     case Place.Picnic: a.birds = 2; a.wind = true; a.bees = s.time != DayTime.Night; break;
                     case Place.Campfire: a.fire = 2; a.crickets = true; a.owl = true; break;
                     case Place.Cabin: a.fire = 1; a.wind = true; break;
+                    case Place.Cafe: a.indoor = true; break;
+                    case Place.Balcony: a.wind = true; a.chimes = true; break;
                     case Place.Tatami: a.water = true; a.wind = true; a.chimes = true; break;
                 }
                 if (s.place != Place.Beach && s.place != Place.Campfire && s.place != Place.Cabin)

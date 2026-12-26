@@ -65,6 +65,8 @@ namespace Pawtchwork
                 case Place.Tatami: return TexGen.RugKind.Futon;
                 case Place.Cabin: return TexGen.RugKind.Knit;
                 case Place.Campfire: return TexGen.RugKind.Plaid;
+                case Place.Cafe: return TexGen.RugKind.Cafe;
+                case Place.Balcony: return TexGen.RugKind.Snow;
                 default: return TexGen.RugKind.Chevron;
             }
         }

@@ -54,6 +54,19 @@ namespace Pawtchwork
                                 + 0.35f * (Stripe(u / 46f + 0.6f, 0.3f) + Stripe(v / 46f + 0.6f, 0.3f)) * 0.5f;
                             break;
                         }
+                        case Place.Cafe:      // tiles
+                        {
+                            bool on = (Mathf.FloorToInt(u / 27f) + Mathf.FloorToInt(v / 27f)) % 2 == 0;
+                            a = on ? 0.85f : 0f;
+                            break;
+                        }
+                        case Place.Balcony:   // snowfall: dots of two sizes
+                        {
+                            float dx = Mathf.Repeat(u + (Mathf.FloorToInt(v / 26f) % 2) * 17f, 34f) - 17f, dy = Mathf.Repeat(v, 26f) - 13f;
+                            float big = Mathf.FloorToInt(v / 26f) % 2 == 0 ? 6.5f : 4f;
+                            a = Mathf.Clamp01(big - Mathf.Sqrt(dx * dx + dy * dy));
+                            break;
+                        }
                         default:              // the den: chevron zigzags
                         {
                             float zz = v + Mathf.Abs(Mathf.Repeat(u, 40f) - 20f) * 0.9f;

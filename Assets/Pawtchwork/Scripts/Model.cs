@@ -37,10 +37,12 @@ namespace Pawtchwork
         public CatDef Kit(int nameIndex) { kitten = true; name = LevelData.KittenName(nameIndex); return this; }
         // the player's own cat (GameUI13.cs) taking a cat's place on the title quilt: its coat and name, the same piece
         public bool own;
+        public OwnLook look;                    // only for your own cat: its eyes, hat and collar (OwnLook.cs)
         public CatDef AsOwn(int ownCoat, string ownName)
         {
             var c = (CatDef)MemberwiseClone();
-            c.own = true; c.coat = ownCoat; c.name = ownName;
+            c.own = true; c.name = ownName;
+            c.look = OwnLook.Saved.Full(); c.coat = c.look.coat;
             return c;
         }
         // a cat pile (chapter 13): a small cat that naps on another cat's back, never on the quilt itself

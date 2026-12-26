@@ -1,0 +1,7 @@
+firpot 2.1400
+mittens 1.1800
+planter 2.0600
+sled 2.6000
+snowpile_a 1.8400
+snowpile_b 1.9800
+snowman 1.9200

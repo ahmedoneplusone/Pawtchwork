@@ -137,7 +137,7 @@ namespace Pawtchwork
                 fgo.transform.SetParent(ring.transform, false);
                 var face = fgo.AddComponent<RawImage>();
                 UiKit.Stretch(face.rectTransform, 6, 6, 6, 6);
-                face.texture = TexGen.CatFace(coat);
+                face.texture = pick < 0 ? OwnLook.Face() : TexGen.CatFace(coat);
                 face.raycastTarget = false;
                 var name = UiKit.Label(cell, "Name", known ? (pick < 0 ? SaveData.OwnName : Cast.All[coat].name) : "?", 28, UiKit.Line, true);
                 UiKit.Place(name.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(0, -2), new Vector2(160, 38));

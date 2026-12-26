@@ -125,7 +125,7 @@ namespace Pawtchwork
         public static readonly Color Valid = Hex("#6CB8FF");
         public static readonly Color Invalid = Hex("#FF6464");
 
-        public enum FloorKind { Planks, Sand, Grass, Tatami, LightPlanks, DarkPlanks, Forest, Honey }
+        public enum FloorKind { Planks, Sand, Grass, Tatami, LightPlanks, DarkPlanks, Forest, Honey, Tiles, Deck }
 
         public struct Mood
         {
@@ -197,8 +197,8 @@ namespace Pawtchwork
                         // place has no window to keep the moon out, so the light itself is dimmer than indoors)
                         m.key = Hex("#A9BCF5"); m.intensity = 0.95f;
                         m.sky = Hex("#4A5C98"); m.equator = Hex("#5C5E80"); m.ground = Hex("#2A2A40");
-                        m.floorTint = Hex("#A3A6C2");
-                        m.floorShade = 0.32f; m.boardShade = 0.66f; m.beamStrength = 0.35f; m.exposure = 0.03f;
+                        m.floorTint = Hex("#BCBEDA");
+                        m.floorShade = 0.44f; m.boardShade = 0.74f; m.beamStrength = 0.35f; m.exposure = 0.03f;
                         break;
                     }
                     m.sky = Color.Lerp(m.sky, Hex("#9CD6F5"), 0.6f); m.equator = Color.Lerp(m.equator, Hex("#F6C88C"), 0.5f);
@@ -212,8 +212,8 @@ namespace Pawtchwork
                         // the garden at night: soft moonlight, blue-green grass, cool shade
                         m.key = Hex("#A9BCF5"); m.intensity = 0.95f;
                         m.sky = Hex("#4A5C98"); m.equator = Hex("#56607E"); m.ground = Color.Lerp(m.ground, Hex("#1E3220"), 0.5f);
-                        m.floorTint = Hex("#8C9AB4");
-                        m.floorShade = 0.3f; m.boardShade = 0.66f; m.beamStrength = 0.35f; m.exposure = 0.03f;
+                        m.floorTint = Hex("#C4CDEC");
+                        m.floorShade = 0.5f; m.boardShade = 0.78f; m.beamStrength = 0.35f; m.exposure = 0.03f;
                         break;
                     }
                     m.sky = Color.Lerp(m.sky, Hex("#BFE3FF"), 0.5f); m.ground = Color.Lerp(m.ground, Hex("#4E7A2E"), 0.5f);
@@ -234,7 +234,7 @@ namespace Pawtchwork
                     m.sky = Hex("#41548C"); m.equator = Hex("#5A586E"); m.ground = Hex("#1C2230");
                     m.shadowTint = Hex("#33405E"); m.temperature = 2f;
                     m.beam = Hex("#FFC27A"); m.beamStrength = 0.4f;
-                    m.floorShade = 0.2f; m.boardShade = 0.66f; m.exposure = 0.12f;
+                    m.floorShade = 0.32f; m.boardShade = 0.74f; m.exposure = 0.14f;
                     break;
                 case Place.Cabin:
                     m.floor = FloorKind.DarkPlanks; m.bg = Hex("#5E321E");
@@ -249,11 +249,28 @@ namespace Pawtchwork
                     m.sky = Hex("#6A4C8E"); m.equator = Hex("#8C4E48"); m.ground = Hex("#2E1C26");
                     m.shadowTint = Hex("#5B3352"); m.temperature = 6f;
                     m.beam = Hex("#FFD09A"); m.beamStrength = 0.4f;
-                    m.floorShade = 0.2f; m.boardShade = 0.58f; m.exposure = 0.08f;
+                    m.floorShade = 0.3f; m.boardShade = 0.68f; m.exposure = 0.1f;
                     break;
                 case Place.Tatami:
                     m.floor = FloorKind.Tatami; m.bg = Hex("#C8B676");
                     m.floorShade += 0.05f;
+                    break;
+                case Place.Cafe:
+                    // warm tiles, soft light through the shop window
+                    m.floor = FloorKind.Tiles; m.bg = Hex("#D9B99C");
+                    if (!m.night) { m.floorShade = 0.6f; m.boardShade = 0.88f; }
+                    break;
+                case Place.Balcony:
+                    m.floor = FloorKind.Deck; m.bg = Hex("#A9B4C8");
+                    if (m.night)
+                    {
+                        m.key = Hex("#B9C8FF"); m.intensity = 1.0f;
+                        m.sky = Hex("#566AA8"); m.equator = Hex("#6C6C92"); m.ground = Hex("#2A3050");
+                        m.floorTint = Hex("#A9B4DC"); m.floorShade = 0.42f; m.boardShade = 0.7f; m.beamStrength = 0.35f; m.exposure = 0.05f;
+                        break;
+                    }
+                    m.sky = Color.Lerp(m.sky, Hex("#CFE6FF"), 0.55f); m.ground = Color.Lerp(m.ground, Hex("#8C9AB8"), 0.5f);
+                    m.shadowTint = Hex("#7F8FC4"); m.floorShade = 0.8f; m.boardShade = 0.9f; m.beamStrength = 0.45f;
                     break;
                 case Place.Bedroom:
                     // pale oak boards (the Blender look), lit through one big window
@@ -291,7 +308,7 @@ namespace Pawtchwork
             new Coat { label = "Calico", baseC = Hex("#FFFBF6"), belly = Hex("#FFFFFF"), mark = Hex("#EE8A35"), mark2 = Hex("#2F2A30"), pattern = Pattern.Calico, nose = Hex("#E86C6C"), eye = Hex("#F5B83D") },
             new Coat { label = "Smoky", baseC = Hex("#5E5960"), belly = Hex("#76717A"), mark = Hex("#4C474F"), mark2 = Hex("#4C474F"), pattern = Pattern.Solid, nose = Hex("#8C7B86"), eye = Hex("#FF8A26"), darkFur = true },
             new Coat { label = "Silver Tabby", baseC = Hex("#D8D3CB"), belly = Hex("#F4F1EC"), mark = Hex("#8A847D"), mark2 = Hex("#8A847D"), pattern = Pattern.Tabby, nose = Hex("#E7909C"), stripes = 3.6f, eye = Hex("#7BC96B") },
-            new Coat { label = "Tuxedo", baseC = Hex("#2A2730"), belly = Hex("#FFFFFF"), mark = Hex("#2A2730"), mark2 = Hex("#2A2730"), pattern = Pattern.Tuxedo, nose = Hex("#E57E8C"), eye = Hex("#C9E34A"), darkFur = true },
+            new Coat { label = "Tuxedo", baseC = Hex("#2A2730"), belly = Hex("#FFFFFF"), mark = Hex("#2A2730"), mark2 = Hex("#2A2730"), pattern = Pattern.Tuxedo, nose = Hex("#E57E8C"), eye = Hex("#3CCFC4"), darkFur = true },
             new Coat { label = "Siamese", baseC = Hex("#F2E7D8"), belly = Hex("#FBF6EE"), mark = Hex("#5A4033"), mark2 = Hex("#5A4033"), pattern = Pattern.Points, nose = Hex("#6B4A3E"), eye = Hex("#4FB0F2"), sclera = true },
             new Coat { label = "Blue", baseC = Hex("#7F8DA6"), belly = Hex("#9EABC0"), mark = Hex("#6E7B93"), mark2 = Hex("#6E7B93"), pattern = Pattern.Solid, nose = Hex("#B98A9A"), eye = Hex("#7FD35B") },
             new Coat { label = "Brown Tabby", baseC = Hex("#A3714B"), belly = Hex("#EDD4B2"), mark = Hex("#5C3A25"), mark2 = Hex("#5C3A25"), pattern = Pattern.Tabby, nose = Hex("#D97A7E"), stripes = 3.0f, eye = Hex("#F2C434") },

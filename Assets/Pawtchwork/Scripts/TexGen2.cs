@@ -22,6 +22,8 @@ namespace Pawtchwork
                 case RugKind.Futon: return 0.26f;
                 case RugKind.Knit: return 0.22f;
                 case RugKind.Blanket: return 0.1f;
+                case RugKind.Cafe: return 0.3f;
+                case RugKind.Snow: return 0.24f;
                 default: return 0.38f;
             }
         }
@@ -160,6 +162,50 @@ namespace Pawtchwork
                     float edge = Mathf.Min(fr, 1f - fr);
                     c = Color.Lerp(c, line, Mathf.Clamp01(0.5f - (edge - lw * 0.5f) * R / 4f / pix) * 0.9f);
                     return c;
+                }
+                case RugKind.Cafe:       // the cafe: soft teal waffle weave, cream paws, a caramel border
+                {
+                    Color teal = H("#4FA79B"), light = H("#63BBAE"), cream = H("#FFF1DA"), caramel = H("#D98B4F");
+                    if (inside < 0.27f)
+                    {
+                        Color b0 = caramel;
+                        b0 = Color.Lerp(b0, cream, Mathf.Clamp01(0.5f - (Mathf.Abs(inside - 0.225f) - 0.022f) / pix));
+                        bool hz = (hd - Mathf.Abs(wz)) < (hw - Mathf.Abs(wx));
+                        float s0 = Mathf.Clamp01(0.5f - (Mathf.Abs(inside - 0.1f) - 0.014f) / pix);
+                        if (Mathf.Repeat((hz ? wx : wz) * 6f, 1f) > 0.6f) s0 = 0f;
+                        return Color.Lerp(b0, cream, s0) * (0.97f + 0.03f * Mathf.Sin(x * 1.7f) * Mathf.Sin(y * 1.7f));
+                    }
+                    const float W = 0.21f;
+                    float gx = Mathf.Abs(Mathf.Repeat(wx / W, 1f) - 0.5f) * 2f, gz = Mathf.Abs(Mathf.Repeat(wz / W, 1f) - 0.5f) * 2f;
+                    Color cc = Color.Lerp(teal, light, Mathf.SmoothStep(0.35f, 0.95f, Mathf.Max(gx, gz)));
+                    float ux = Mathf.Repeat(wx + (Mathf.Repeat(Mathf.Floor(wz + 50f), 2f) * 0.5f), 1f) - 0.5f, uz = Mathf.Repeat(wz, 1f) - 0.5f;
+                    float pd = PawSdf(ux / 0.2f, uz / 0.2f) * 0.2f;
+                    return Color.Lerp(cc, cream, Mathf.Clamp01(0.5f - pd / pix) * 0.85f);
+                }
+                case RugKind.Snow:       // the balcony: a berry-red blanket with cream snowflakes and a knitted border
+                {
+                    Color red = H("#C4485A"), deep = H("#A83A4E"), cream = H("#FFF4E6");
+                    float sx = Mathf.Repeat(wx / 0.1f, 1f), sy = Mathf.Repeat(wz / 0.09f, 1f);
+                    float vl = Mathf.Abs(Mathf.Abs(sx - 0.5f) * 2f - sy);
+                    float kn = 0.88f + 0.12f * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(1f - vl * 1.5f));
+                    Color b1 = red;
+                    if (inside < 0.3f)
+                    {
+                        b1 = cream;
+                        bool hz = (hd - Mathf.Abs(wz)) < (hw - Mathf.Abs(wx));
+                        float al = Mathf.Repeat((hz ? wx : wz) * 3.2f, 1f), tri = 0.09f + Mathf.Abs(al - 0.5f) * 0.24f;
+                        b1 = Color.Lerp(b1, deep, Mathf.Clamp01(0.5f + (inside - tri - 0.04f) / pix));
+                        return b1 * kn;
+                    }
+                    float fx = Mathf.Repeat(wx + (Mathf.Repeat(Mathf.Floor(wz / 0.9f + 50f), 2f) * 0.5f), 1f) - 0.5f, fz = Mathf.Repeat(wz / 0.9f, 1f) * 0.9f - 0.45f;
+                    float rr = Mathf.Sqrt(fx * fx + fz * fz), ang = Mathf.Atan2(fz, fx), seg = Mathf.PI / 3f;
+                    float aa = Mathf.Abs(Mathf.Repeat(ang + seg * 0.5f, seg) - seg * 0.5f);
+                    float arm = rr * Mathf.Sin(aa), along = rr * Mathf.Cos(aa);
+                    float flake = Mathf.Max(arm - 0.014f, along - 0.24f);
+                    float twig = Mathf.Abs(arm - (along - 0.12f) * 0.75f) - 0.011f; if (along < 0.12f || along > 0.2f) twig = 1f;
+                    flake = Mathf.Min(flake, twig);
+                    b1 = Color.Lerp(b1, cream, Mathf.Clamp01(0.5f - flake / pix) * 0.92f);
+                    return b1 * kn;
                 }
                 case RugKind.Knit:
                 {

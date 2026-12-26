@@ -8,7 +8,7 @@ namespace Pawtchwork
     // seen) can also travel as one small text blob for cloud saves (CloudSave.cs): ExportProgress / MergeProgress.
     public static class SaveData
     {
-        const string Prefix = "paw.";
+        public const string Prefix = "paw.";
 
         // progress changed on this device (a level or daily finished, a help note seen, progress reset)
         public static event System.Action Changed;

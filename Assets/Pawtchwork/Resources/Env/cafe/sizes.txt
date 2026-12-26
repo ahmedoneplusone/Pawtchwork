@@ -1,0 +1,8 @@
+cafetable 2.3800
+stool_a 1.3600
+stool_b 1.3600
+latte 1.0000
+croissant 1.0800
+cakestand 1.4600
+cattree 1.9000
+beansack 1.2600

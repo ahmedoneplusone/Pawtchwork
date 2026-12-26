@@ -237,16 +237,25 @@ namespace Pawtchwork
             int v2 = cellVert[c2.x + c2.y * cx + c2.z * cx * cy];
             int v3 = cellVert[c3.x + c3.y * cx + c3.z * cx * cy];
             if (v0 < 0 || v1 < 0 || v2 < 0 || v3 < 0) return;
-            Vector3 n = Vector3.Cross(verts[v1] - verts[v0], verts[v2] - verts[v0]);
-            if (Vector3.Dot(n, outward) >= 0f)
+            // the corners go round +x and +z the right way, and -y: so the winding is known without looking at the
+            // corners (a folded square used to be judged by one of its triangles, which left a pinhole in the mesh)
+            bool flip = (outward.x + outward.z - outward.y) < 0f;
+            if (flip) { int t = v1; v1 = v3; v3 = t; }
+            Vector3 p0 = verts[v0], p1 = verts[v1], p2 = verts[v2], p3 = verts[v3];
+            // cut the square along the diagonal that folds it least
+            Vector3 a0 = Vector3.Cross(p1 - p0, p2 - p0), a1 = Vector3.Cross(p2 - p0, p3 - p0);
+            Vector3 b0 = Vector3.Cross(p2 - p1, p3 - p1), b1 = Vector3.Cross(p3 - p1, p0 - p1);
+            Vector3 n = Vector3.Cross(p2 - p0, p3 - p1);
+            float qa = Mathf.Min(Vector3.Dot(a0, n), Vector3.Dot(a1, n)), qb = Mathf.Min(Vector3.Dot(b0, n), Vector3.Dot(b1, n));
+            if (qa >= qb)
             {
                 tris.Add(v0); tris.Add(v1); tris.Add(v2);
                 tris.Add(v0); tris.Add(v2); tris.Add(v3);
             }
             else
             {
-                tris.Add(v0); tris.Add(v2); tris.Add(v1);
-                tris.Add(v0); tris.Add(v3); tris.Add(v2);
+                tris.Add(v1); tris.Add(v2); tris.Add(v3);
+                tris.Add(v1); tris.Add(v3); tris.Add(v0);
             }
         }
     }

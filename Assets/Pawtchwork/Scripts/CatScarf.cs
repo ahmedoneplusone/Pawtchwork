@@ -23,7 +23,7 @@ namespace Pawtchwork
         static readonly Color ScarfA = Palette.Hex("#2FA39D"), ScarfB = Palette.Hex("#F4C44F");
         static Mesh _wrapMesh;
 
-        static Mesh ScarfWrapMesh()
+        public static Mesh ScarfWrapMesh()
         {
             if (_wrapMesh != null) return _wrapMesh;
             var mb = new MeshBuilder();

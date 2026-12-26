@@ -41,7 +41,7 @@ namespace Pawtchwork
             foreach (Transform c in transform) Destroy(c.gameObject);
             _mood = mood; _set = set; _key = key;
             _rug = quilt.RugRect;
-            _water = null; _hasFire = false; _seaUp = false;
+            _water = null; _hasFire = false; _seaUp = false; _snowing = false;
             foreach (var g in _gulls) if (g != null) Destroy(g.gameObject);
             _gulls.Clear(); _gullPath.Clear();
             _shaftSpots.Clear(); _shaftWidth.Clear();
@@ -76,6 +76,8 @@ namespace Pawtchwork
                 case Place.Tatami: BuildTatami(L, R, T, B, midZ); break;
                 case Place.Cabin: BuildCabin(L, R, T, B, midZ); break;
                 case Place.Campfire: BuildCampfire2(L, R, T, B, midZ, tray); break;
+                case Place.Cafe: BuildCafe(L, R, T, B, midZ); break;
+                case Place.Balcony: BuildBalcony(L, R, T, B, midZ); break;
                 default: BuildDen(L, R, T, B, midZ); break;
             }
 
@@ -111,6 +113,8 @@ namespace Pawtchwork
                 case Palette.FloorKind.Tatami: bl = BlenderFloor("tatami", 4f, 0.06f, 0.04f, 0.45f, 0.6f); break;
                 case Palette.FloorKind.Sand: bl = BlenderFloor("sand", 6f, 0f, 0.03f, 0.5f, 0.6f); break;
                 case Palette.FloorKind.Grass: bl = BlenderFloor("grass", 6f, 0f, 0.03f, 0.5f, 0.6f); break;
+                case Palette.FloorKind.Tiles: bl = BlenderFloor("cafe", 6f, 0.16f, 0.04f, 0.42f, 0.6f); break;
+                case Palette.FloorKind.Deck: bl = BlenderFloor("deck", 7f, 0.04f, 0.04f, 0.45f, 0.6f); break;
                 case Palette.FloorKind.Forest: bl = BlenderFloor("forest", 6f, 0f, 0.03f, 0.5f, 0.6f); break;
             }
             if (bl != null) return bl;
@@ -130,7 +134,7 @@ namespace Pawtchwork
 
         static Material BlenderFloor(string name, float units, float spec, float rim, float a, float b)
         {
-            var tex = Resources.Load<Texture2D>("Floors/" + name);
+            var tex = Art.Tex("Floors/" + name);
             return tex == null ? null : Look.Lit("bfloor_" + name, tex, spec, rim, a, b, new Vector2(1f / units, 1f / units));
         }
 
@@ -215,14 +219,14 @@ namespace Pawtchwork
         void Lamp(Mesh body, Vector3 pos, float yaw, float scale, Vector3 glowOffset, float glowSize)
         {
             Prop("Lamp", body, pos, yaw, scale);
-            Prop("LampShine", body, pos, yaw, scale * 1.002f, Emissive("lampShade", Palette.Lamp, 1.8f), false);
+            Prop("LampShine", body, pos, yaw, scale * 1.002f, Emissive("lampShade", Color.Lerp(Palette.Lamp, Palette.Hex("#FFB868"), 0.5f), 0.42f), false);
             Glow(pos + glowOffset, glowSize, Palette.Lamp, 0.42f, false);
+            Glow(pos + glowOffset, glowSize * 0.4f, Palette.Hex("#FFE3B0"), 0.4f, false);
         }
 
         void Fire(Vector3 pos, float scale, float glowSize)
         {
-            var f = Prop("Flames", DecorFactory.Flames(), pos, 0f, scale, Emissive("flame", Palette.Hex("#FF9A3A"), 2.2f), false);
-            _flames.Add(f.transform); _flameScale.Add(f.transform.localScale);
+            Flames(pos, scale);     // RoomPlaces.cs
             Glow(pos, glowSize, Palette.Hex("#FFB25A"), 0.5f, true);
             Glow(pos, glowSize * 0.45f, Palette.Hex("#FFD27A"), 0.55f, true);
             _firePos = pos; _hasFire = true;
@@ -487,6 +491,8 @@ namespace Pawtchwork
                     if (!LightStamps.Apply(m, N, world, "canopy_b", tb, 1f, 0f, morning, LightStamps.Mode.Multiply, shade)) Dapple(m, N, world, tb, 2.6f, 32);
                     break;
                 }
+                case Place.Balcony:
+                    break;      // open sky
                 case Place.Campfire:
                     CampLight(m, N, world);
                     break;
@@ -760,6 +766,7 @@ namespace Pawtchwork
         void Update()
         {
             float t = Time.time;
+            UpdateSnow(Time.deltaTime);
             if (_set.place == Place.Beach && !_set.Night) UpdateGulls(Time.deltaTime);
             if (_hasFire)
             {

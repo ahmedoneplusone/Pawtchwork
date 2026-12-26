@@ -268,6 +268,35 @@ public sealed class PlayCheck : MonoBehaviour
                     for (int c = 0; c < 15; c++) for (int k = 0; k < (c * 7) % 40; k++) SaveData.AddPet(c);
                     break;
                 case "keep": _keepBoard = p[1] == "1"; break;
+                case "faces":       // the album portraits, into /tmp/shots/face_N.png
+                    for (int c = 0; c < 15; c++)
+                    {
+                        Texture2D pic = null;
+                        yield return Portrait.Make(new CatDef { name = Cast.All[c].name, coat = c, shape = "L3" }, 512, t => pic = t);
+                        if (pic != null) File.WriteAllBytes(Dir + "/face_" + c + ".png", pic.EncodeToPNG()); else Say("no portrait " + c);
+                    }
+                    break;
+                case "gear":        // pictures of the hats and collars for the own-cat page
+                {
+                    var plain = Look.VertexLit;
+                    for (int h = 1; h < OwnLook.Hats; h++)
+                    {
+                        Texture2D pic = null;
+                        yield return Portrait.Thing(CatFactory.HatMesh((Hat)h), plain, 256, t => pic = t);
+                        File.WriteAllBytes(Dir + "/hat_" + h + ".png", pic.EncodeToPNG());
+                    }
+                    for (int k = 1; k < OwnLook.NeckScarf; k++)
+                    {
+                        Texture2D pic = null;
+                        var l = new OwnLook { neck = k };
+                        yield return Portrait.Thing(CatFactory.AccessoryMesh(l.NeckKind, l.NeckColour), plain, 256, t => pic = t);
+                        File.WriteAllBytes(Dir + "/neck_" + k + ".png", pic.EncodeToPNG());
+                    }
+                    Texture2D sc = null;
+                    yield return Portrait.Thing(CatView.ScarfWrapMesh(), plain, 256, t => sc = t);
+                    File.WriteAllBytes(Dir + "/neck_" + OwnLook.NeckScarf + ".png", sc.EncodeToPNG());
+                    break;
+                }
                 case "own": SaveData.OwnCoat = int.Parse(p[1]); SaveData.OwnName = "Luna"; SaveData.OwnBorn = "20261101"; SaveData.OwnAsked = true; break;
                 case "pick": { var c = G.Cats[int.Parse(p[1])]; _hand = G.Cam.WorldToScreenPoint(c.Position); Call(G, "BeginDrag", c, _hand); yield return W(0.4f); if (p.Length > 2) c.SetRotation(int.Parse(p[2])); break; }
                 case "carry":

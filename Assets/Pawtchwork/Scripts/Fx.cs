@@ -126,6 +126,13 @@ namespace Pawtchwork
             }
         }
 
+        // one snowflake, drifting down for a few seconds
+        public void Snowflake(Vector3 pos, float size)
+        {
+            var c = new Color(1f, 1f, 1f, 0.9f);
+            Emit(pos, new Vector3(Random.Range(-0.35f, 0.15f), -0.55f, Random.Range(-0.75f, -0.3f)), Random.Range(5f, 7.5f), size, size, c, Palette.WithAlpha(c, 0f), TexGen.Icon.Dot, false, 0f, 0f, Random.Range(-1f, 1f), 0.6f);
+        }
+
         public void Mote(Vector3 pos, Color c)
         {
             Emit(pos, new Vector3(Random.Range(-0.04f, 0.06f), Random.Range(0.02f, 0.08f), Random.Range(-0.04f, 0.04f)), Random.Range(3f, 6f),

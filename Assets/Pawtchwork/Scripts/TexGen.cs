@@ -637,7 +637,7 @@ namespace Pawtchwork
             }
         }
 
-        public enum RugKind { Chevron, Towel, Mat, Night, Patchwork, Gingham, Futon, Knit, Plaid, Blanket }
+        public enum RugKind { Chevron, Towel, Mat, Night, Patchwork, Gingham, Futon, Knit, Plaid, Blanket, Cafe, Snow }
 
         static float RoundRectSdf(float x, float z, float hw, float hd, float r)
         {
@@ -706,6 +706,8 @@ namespace Pawtchwork
                         case RugKind.Futon:
                         case RugKind.Knit:
                         case RugKind.Plaid:
+                        case RugKind.Cafe:
+                        case RugKind.Snow:
                             c = PaintFabric(kind, wx, wz, hw, hd, inside, pix, x, y);
                             break;
                         case RugKind.Blanket:

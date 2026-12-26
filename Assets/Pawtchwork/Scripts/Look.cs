@@ -247,12 +247,38 @@ namespace Pawtchwork
             _wb.temperature.Override(10f);
         }
 
+        // soft even daylight for the portraits (Portrait.cs), and back to the room's own light
+        static Palette.Mood _moodNow; static Light _keyNow; static bool _hasMood;
+        public static void PortraitLight(bool on)
+        {
+            if (on)
+            {
+                Apply(Palette.ChapterMood(1), _keyNow);
+                Shader.SetGlobalTexture("_PawLightMask", Texture2D.whiteTexture);
+                if (_keyNow != null)
+                {
+                    _keyNow.transform.rotation = Quaternion.LookRotation(new Vector3(0.12f, -1f, 0.32f));
+                    _keyNow.intensity *= 0.94f;
+                    Vector3 toLight = -_keyNow.transform.forward;
+                    Shader.SetGlobalVector("_PawLightDir", new Vector4(toLight.x, toLight.y, toLight.z, 0f));
+                }
+                return;
+            }
+            if (_hasMood) Apply(_moodNow, _keyNow);
+        }
+
         // the light goes down for a finished level (0: as the place has it)
         static float _exposure;
         public static float DimNow { get; private set; }
         public static void Dim(float k) { DimNow = k; if (_ca != null) _ca.postExposure.Override(_exposure - k); }
 
         public static void ApplyMood(Palette.Mood m, Light key)
+        {
+            _moodNow = m; _keyNow = key; _hasMood = true;
+            Apply(m, key);
+        }
+
+        static void Apply(Palette.Mood m, Light key)
         {
             if (key != null)
             {

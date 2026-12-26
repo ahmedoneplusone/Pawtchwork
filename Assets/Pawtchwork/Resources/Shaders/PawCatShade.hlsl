@@ -108,9 +108,11 @@ half3 BodyCoat(float3 p, float spine, float spineN, float belly, float lateral)
     }
     if (_BodyA.w > 0.5)
     {
-        // a pale tummy runs down even the longest cat, with a zigzag edge
-        float zig = (abs(frac(spine * 6.0) - 0.5) - 0.25) * 0.05;
-        float strip = max(abs(lateral) - 0.092 - zig, max(0.34 - spine, (spineN - 0.95) * 2.0));
+        // a broad pale tummy runs down even the longest cat: round at both ends, its edge soft with tufts
+        float whole = spine / max(spineN, 0.02);
+        float from = 0.49, to = max(whole * 0.96 - 0.16, 0.5);
+        float past = max(max(from - spine, spine - to), 0.0);
+        float strip = length(float2(lateral, past)) - 0.148 - 0.011 * sin(spine * 15.0) - 0.006 * sin(spine * 41.0 + 1.0);
         float on = PawFill(strip);
         c = lerp(c, _CoatBelly.rgb, on);
         if (_BodyA.z > 1.5 && _BodyA.z < 2.5)

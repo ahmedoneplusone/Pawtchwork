@@ -46,7 +46,7 @@ namespace Pawtchwork
         {
             Vector3 F = _headBase * Vector3.forward, R = _headBase * Vector3.right;
             _scarfK = _parts.single ? 0.82f : 1f;
-            _scarfLen = _parts.single ? 0.5f : 1f;
+            _scarfLen = _parts.single ? 0.4f : 0.6f;
             _scarfWrap = MeshChild("ScarfWrap", _squash, ScarfWrapMesh(), true);
             _scarfWrap.localPosition = _parts.chestPos + F * 0.04f;
             _scarfWrap.localRotation = _parts.chestRot;
@@ -150,6 +150,26 @@ namespace Pawtchwork
                         if (i == 1) P[i] -= fix;
                         else { P[i] -= fix * 0.5f; P[i - 1] += fix * 0.5f; }
                     }
+                // never longer than it was knitted, however fast she is swept along
+                for (int i = 1; i < ScarfN; i++)
+                {
+                    Vector3 d = P[i] - P[i - 1];
+                    if (d.sqrMagnitude <= seg * seg * 1.1f) continue;
+                    Vector3 to = P[i - 1] + d.normalized * seg;
+                    Q[i] += to - P[i];
+                    P[i] = to;
+                }
+                // and never far from where it hangs, so the ends can't fold up on themselves or cross a neighbour
+                for (int i = 1; i < ScarfN; i++)
+                {
+                    Vector3 rest = ScarfRestWorld(e, i);
+                    Vector3 off = P[i] - rest;
+                    float room = seg * i * (Held ? 0.7f : 0.22f);
+                    if (off.sqrMagnitude <= room * room) continue;
+                    Vector3 to = rest + off.normalized * room;
+                    Q[i] += to - P[i];
+                    P[i] = to;
+                }
                 // the knitted ribbon along the points, in the cat's own space
                 for (int i = 0; i < ScarfN; i++)
                 {

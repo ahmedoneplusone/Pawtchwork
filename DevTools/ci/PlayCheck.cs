@@ -444,7 +444,7 @@ public sealed class PlayCheck : MonoBehaviour
             {
                 G.PeekCat(0); yield return W(0.6f);
                 Check(G.Level.id + " wish"); yield return Shot("1" + k + "_wish_" + G.Level.id);
-                U.Toast("No Helping Paws left. Tap a tidied spot or a fold tab to take one back."); yield return W(0.5f);
+                U.Toast("No Helping Hands left. Tap a tidied spot or a fold tab to take one back."); yield return W(0.5f);
                 Check(G.Level.id + " toast"); yield return Shot("1" + k + "_toast_" + G.Level.id);
             }
             k++;

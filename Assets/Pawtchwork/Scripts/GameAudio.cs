@@ -167,7 +167,7 @@ namespace Pawtchwork
             _ambience.volume = Mathf.MoveTowards(_ambience.volume, _ambLevel * MusicGain * Mathf.Lerp(0.6f, 1f, _duck) * Mathf.Lerp(0.5f, 1f, _voiceDuck), dt * 0.6f);
 
             // held cat: a soft purr that swells in while you carry it
-            _holdPurr.volume = Mathf.MoveTowards(_holdPurr.volume, _holdTarget * SfxGain, dt * (_holdTarget > 0f ? 0.4f : 1.4f));
+            _holdPurr.volume = Mathf.MoveTowards(_holdPurr.volume, _holdTarget * SfxGain, dt * (_holdTarget > 0.5f ? 2f : _holdTarget > 0f ? 0.4f : 1.4f));
             if (_holdPurr.isPlaying && _holdPurr.volume <= 0.001f && _holdTarget <= 0f) _holdPurr.Stop();
 
             // happy purr after wishes come true, fades out on its own
@@ -177,7 +177,7 @@ namespace Pawtchwork
 
             // napping cats snore softly, one at a time
             var gc = GameController.I;
-            if (gc == null || gc.HeldCat == null) _holdTarget = 0f;
+            if (gc == null || (gc.HeldCat == null && gc.PetCat == null)) _holdTarget = 0f;      // carried or petted
             if (gc != null && gc.Cats.Count > 0 && (gc.Current == GameController.State.Playing || gc.Current == GameController.State.Title || gc.Current == GameController.State.Won))
             {
                 _snoreTimer -= dt;
@@ -317,20 +317,22 @@ namespace Pawtchwork
                 _lastVocal = Time.unscaledTime;
                 Play(_trill.NextFor(id, 4), 0.48f, 0f, Cute(voice) * Random.Range(0.98f, 1.05f), 0.12f);
             }
-            else if (r < 0.6f) PurrBurst(voice, 1.2f, 0.32f, 0.1f);
+            else if (r < 0.6f) PurrBurst(voice, id, 1.2f, 0.32f, 0.1f);
         }
 
         // every cat has a purr of its own: always the same recording, a touch deeper or lighter (its voice tells cats
         // apart, see CatView.Voice), so you know who is purring
-        AudioClip PurrOf(float voice) => _purr.Pick(Mathf.RoundToInt(voice * 1000f) * 7 / 3);
+        // (recordings 4 and 8 are almost only bass, which a phone's speaker can't play: no cat has those)
+        static readonly int[] PurrClips = { 0, 1, 2, 4, 5, 6, 8 };
+        AudioClip PurrOf(int id) => _purr.Pick(PurrClips[Mathf.Abs(id) % PurrClips.Length]);
         static float PurrPitch(float voice) => Mathf.Clamp(1f + (voice - 1f) * 1.3f, 0.82f, 1.2f);
 
         // a short contented purr (a placed cat being turned, a cat settling in)
-        public void PurrBurst(float voice, float duration = 0.8f, float vol = 0.3f, float delay = 0f)
+        public void PurrBurst(float voice, int id, float duration = 0.8f, float vol = 0.3f, float delay = 0f)
         {
             if (_purr.Empty) return;
             _lastVocal = Time.unscaledTime;
-            PlaySlice(PurrOf(voice), vol, PurrPitch(voice), duration, 0f, delay);
+            PlaySlice(PurrOf(id), vol, PurrPitch(voice), duration, 0f, delay);
         }
 
         public void Deny() => Play(_deny.Next(), 0.6f, 0.03f);
@@ -368,13 +370,12 @@ namespace Pawtchwork
         // cats arriving on a new quilt: a sleepy purr from the gang
         public void Greet()
         {
-            PurrBurst(Random.Range(0.92f, 1.1f), 1.6f, 0.34f, 0.1f);
+            PurrBurst(Random.Range(0.92f, 1.1f), Random.Range(0, 7), 1.6f, 0.34f, 0.1f);
         }
 
-        public void Purr() => Purr(1f);
-        public void Purr(float voice)
+        public void Purr(float voice, int id = 0)
         {
-            var c = PurrOf(voice);
+            var c = PurrOf(id);
             if (c == null || SfxGain <= 0f) return;
             if (!_happyPurr.isPlaying || _happyPurr.volume < 0.05f)
             {
@@ -390,14 +391,14 @@ namespace Pawtchwork
         }
 
         // the purr of a cat in the hand (carried: soft; petted: louder)
-        public void HoldPurr(bool on, float voice = 1f, float vol = 0.24f)
+        public void HoldPurr(bool on, float voice = 1f, int id = 0, float vol = 0.24f)
         {
             if (on)
             {
                 if (_purr.Empty) return;
                 if (!_holdPurr.isPlaying)
                 {
-                    var c = PurrOf(voice);
+                    var c = PurrOf(id);
                     _holdPurr.clip = c;
                     _holdPurr.time = Random.Range(0f, c.length * 0.8f);
                     _holdPurr.volume = 0f;

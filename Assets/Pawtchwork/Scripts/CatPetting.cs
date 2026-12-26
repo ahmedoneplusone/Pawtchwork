@@ -38,7 +38,7 @@ namespace Pawtchwork
                 if (_act != Act.Dizzy) StopAct();
                 _sqVel += new Vector3(1.2f, -2f, 1.2f);          // a little squish under the hand
                 _awakeT = Mathf.Max(_awakeT, 1.5f);             // a sleeper half wakes for it
-                GameAudio.I?.HoldPurr(true, Voice, 0.5f);
+                GameAudio.I?.HoldPurr(true, Voice, VoiceId, 0.95f);
             }
             else
             {

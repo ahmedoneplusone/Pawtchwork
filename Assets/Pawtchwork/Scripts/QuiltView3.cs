@@ -3,8 +3,8 @@ using UnityEngine;
 
 namespace Pawtchwork
 {
-    // Where a carried cat will land: its squares are filled in green and drawn round with one clear line that shows
-    // through the cat, with a small tick; red with small crosses when it does not fit (told by shape, not only colour).
+    // Where a carried cat will land: its squares are filled in green and drawn round with one clear line, all of it
+    // lying on the mat behind the cats; red with small crosses when it does not fit (told by shape, not only colour).
     // A cat that lands presses a soft dent into the mat, which slowly springs back.
     public sealed partial class QuiltView
     {
@@ -35,7 +35,7 @@ namespace Pawtchwork
             if (_footFillMat == null)
             {
                 _footFillMat = Look.Sprite("footFill", Texture2D.whiteTexture, false, 3012);
-                _footLineMat = Look.Sprite("footLine", Texture2D.whiteTexture, false, 3190, true);
+                _footLineMat = Look.Sprite("footLine", Texture2D.whiteTexture, false, 3013);
             }
             if (_footFill == null)
             {

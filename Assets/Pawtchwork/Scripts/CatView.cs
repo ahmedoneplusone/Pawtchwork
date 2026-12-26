@@ -1448,7 +1448,7 @@ namespace Pawtchwork
                 _outlineHold = 0.45f;
                 _grabLocal = _parts.center;
             }
-            GameAudio.I?.HoldPurr(held, Voice);
+            GameAudio.I?.HoldPurr(held, Voice, VoiceId);
         }
 
         // every cat has its own voice: a stable pitch from its coat, and little cats sound higher

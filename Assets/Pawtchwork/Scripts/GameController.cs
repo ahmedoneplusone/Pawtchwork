@@ -28,6 +28,7 @@ namespace Pawtchwork
         public Camera Cam => _cam;
         public Bounds MatBounds => _quilt.QuiltBounds;
         public CatView HeldCat => _held;
+        public CatView PetCat => _petCat;
 
         // tunables (visible so they can be tweaked live)
         public float TrayScale = 1f;      // the waiting cats on the floor are as big as on the quilt
@@ -948,7 +949,7 @@ namespace Pawtchwork
             {
                 cv.SetRotation(nr);
                 GameAudio.I?.Rotate();
-                if (Random.value < 0.2f) GameAudio.I?.PurrBurst(cv.Voice);
+                if (Random.value < 0.2f) GameAudio.I?.PurrBurst(cv.Voice, cv.VoiceId);
                 Haptics.Light();
                 LayoutTray(false);
                 PushUndo(before);
@@ -977,7 +978,7 @@ namespace Pawtchwork
                 UpdatePillowFlags(cv);
                 cv.MoveTo(_quilt.Cell(a), 1f, false);
                 GameAudio.I?.Rotate();
-                if (Random.value < 0.2f) GameAudio.I?.PurrBurst(cv.Voice);
+                if (Random.value < 0.2f) GameAudio.I?.PurrBurst(cv.Voice, cv.VoiceId);
                 Haptics.Light();
                 Evaluate(true);
                 PushUndo(before);
@@ -1129,7 +1130,7 @@ namespace Pawtchwork
                 {
                     Fx.I?.Hearts(cv.HeadWorld + Vector3.up * 0.3f, 3);
                     if (wishes.Length > 0) { GameAudio.I?.Wish(cv.Voice); Haptics.Light(); }
-                    GameAudio.I?.Purr(cv.Voice);
+                    GameAudio.I?.Purr(cv.Voice, cv.VoiceId);
                 }
                 allHappy &= cv.Placed && cv.AllMet;
             }

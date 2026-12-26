@@ -271,6 +271,7 @@ public sealed class PlayCheck : MonoBehaviour
                 case "chapter":     // chapter n near: the map's picture of chapter n, from the level on the screen
                     File.WriteAllBytes(Dir + "/ch_" + p[1] + ".png", G.Snap(2f, 1200, 600, float.Parse(p[2], System.Globalization.CultureInfo.InvariantCulture)).EncodeToPNG());
                     break;
+                case "pet": yield return Pet(int.Parse(p[1])); break;
                 case "walls":       // walls from to: the previews of the Wallpapers page (size 800 1350 first)
                     for (int k = int.Parse(p[1]); k <= int.Parse(p[2]); k++)
                     {
@@ -384,6 +385,20 @@ public sealed class PlayCheck : MonoBehaviour
         Say("DONE errors " + _errors + " overlaps " + _overlaps);
         Application.Quit(0);
     }
+    // a held cat has to purr for as long as it is petted, and stop when let go
+    IEnumerator Pet(int cat)
+    {
+        var src = (AudioSource)typeof(GameAudio).GetField("_holdPurr", Any).GetValue(GameAudio.I);
+        var cv = G.Cats[cat];
+        Call(G, "StartPetting", cv, (Vector2)G.Cam.WorldToScreenPoint(cv.HeadWorld));
+        yield return W(1.5f); float mid = src.volume;
+        yield return W(2f); float late = src.volume;
+        string clip = src.clip != null ? src.clip.name : "none";
+        Call(G, "StopPetting"); yield return W(1.5f);
+        Say("purr " + cv.Def.name + " " + clip + " volume " + mid.ToString("0.00") + " " + late.ToString("0.00") + " after " + src.volume.ToString("0.00"));
+        if (mid < 0.5f || late < 0.5f || src.volume > 0.05f) { _errors++; Say("ERROR the purr of a petted cat"); }
+    }
+
     static Vector2 _hand;
     static int CountPlaced() { int n = 0; if (G.Cats != null) foreach (var c in G.Cats) if (c.Placed) n++; return n; }
 
@@ -511,6 +526,8 @@ public sealed class PlayCheck : MonoBehaviour
             if (all % 10 == 0) Say("levels so far " + won + " of " + all + ", last " + id);
         }
         Say("levels won " + won + " of " + all);
+
+        yield return Level(12); yield return W(2f); yield return Pet(0);
 
         // long and right-to-left languages
         foreach (var lang in new[] { "de", "fr", "es", "ru", "tr", "ar", "hi", "ja" })

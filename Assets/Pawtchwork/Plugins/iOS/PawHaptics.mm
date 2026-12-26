@@ -20,7 +20,8 @@ extern "C" void _PawHaptic(int style)
                 // kept for the whole run (fired many times a second while petting)
                 static UIImpactFeedbackGenerator *soft = nil;
                 if (soft == nil) soft = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleSoft];
-                [soft impactOccurredWithIntensity:0.5];
+                [soft impactOccurredWithIntensity:0.75];
+                [soft prepare];         // the engine stays awake for the next beat
                 return;
             }
             style = 0;

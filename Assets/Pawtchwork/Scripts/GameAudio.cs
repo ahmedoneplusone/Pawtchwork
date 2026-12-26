@@ -315,17 +315,22 @@ namespace Pawtchwork
             if (r < 0.28f && !_trill.Empty && Time.unscaledTime - _lastVocal > 1.2f)
             {
                 _lastVocal = Time.unscaledTime;
-                Play(_trill.NextFor(id), 0.48f, 0f, Cute(voice) * Random.Range(0.98f, 1.05f), 0.12f);
+                Play(_trill.NextFor(id, 4), 0.48f, 0f, Cute(voice) * Random.Range(0.98f, 1.05f), 0.12f);
             }
             else if (r < 0.6f) PurrBurst(voice, 1.2f, 0.32f, 0.1f);
         }
+
+        // every cat has a purr of its own: always the same recording, a touch deeper or lighter (its voice tells cats
+        // apart, see CatView.Voice), so you know who is purring
+        AudioClip PurrOf(float voice) => _purr.Pick(Mathf.RoundToInt(voice * 1000f) * 7 / 3);
+        static float PurrPitch(float voice) => Mathf.Clamp(1f + (voice - 1f) * 1.3f, 0.82f, 1.2f);
 
         // a short contented purr (a placed cat being turned, a cat settling in)
         public void PurrBurst(float voice, float duration = 0.8f, float vol = 0.3f, float delay = 0f)
         {
             if (_purr.Empty) return;
             _lastVocal = Time.unscaledTime;
-            PlaySlice(_purr.Next(), vol, Mathf.Clamp(voice, 0.85f, 1.15f), duration, 0f, delay);
+            PlaySlice(PurrOf(voice), vol, PurrPitch(voice), duration, 0f, delay);
         }
 
         public void Deny() => Play(_deny.Next(), 0.6f, 0.03f);
@@ -357,7 +362,7 @@ namespace Pawtchwork
         {
             if (_trill.Empty) return;
             Spoke();
-            Play(_trill.NextFor(id), 0.75f, 0f, Cute(voice) * Random.Range(0.98f, 1.06f));
+            Play(_trill.NextFor(id, 4), 0.75f, 0f, Cute(voice) * Random.Range(0.98f, 1.06f));
         }
 
         // cats arriving on a new quilt: a sleepy purr from the gang
@@ -369,12 +374,12 @@ namespace Pawtchwork
         public void Purr() => Purr(1f);
         public void Purr(float voice)
         {
-            var c = _purr.Next();
+            var c = PurrOf(voice);
             if (c == null || SfxGain <= 0f) return;
             if (!_happyPurr.isPlaying || _happyPurr.volume < 0.05f)
             {
                 _happyPurr.clip = c;
-                _happyPurr.pitch = Mathf.Clamp(voice, 0.85f, 1.15f);
+                _happyPurr.pitch = PurrPitch(voice);
                 _happyPurr.time = Random.Range(0f, c.length * 0.8f);
                 _happyPurr.volume = 0f;
                 _happyPurr.Play();
@@ -392,13 +397,13 @@ namespace Pawtchwork
                 if (_purr.Empty) return;
                 if (!_holdPurr.isPlaying)
                 {
-                    var c = _purr.Next();
+                    var c = PurrOf(voice);
                     _holdPurr.clip = c;
                     _holdPurr.time = Random.Range(0f, c.length * 0.8f);
                     _holdPurr.volume = 0f;
                     _holdPurr.Play();
                 }
-                _holdPurr.pitch = Mathf.Clamp(voice, 0.85f, 1.15f);
+                _holdPurr.pitch = PurrPitch(voice);
                 _holdTarget = vol;
             }
             else _holdTarget = 0f;
@@ -412,7 +417,7 @@ namespace Pawtchwork
         // a cat's wish comes true: a happy trill from that cat, and a sparkle (no singing)
         public void Wish(float voice)
         {
-            if (!_trill.Empty) { Spoke(); Play(_trill.Next(), 0.62f, 0f, Cute(voice) * Random.Range(0.98f, 1.06f)); }
+            if (!_trill.Empty) { Spoke(); Play(_trill.NextFor(Mathf.RoundToInt(voice * 1000f), 4), 0.62f, 0f, Cute(voice) * Random.Range(0.98f, 1.06f)); }
             Play(_sparkle.Next(), 0.24f, 0.05f, 1.2f, 0.12f);
         }
         // a button press: a little kalimba note on a soft cushion "pomf" (the notes share one happy chord)

@@ -55,6 +55,7 @@ Cat Café
 Snowy Balcony
 Your cat
 Share
+Finish levels to find gifts. Pet your cats and they will write you letters.
 #es
 No quedan Manos amigas. Toca un sitio ordenado o una pestaña para recuperar una.
 Manos amigas: {0}
@@ -112,6 +113,7 @@ Café de gatos
 Balcón nevado
 Tu gato
 Compartir
+Termina niveles para encontrar regalos. Acaricia a tus gatos y te escribirán cartas.
 #pt
 Acabaram as Mãozinhas. Toque em um lugar arrumado ou em uma aba para recuperar uma.
 Mãozinhas: {0}
@@ -169,6 +171,7 @@ Café dos gatos
 Varanda com neve
 Seu gato
 Compartilhar
+Termine níveis para achar presentes. Faça carinho nos gatos e eles escreverão cartas para você.
 #fr
 Plus de Coups de main. Touchez un endroit rangé ou un rabat pour en récupérer un.
 Coups de main : {0}
@@ -226,6 +229,7 @@ Café des chats
 Balcon enneigé
 Votre chat
 Partager
+Termine des niveaux pour trouver des cadeaux. Caresse tes chats et ils t’écriront des lettres.
 #de
 Keine Helfenden Hände mehr. Tippe auf eine aufgeräumte Stelle oder eine Klappe, um eine zurückzuholen.
 Helfende Hände: {0}
@@ -283,6 +287,7 @@ Katzencafé
 Verschneiter Balkon
 Deine Katze
 Teilen
+Schließe Level ab, um Geschenke zu finden. Streichle deine Katzen, dann schreiben sie dir Briefe.
 #it
 Mani d'aiuto finite. Tocca un punto riordinato o un lembo per riprenderne una.
 Mani d'aiuto: {0}
@@ -340,6 +345,7 @@ Caffè dei gatti
 Balcone innevato
 Il tuo gatto
 Condividi
+Completa i livelli per trovare regali. Accarezza i gatti e ti scriveranno delle lettere.
 #id
 Tangan Bantuan habis. Ketuk tempat yang sudah dirapikan atau lipatan untuk mengambilnya kembali.
 Tangan Bantuan: {0}
@@ -397,6 +403,7 @@ Kafe Kucing
 Balkon Bersalju
 Kucingmu
 Bagikan
+Selesaikan level untuk menemukan hadiah. Elus kucingmu dan mereka akan menulis surat untukmu.
 #ms
 Tangan Bantuan sudah habis. Ketik tempat yang dikemas atau lipatan untuk mengambilnya semula.
 Tangan Bantuan: {0}
@@ -454,6 +461,7 @@ Kafe Kucing
 Balkoni Bersalji
 Kucing anda
 Kongsi
+Tamatkan tahap untuk mencari hadiah. Belai kucing anda dan mereka akan menulis surat kepada anda.
 #tr
 Yardım Eli kalmadı. Birini geri almak için toplanmış bir yere ya da bir kıvrıma dokun.
 Yardım Elleri: {0}
@@ -511,6 +519,7 @@ Kedi Kafe
 Karlı Balkon
 Senin kedin
 Paylaş
+Hediye bulmak için bölümleri bitir. Kedilerini sev, sana mektup yazsınlar.
 #pl
 Brak Pomocnych Dłoni. Dotknij posprzątanego miejsca lub zakładki, aby jedną odzyskać.
 Pomocne Dłonie: {0}
@@ -568,6 +577,7 @@ Kocia kawiarnia
 Zaśnieżony balkon
 Twój kot
 Udostępnij
+Kończ poziomy, aby znajdować prezenty. Głaszcz koty, a napiszą do ciebie listy.
 #ru
 Помощники закончились. Нажмите на убранное место или отворот, чтобы вернуть одного.
 Помощники: {0}
@@ -625,6 +635,7 @@ Udostępnij
 Снежный балкон
 Ваш кот
 Поделиться
+Проходи уровни, чтобы находить подарки. Гладь котов, и они напишут тебе письма.
 #vi
 Hết Bàn Tay Giúp Đỡ. Chạm vào chỗ đã dọn hoặc nếp gấp để lấy lại một cái.
 Bàn Tay Giúp Đỡ: {0}
@@ -682,6 +693,7 @@ Quán cà phê mèo
 Ban công tuyết
 Mèo của bạn
 Chia sẻ
+Hoàn thành màn chơi để tìm quà. Vuốt ve mèo và chúng sẽ viết thư cho bạn.
 #zh-Hans
 帮手用完了。点一下已整理的地方或折角可以收回一个。
 帮手：{0}
@@ -739,6 +751,7 @@ Chia sẻ
 雪中阳台
 你的猫
 分享
+完成关卡来寻找礼物。多摸摸猫咪，它们会给你写信。
 #zh-Hant
 幫手用完了。點一下已整理的地方或摺角可以收回一個。
 幫手：{0}
@@ -796,6 +809,7 @@ Chia sẻ
 雪中陽台
 你的貓
 分享
+完成關卡來尋找禮物。多摸摸貓咪，牠們會寫信給你。
 #ja
 おたすけの手がありません。片づけた場所か折り返しをタップすると戻せます。
 おたすけの手：{0}
@@ -853,6 +867,7 @@ Chia sẻ
 雪のバルコニー
 あなたのねこ
 シェア
+レベルをクリアしてプレゼントを見つけよう。ねこをなでると手紙を書いてくれるよ。
 #ko
 도움의 손이 없어요. 정리한 곳이나 접힌 부분을 눌러 되찾으세요.
 도움의 손: {0}
@@ -910,6 +925,7 @@ Chia sẻ
 눈 내리는 발코니
 내 고양이
 공유
+레벨을 완료하면 선물을 찾을 수 있어요. 고양이를 쓰다듬으면 편지를 써 줘요.
 #ar
 لم تبق أيدٍ مساعدة. اضغط على مكان مرتّب أو طيّة لتستعيد واحدة.
 الأيدي المساعدة: {0}
@@ -967,6 +983,7 @@ Chia sẻ
 الشرفة الثلجية
 قطتك
 مشاركة
+أكمل المراحل لتجد الهدايا. داعب قططك وستكتب لك رسائل.
 #ur
 مددگار ہاتھ ختم ہو گئے۔ ایک واپس لینے کے لیے صاف کی ہوئی جگہ یا تہہ کو دبائیں۔
 مددگار ہاتھ: {0}
@@ -1024,6 +1041,7 @@ Chia sẻ
 برفیلی بالکونی
 آپ کی بلی
 شیئر کریں
+تحفے پانے کے لیے لیول مکمل کریں۔ اپنی بلیوں کو سہلائیں، وہ آپ کو خط لکھیں گی۔
 #hi
 मददगार हाथ खत्म हो गए। एक वापस लेने के लिए साफ़ की गई जगह या मोड़ पर टैप करें।
 मददगार हाथ: {0}
@@ -1081,6 +1099,7 @@ Chia sẻ
 बर्फ़ीली बालकनी
 आपकी बिल्ली
 शेयर करें
+तोहफ़े पाने के लिए लेवल पूरे करें। अपनी बिल्लियों को सहलाएँ, वे आपको चिट्ठियाँ लिखेंगी।
 #bn
 সাহায্যের হাত শেষ। একটি ফিরে পেতে গোছানো জায়গায় বা ভাঁজে ট্যাপ করুন।
 সাহায্যের হাত: {0}
@@ -1138,6 +1157,7 @@ Chia sẻ
 তুষারঢাকা বারান্দা
 আপনার বিড়াল
 শেয়ার
+উপহার পেতে লেভেল শেষ করো। বিড়ালদের আদর করো, তারা তোমাকে চিঠি লিখবে।
 #th
 มือช่วยเหลือหมดแล้ว แตะจุดที่เก็บแล้วหรือส่วนที่พับเพื่อเอาคืนหนึ่งอัน
 มือช่วยเหลือ: {0}
@@ -1195,3 +1215,4 @@ Chia sẻ
 ระเบียงหิมะ
 แมวของคุณ
 แชร์
+ผ่านด่านเพื่อหาของขวัญ ลูบแมวของคุณแล้วพวกมันจะเขียนจดหมายถึงคุณ

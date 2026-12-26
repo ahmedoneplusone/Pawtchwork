@@ -21,7 +21,7 @@ namespace Pawtchwork
         {
             _catPage = UiKit.Rect("CatPage", _safe);
             UiKit.Stretch(_catPage);
-            UiKit.Scrim(_catPage, 0.55f).rectTransform.offsetMin = new Vector2(-400, -400);
+            UiKit.Scrim(_catPage, 0.55f);
             var card = UiKit.Card(_catPage, "Card", Palette.UiPaper, out _, true, true);
             UiKit.Place(card, new Vector2(0.5f, 0.48f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(860, 1500));
             var ring = UiKit.Image(card, "Ring", Palette.Hex("#FFE3C7"), UiKit.Circle);

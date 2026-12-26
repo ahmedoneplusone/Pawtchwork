@@ -360,7 +360,9 @@ namespace Pawtchwork
         public static Image Scrim(Transform parent, float alpha = 0.6f)
         {
             var s = Image(parent, "Scrim", Palette.WithAlpha(Palette.Hex("#3A2448"), alpha), null, true);
-            Stretch(s.rectTransform);
+            // past every edge: the pages live inside the safe area, the shade also covers the notch and the home bar
+            s.rectTransform.anchorMin = Vector2.zero; s.rectTransform.anchorMax = Vector2.one;
+            s.rectTransform.offsetMin = new Vector2(-400, -400); s.rectTransform.offsetMax = new Vector2(400, 400);
             return s;
         }
     }

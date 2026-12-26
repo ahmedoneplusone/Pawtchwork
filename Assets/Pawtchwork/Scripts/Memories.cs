@@ -109,12 +109,12 @@ namespace Pawtchwork
             return -1;
         }
 
-        // anything in the box not looked at yet: a gift not shown, a letter not read
+        // anything that came since the box was last opened
         public static bool AnyNew()
         {
             for (int g = 0; g < Gifts.Length; g++) if (Found(g) && !SaveData.GiftSeen(g)) return true;
             var naps = Naps(out _);
-            for (int c = 0; c < Letters.Length; c++) if (LetterOpen(c, naps) && SaveData.Letter(c) < 2) return true;
+            for (int c = 0; c < Letters.Length; c++) if (LetterOpen(c, naps) && !SaveData.LetterNoticed(c)) return true;
             return false;
         }
     }

@@ -189,6 +189,10 @@ namespace Pawtchwork
         // keepsakes (Memories.cs): a gift the Memory Box has shown; a letter told about on a win (1) or read (2)
         public static bool GiftSeen(int g) => GetBool("giftSeen." + g, false);
         public static void MarkGiftSeen(int g) { if (!GiftSeen(g)) SetBool("giftSeen." + g, true); }
+        // the player has opened the Memory Box since this letter came (the red dots outside the box go by this, so they
+        // are gone after one look; the letter keeps its own dot until it is read)
+        public static bool LetterNoticed(int coat) => GetBool("letterNoticed." + coat, false) || Letter(coat) >= 2;
+        public static void MarkLetterNoticed(int coat) { if (!LetterNoticed(coat)) SetBool("letterNoticed." + coat, true); }
         public static int Letter(int coat) => PlayerPrefs.GetInt(Prefix + "letter." + coat, 0);
         public static void SetLetter(int coat, int state)
         {

@@ -64,6 +64,7 @@ namespace Pawtchwork
             "Snowy Balcony",
             "Your cat",
             "Share",
+            "Finish levels to find gifts. Pet your cats and they will write you letters.",
         };
 
         public static void AddTo(Dictionary<string, string> d, string code)
@@ -130,6 +131,7 @@ namespace Pawtchwork
                         "Balcón nevado",
                         "Tu gato",
                         "Compartir",
+                        "Termina niveles para encontrar regalos. Acaricia a tus gatos y te escribirán cartas.",
                     };
                     break;
                 case "pt":
@@ -191,6 +193,7 @@ namespace Pawtchwork
                         "Varanda com neve",
                         "Seu gato",
                         "Compartilhar",
+                        "Termine níveis para achar presentes. Faça carinho nos gatos e eles escreverão cartas para você.",
                     };
                     break;
                 case "fr":
@@ -252,6 +255,7 @@ namespace Pawtchwork
                         "Balcon enneigé",
                         "Votre chat",
                         "Partager",
+                        "Termine des niveaux pour trouver des cadeaux. Caresse tes chats et ils t’écriront des lettres.",
                     };
                     break;
                 case "de":
@@ -313,6 +317,7 @@ namespace Pawtchwork
                         "Verschneiter Balkon",
                         "Deine Katze",
                         "Teilen",
+                        "Schließe Level ab, um Geschenke zu finden. Streichle deine Katzen, dann schreiben sie dir Briefe.",
                     };
                     break;
                 case "it":
@@ -374,6 +379,7 @@ namespace Pawtchwork
                         "Balcone innevato",
                         "Il tuo gatto",
                         "Condividi",
+                        "Completa i livelli per trovare regali. Accarezza i gatti e ti scriveranno delle lettere.",
                     };
                     break;
                 case "id":
@@ -435,6 +441,7 @@ namespace Pawtchwork
                         "Balkon Bersalju",
                         "Kucingmu",
                         "Bagikan",
+                        "Selesaikan level untuk menemukan hadiah. Elus kucingmu dan mereka akan menulis surat untukmu.",
                     };
                     break;
                 case "ms":
@@ -496,6 +503,7 @@ namespace Pawtchwork
                         "Balkoni Bersalji",
                         "Kucing anda",
                         "Kongsi",
+                        "Tamatkan tahap untuk mencari hadiah. Belai kucing anda dan mereka akan menulis surat kepada anda.",
                     };
                     break;
                 case "tr":
@@ -557,6 +565,7 @@ namespace Pawtchwork
                         "Karlı Balkon",
                         "Senin kedin",
                         "Paylaş",
+                        "Hediye bulmak için bölümleri bitir. Kedilerini sev, sana mektup yazsınlar.",
                     };
                     break;
                 case "pl":
@@ -618,6 +627,7 @@ namespace Pawtchwork
                         "Zaśnieżony balkon",
                         "Twój kot",
                         "Udostępnij",
+                        "Kończ poziomy, aby znajdować prezenty. Głaszcz koty, a napiszą do ciebie listy.",
                     };
                     break;
                 case "ru":
@@ -679,6 +689,7 @@ namespace Pawtchwork
                         "Снежный балкон",
                         "Ваш кот",
                         "Поделиться",
+                        "Проходи уровни, чтобы находить подарки. Гладь котов, и они напишут тебе письма.",
                     };
                     break;
                 case "vi":
@@ -740,6 +751,7 @@ namespace Pawtchwork
                         "Ban công tuyết",
                         "Mèo của bạn",
                         "Chia sẻ",
+                        "Hoàn thành màn chơi để tìm quà. Vuốt ve mèo và chúng sẽ viết thư cho bạn.",
                     };
                     break;
                 case "zh-Hans":
@@ -801,6 +813,7 @@ namespace Pawtchwork
                         "雪中阳台",
                         "你的猫",
                         "分享",
+                        "完成关卡来寻找礼物。多摸摸猫咪，它们会给你写信。",
                     };
                     break;
                 case "zh-Hant":
@@ -862,6 +875,7 @@ namespace Pawtchwork
                         "雪中陽台",
                         "你的貓",
                         "分享",
+                        "完成關卡來尋找禮物。多摸摸貓咪，牠們會寫信給你。",
                     };
                     break;
                 case "ja":
@@ -923,6 +937,7 @@ namespace Pawtchwork
                         "雪のバルコニー",
                         "あなたのねこ",
                         "シェア",
+                        "レベルをクリアしてプレゼントを見つけよう。ねこをなでると手紙を書いてくれるよ。",
                     };
                     break;
                 case "ko":
@@ -984,6 +999,7 @@ namespace Pawtchwork
                         "눈 내리는 발코니",
                         "내 고양이",
                         "공유",
+                        "레벨을 완료하면 선물을 찾을 수 있어요. 고양이를 쓰다듬으면 편지를 써 줘요.",
                     };
                     break;
                 case "ar":
@@ -1045,6 +1061,7 @@ namespace Pawtchwork
                         "الشرفة الثلجية",
                         "قطتك",
                         "مشاركة",
+                        "أكمل المراحل لتجد الهدايا. داعب قططك وستكتب لك رسائل.",
                     };
                     break;
                 case "ur":
@@ -1106,6 +1123,7 @@ namespace Pawtchwork
                         "برفیلی بالکونی",
                         "آپ کی بلی",
                         "شیئر کریں",
+                        "تحفے پانے کے لیے لیول مکمل کریں۔ اپنی بلیوں کو سہلائیں، وہ آپ کو خط لکھیں گی۔",
                     };
                     break;
                 case "hi":
@@ -1167,6 +1185,7 @@ namespace Pawtchwork
                         "बर्फ़ीली बालकनी",
                         "आपकी बिल्ली",
                         "शेयर करें",
+                        "तोहफ़े पाने के लिए लेवल पूरे करें। अपनी बिल्लियों को सहलाएँ, वे आपको चिट्ठियाँ लिखेंगी।",
                     };
                     break;
                 case "bn":
@@ -1228,6 +1247,7 @@ namespace Pawtchwork
                         "তুষারঢাকা বারান্দা",
                         "আপনার বিড়াল",
                         "শেয়ার",
+                        "উপহার পেতে লেভেল শেষ করো। বিড়ালদের আদর করো, তারা তোমাকে চিঠি লিখবে।",
                     };
                     break;
                 case "th":
@@ -1289,6 +1309,7 @@ namespace Pawtchwork
                         "ระเบียงหิมะ",
                         "แมวของคุณ",
                         "แชร์",
+                        "ผ่านด่านเพื่อหาของขวัญ ลูบแมวของคุณแล้วพวกมันจะเขียนจดหมายถึงคุณ",
                     };
                     break;
                 default: return;

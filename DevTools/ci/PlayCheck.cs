@@ -271,6 +271,16 @@ public sealed class PlayCheck : MonoBehaviour
                 case "chapter":     // chapter n near: the map's picture of chapter n, from the level on the screen
                     File.WriteAllBytes(Dir + "/ch_" + p[1] + ".png", G.Snap(2f, 1200, 600, float.Parse(p[2], System.Globalization.CultureInfo.InvariantCulture)).EncodeToPNG());
                     break;
+                case "rec":         // rec name: what the player hears from now on, until "rec stop"
+                    if (p[1] != "stop") { AudioListener.volume = 1f; Ear.Name = p[1]; Ear.Data.Clear(); if (_ear == null) _ear = Object.FindFirstObjectByType<AudioListener>().gameObject.AddComponent<Ear>(); Ear.On = true; }
+                    else { Ear.On = false; yield return null; var f = Ear.Data.ToArray(); var bytes = new byte[f.Length * 4]; System.Buffer.BlockCopy(f, 0, bytes, 0, bytes.Length); File.WriteAllBytes(Dir + "/" + Ear.Name + ".f32", bytes); Say("rec " + Ear.Name + " " + f.Length / 2 + " at " + AudioSettings.outputSampleRate); }
+                    break;
+                case "dots":
+                {
+                    string d = "dots";
+                    foreach (var n in new[] { "_albumDot", "_memDot", "_homeDot", "_decorDot", "_showDot" }) { var g = (GameObject)typeof(GameUI).GetField(n, Any).GetValue(U); d += " " + n + " " + (g != null && g.activeSelf ? "ON" : "off"); }
+                    Say(d + " | " + raw); break;
+                }
                 case "pet": yield return Pet(int.Parse(p[1])); break;
                 case "walls":       // walls from to: the previews of the Wallpapers page (size 800 1350 first)
                     for (int k = int.Parse(p[1]); k <= int.Parse(p[2]); k++)
@@ -397,6 +407,13 @@ public sealed class PlayCheck : MonoBehaviour
         Call(G, "StopPetting"); yield return W(1.5f);
         Say("purr " + cv.Def.name + " " + clip + " volume " + mid.ToString("0.00") + " " + late.ToString("0.00") + " after " + src.volume.ToString("0.00"));
         if (mid < 0.5f || late < 0.5f || src.volume > 0.05f) { _errors++; Say("ERROR the purr of a petted cat"); }
+    }
+
+    static Ear _ear;
+    sealed class Ear : MonoBehaviour
+    {
+        public static bool On; public static string Name; public static readonly List<float> Data = new List<float>();
+        void OnAudioFilterRead(float[] d, int channels) { if (On) lock (Data) Data.AddRange(d); }
     }
 
     static Vector2 _hand;

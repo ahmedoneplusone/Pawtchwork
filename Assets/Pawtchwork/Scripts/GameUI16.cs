@@ -14,7 +14,7 @@ namespace Pawtchwork
     {
         RectTransform _homeBar, _decor, _decorGrid;
         TextMeshProUGUI _homeStars, _decorStars, _homeKeepCount, _homeRoseCount;
-        GameObject _homeDot;
+        GameObject _homeDot, _decorDot;
         bool _decorChanged;
         static readonly Color Apricot = Palette.Hex("#F29E5C");
 
@@ -31,6 +31,9 @@ namespace Pawtchwork
             if (!show) { _homeBar.gameObject.SetActive(false); return; }
             HideAll();
             _homeBar.gameObject.SetActive(true);
+            // the red dot on the title is gone after one visit; new furniture is then marked on Decorate itself
+            _decorDot.SetActive(HomeDecor.NewCount() > 0);
+            SaveData.HomeSeen = HomeDecor.UnlockedCount();
             _homeStars.text = HomeDecor.Stars.ToString();
             int keep = Memories.FoundCount(), roses = 0;
             for (int w = 0, last = GameController.ShowWeek(DateTime.Now); w <= last; w++) if (SaveData.ShowStars(w) > 0) roses++;
@@ -77,6 +80,7 @@ namespace Pawtchwork
             UiKit.Place(RT(deco), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0, 132), new Vector2(420, 128));
             deco.onClick.AddListener(() => ShowDecor(true));
             UiKit.Feature(deco);
+            _decorDot = NewDot(deco.transform, new Vector2(404, -10), 34f);
             var roses = UiKit.RoundButton(_homeBar, "Rosettes", "rosette", Palette.Hex("#A98BEA"), 124);
             UiKit.Place(RT(roses), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(306, 132), new Vector2(124, 124));
             roses.onClick.AddListener(() => ShowCatShow(true));
@@ -109,6 +113,7 @@ namespace Pawtchwork
                 RefreshDecor();
                 SaveData.HomeSeen = HomeDecor.UnlockedCount();
                 RefreshHomeDot();
+                if (_decorDot != null) _decorDot.SetActive(false);
             }
             AnimateModal(_decor, show);
             if (!show && _decorChanged) GameController.I.RefreshHome();

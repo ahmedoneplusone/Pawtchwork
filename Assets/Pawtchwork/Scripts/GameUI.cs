@@ -374,7 +374,7 @@ namespace Pawtchwork
         {
             root = UiKit.Rect(name, _safe);
             UiKit.Stretch(root);
-            UiKit.Scrim(root, 0.55f).rectTransform.offsetMin = new Vector2(-400, -400);
+            UiKit.Scrim(root, 0.55f);
             var card = UiKit.Card(root, "Card", Palette.UiPaper, out _, true, true);
             UiKit.Place(card, new Vector2(0.5f, 0.48f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(840, height));
             var rib = UiKit.Ribbon(card, "Ribbon", title, ribbon, 560, 130, 76);

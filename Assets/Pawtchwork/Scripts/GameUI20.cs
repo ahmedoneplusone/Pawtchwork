@@ -19,7 +19,7 @@ namespace Pawtchwork
         {
             _win = UiKit.Rect("Win", _safe);
             UiKit.Stretch(_win);
-            UiKit.Scrim(_win, 0.3f).rectTransform.offsetMin = new Vector2(-400, -400);
+            UiKit.Scrim(_win, 0.3f);
 
             _polaroid = UiKit.Rect("Polaroid", _win);
             UiKit.Place(_polaroid, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0, 1290), new Vector2(680, 780));

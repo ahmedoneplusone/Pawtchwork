@@ -16,12 +16,16 @@ namespace Pawtchwork
     //    level a happy trill.
     //  * Ambience per setting (birds, garden breeze, waves, crickets, fire, a water basin, an owl) is synthesized.
     // Volumes run through one static gain layer (Music / Sfx) instead of an AudioMixer.
+    // The mix (measured with DevTools/audio): the music and the place are a quiet bed, a tap or a cushion sits just
+    // over it, a cat's voice over that, and only a win is louder. Recordings of one kind are evened out (AudioTrim),
+    // one cat speaks at a time, a sound that joins others already playing is softer, and the bed dips under a voice
+    // or a purr.
     public sealed class GameAudio : MonoBehaviour
     {
         public static GameAudio I;
         const int AmbSR = 32000;
-        const float MusicLevel = 0.4f;      // a little under the sounds: the tunes are just soft meows and hums
-        const float AmbLevel = 0.3f;
+        const float MusicLevel = 0.22f;     // a bed under the sounds: the tunes are just soft meows and hums
+        const float AmbLevel = 0.17f;
         float _ambLevel = AmbLevel;
 
         AudioSource _musicA, _musicB, _jingle, _ambience, _holdPurr, _happyPurr;
@@ -157,7 +161,7 @@ namespace Pawtchwork
             _duck = Mathf.MoveTowards(_duck, _duckTarget, dt * 1.5f);
             _fadeA = Mathf.MoveTowards(_fadeA, _targetA, dt * _fadeSpeed);
             _fadeB = Mathf.MoveTowards(_fadeB, _targetB, dt * _fadeSpeed);
-            float vTarget = Time.unscaledTime - _voiceAt < 1.1f ? 0.32f : 1f;
+            float vTarget = Time.unscaledTime - _voiceAt < 1.1f ? 0.5f : _holdTarget > 0.5f || _happyTarget > 0f ? 0.6f : 1f;
             _voiceDuck = Mathf.MoveTowards(_voiceDuck, vTarget, dt * (vTarget < _voiceDuck ? 6f : 0.9f));
             float mg = MusicLevel * _duck * _voiceDuck * MusicGain;
             _musicA.volume = _fadeA * mg;
@@ -184,9 +188,9 @@ namespace Pawtchwork
                 if (_snoreTimer <= 0f)
                 {
                     bool calm = gc.Current != GameController.State.Playing;
-                    _snoreTimer = calm ? Random.Range(2.6f, 5f) : Random.Range(5.5f, 10f);
+                    _snoreTimer = calm ? Random.Range(4f, 7f) : Random.Range(9f, 15f);
                     var cv = gc.Cats[Random.Range(0, gc.Cats.Count)];
-                    if (cv != null && !cv.Held && Time.unscaledTime - _lastVocal > 1.6f) Snore(cv, calm ? 0.34f : 0.28f);
+                    if (cv != null && !cv.Held && Time.unscaledTime - _lastVocal > 1.6f) Snore(cv, calm ? 0.24f : 0.2f);
                 }
             }
 
@@ -196,7 +200,7 @@ namespace Pawtchwork
                 _chatterTimer -= dt;
                 if (_chatterTimer <= 0f)
                 {
-                    _chatterTimer = Random.Range(6.5f, 12f);
+                    _chatterTimer = Random.Range(12f, 20f);
                     var cv = gc.Cats[Random.Range(0, gc.Cats.Count)];
                     if (cv != null && !cv.Held && Time.unscaledTime - _lastVocal > 2.5f) Chatter(cv);
                 }
@@ -210,10 +214,26 @@ namespace Pawtchwork
             var bank = trill ? _trill : _mew;
             if (bank.Empty) return;
             _lastVocal = Time.unscaledTime;
-            Play(bank.NextFor(cv.VoiceId), trill ? 0.42f : 0.46f, 0f, Cute(cv.Voice) * Random.Range(0.97f, 1.05f), 0f, PanOf(cv));
+            Play(bank.NextFor(cv.VoiceId), trill ? 0.2f : 0.2f, 0f, Cute(cv.Voice) * Random.Range(0.97f, 1.05f), 0f, PanOf(cv));
         }
 
         // ------------------------------------------------------------------ playback helpers
+        // a sound that joins others already playing is softer, so a busy moment is not a louder one
+        float Crowd()
+        {
+            int n = _holdPurr.isPlaying || _happyPurr.isPlaying || _jingle.isPlaying ? 1 : 0;
+            foreach (var p in _pool) if (p.isPlaying) n++;
+            return n == 0 ? 1f : n == 1 ? 0.85f : n == 2 ? 0.7f : 0.55f;
+        }
+
+        // one cat at a time: false while another has only just opened its mouth
+        bool MaySpeak(float gap = 0.45f)
+        {
+            if (Time.unscaledTime - _voiceAt < gap) return false;
+            Spoke();
+            return true;
+        }
+
         AudioSource Play(AudioClip c, float vol = 1f, float pitchVar = 0.05f, float pitch = 1f, float delay = 0f, float pan = 0f)
         {
             if (c == null || SfxGain <= 0f) return null;
@@ -221,7 +241,7 @@ namespace Pawtchwork
             _next = (_next + 1) % _pool.Length;
             s.Stop();
             s.pitch = pitch * (1f + Random.Range(-pitchVar, pitchVar));
-            s.volume = vol * SfxGain;
+            s.volume = vol * AudioTrim.Of(c.name) * Crowd() * SfxGain;
             s.panStereo = pan;
             s.clip = c;
             s.time = 0f;
@@ -242,7 +262,7 @@ namespace Pawtchwork
             s.volume = 0f;
             float maxStart = Mathf.Max(0f, c.length - duration * pitch - 0.05f);
             s.time = Random.Range(0f, maxStart);
-            StartCoroutine(SliceRoutine(s, vol * SfxGain, duration, delay));
+            StartCoroutine(SliceRoutine(s, vol * AudioTrim.Of(c.name) * Crowd() * SfxGain, duration, delay));
         }
 
         IEnumerator SliceRoutine(AudioSource s, float vol, float duration, float delay)
@@ -294,30 +314,30 @@ namespace Pawtchwork
         public void Pick() => Pick(1f);
         public void Pick(float voice, int id = -1)
         {
-            Play(_pick.Next(), 0.42f, 0.06f, 1.02f);
-            Play(_plush.Next(), 0.2f, 0.05f, 1.15f);
+            Play(_pick.Next(), 0.24f, 0.06f, 1.02f);
+            Play(_plush.Next(), 0.16f, 0.05f, 1.15f);
             // often the cat says "mrr?" as it is scooped up
             if (!_mew.Empty && Random.value < 0.4f && Time.unscaledTime - _lastVocal > 1.2f)
             {
                 _lastVocal = Time.unscaledTime;
-                Play(_mew.NextFor(id), 0.5f, 0f, Cute(voice) * Random.Range(1f, 1.08f), 0.05f);
+                Play(_mew.NextFor(id), 0.24f, 0f, Cute(voice) * Random.Range(1f, 1.08f), 0.05f);
             }
         }
 
         public void Drop() => Drop(1f);
         public void Drop(float voice, int id = -1)
         {
-            Play(_plush.Next(), 0.55f, 0.06f);
+            Play(_plush.Next(), 0.42f, 0.06f);
             Play(_land.Next(), 0.22f, 0.08f, 1.1f);
-            Play(_pop.Next(), 0.16f, 0.1f, 1.3f);
+            Play(_pop.Next(), 0.1f, 0.1f, 1.3f);
             // tucked in: a contented trill, or a short purr
             float r = Random.value;
             if (r < 0.28f && !_trill.Empty && Time.unscaledTime - _lastVocal > 1.2f)
             {
                 _lastVocal = Time.unscaledTime;
-                Play(_trill.NextFor(id, 4), 0.48f, 0f, Cute(voice) * Random.Range(0.98f, 1.05f), 0.12f);
+                Play(_trill.NextFor(id, 4), 0.24f, 0f, Cute(voice) * Random.Range(0.98f, 1.05f), 0.12f);
             }
-            else if (r < 0.6f) PurrBurst(voice, id, 1.2f, 0.32f, 0.1f);
+            else if (r < 0.6f) PurrBurst(voice, id, 1.2f, 0.3f, 0.1f);
         }
 
         // every cat has a purr of its own: always the same recording, a touch deeper or lighter (its voice tells cats
@@ -335,36 +355,33 @@ namespace Pawtchwork
             PlaySlice(PurrOf(id), vol, PurrPitch(voice), duration, 0f, delay);
         }
 
-        public void Deny() => Play(_deny.Next(), 0.6f, 0.03f);
+        public void Deny() => Play(_deny.Next(), 0.26f, 0.03f);
         // refused: the bump, and often a little complaining mew from the cat
         public void Deny(float voice, int id = -1)
         {
-            Play(_deny.Next(), 0.6f, 0.03f);
+            Play(_deny.Next(), 0.26f, 0.03f);
             if (Random.value < 0.6f) Nope(voice, id);
         }
 
         // a short mew from a cat being waggled about: one of this cat's own recordings, at its own pitch give or take
         public void Mew(float voice, int id = -1)
         {
-            if (_mew.Empty) return;
-            Spoke();
-            Play(_mew.NextFor(id), 0.88f, 0f, Cute(voice) * Random.Range(0.97f, 1.06f));
+            if (_mew.Empty || !MaySpeak()) return;
+            Play(_mew.NextFor(id), 0.33f, 0f, Cute(voice) * Random.Range(0.97f, 1.06f));
         }
 
         // "nuh-uh": a little complaining mew that falls at the end
         public void Nope(float voice, int id = -1)
         {
-            if (_nope.Empty) return;
-            Spoke();
-            Play(_nope.NextFor(id, 4), 0.8f, 0f, Cute(voice) * Random.Range(0.98f, 1.04f), 0.05f);
+            if (_nope.Empty || !MaySpeak()) return;
+            Play(_nope.NextFor(id, 4), 0.3f, 0f, Cute(voice) * Random.Range(0.98f, 1.04f), 0.05f);
         }
 
         // a happy trill from a cat that sees the friend it is waiting for
         public void Trill(float voice, int id = -1)
         {
-            if (_trill.Empty) return;
-            Spoke();
-            Play(_trill.NextFor(id, 4), 0.75f, 0f, Cute(voice) * Random.Range(0.98f, 1.06f));
+            if (_trill.Empty || !MaySpeak()) return;
+            Play(_trill.NextFor(id, 4), 0.32f, 0f, Cute(voice) * Random.Range(0.98f, 1.06f));
         }
 
         // cats arriving on a new quilt: a sleepy purr from the gang
@@ -385,7 +402,7 @@ namespace Pawtchwork
                 _happyPurr.volume = 0f;
                 _happyPurr.Play();
             }
-            _happyTarget = 0.5f;
+            _happyTarget = 0.42f;
             _happyUntil = Time.unscaledTime + 2.6f;
             _lastVocal = Time.unscaledTime;
         }
@@ -411,62 +428,62 @@ namespace Pawtchwork
         }
 
         // ------------------------------------------------------------------ board and UI sounds
-        public void Rotate() { Play(_rotate.Next(), 0.4f, 0.06f); Play(_whoosh.Next(), 0.1f, 0.08f, 1.3f); }
-        public void Tidy() { Play(_tidy.Next(), 0.5f, 0.03f); Play(_sparkle.Next(), 0.26f, 0.05f, 1f, 0.06f); }
-        public void Unfold() { Play(_unfold.Next(), 0.55f, 0.03f); Play(_plush.Next(), 0.35f, 0.08f, 0.85f, 0.12f); }
+        public void Rotate() { Play(_rotate.Next(), 0.18f, 0.06f); Play(_whoosh.Next(), 0.05f, 0.08f, 1.3f); }
+        public void Tidy() { Play(_tidy.Next(), 0.24f, 0.03f); Play(_sparkle.Next(), 0.1f, 0.05f, 1f, 0.06f); }
+        public void Unfold() { Play(_unfold.Next(), 0.42f, 0.03f); Play(_plush.Next(), 0.28f, 0.08f, 0.85f, 0.12f); }
         public void Wish() => Wish(1f);
         // a cat's wish comes true: a happy trill from that cat, and a sparkle (no singing)
         public void Wish(float voice)
         {
-            if (!_trill.Empty) { Spoke(); Play(_trill.NextFor(Mathf.RoundToInt(voice * 1000f), 4), 0.62f, 0f, Cute(voice) * Random.Range(0.98f, 1.06f)); }
-            Play(_sparkle.Next(), 0.24f, 0.05f, 1.2f, 0.12f);
+            if (!_trill.Empty && MaySpeak()) { Play(_trill.NextFor(Mathf.RoundToInt(voice * 1000f), 4), 0.3f, 0f, Cute(voice) * Random.Range(0.98f, 1.06f)); }
+            Play(_sparkle.Next(), 0.1f, 0.05f, 1.2f, 0.12f);
         }
         // a button press: a little kalimba note on a soft cushion "pomf" (the notes share one happy chord)
-        public void Click() { if (_uiTap.Empty) Play(_click.Next(), 0.4f, 0.05f); else Play(_uiTap.Next(), 0.5f, 0.02f); }
+        public void Click() { if (_uiTap.Empty) Play(_click.Next(), 0.26f, 0.05f); else Play(_uiTap.Next(), 0.32f, 0.02f); }
         // going back or closing: the pair of notes falls
-        public void Back() { if (_uiBack.Empty) Click(); else Play(_uiBack.Next(), 0.5f, 0.02f); }
+        public void Back() { if (_uiBack.Empty) Click(); else Play(_uiBack.Next(), 0.32f, 0.02f); }
         // the big "go" buttons (Play, Next level, Resume): a bright rising little tune
-        public void Go() { if (_uiGo.Empty) Click(); else Play(_uiGo.Next(), 0.55f, 0.01f); }
+        public void Go() { if (_uiGo.Empty) Click(); else Play(_uiGo.Next(), 0.26f, 0.01f); }
         // a panel opens with a swish and two rising notes; it closes with the notes falling
-        public void Open() => Play(_uiOpen.Next(), 0.42f, 0.02f);
-        public void Close() => Play(_uiClose.Next(), 0.36f, 0.02f);
+        public void Open() => Play(_uiOpen.Next(), 0.27f, 0.02f);
+        public void Close() => Play(_uiClose.Next(), 0.25f, 0.02f);
         // the cat's speech bubble "talks" in tiny high blips as its words appear
-        public void Blip() { if (Time.unscaledTime - _lastBlip < 0.05f) return; _lastBlip = Time.unscaledTime; Play(_uiBlip.Next(), 0.16f, 0.03f); }
+        public void Blip() { if (Time.unscaledTime - _lastBlip < 0.05f) return; _lastBlip = Time.unscaledTime; Play(_uiBlip.Next(), 0.12f, 0.03f); }
         float _lastBlip;
         // something that cannot be tapped yet (a locked level): a soft wooden bonk
-        public void Bonk() { if (_uiBonk.Empty) Deny(); else Play(_uiBonk.Next(), 0.5f, 0.03f); }
+        public void Bonk() { if (_uiBonk.Empty) Deny(); else Play(_uiBonk.Next(), 0.4f, 0.03f); }
         // a level tile on the map: a kalimba note that climbs along the row, so tapping across the quilt plays a tune
         public void Note(int step)
         {
             if (_uiTap.Empty) { Click(); return; }
             int[] scale = { 0, 2, 4, 7, 9, 12, 14, 16 };
-            Play(_uiTap.Pick(0), 0.5f, 0f, Mathf.Pow(2f, (scale[Mathf.Abs(step) % scale.Length] - 7) / 12f));
+            Play(_uiTap.Pick(0), 0.32f, 0f, Mathf.Pow(2f, (scale[Mathf.Abs(step) % scale.Length] - 7) / 12f));
         }
-        public void Pop() => Play(_pop.Next(), 0.34f, 0.12f, 1.05f);
+        public void Pop() => Play(_pop.Next(), 0.2f, 0.12f, 1.05f);
         // a hint: a curious little "mrr?" from a cat, and a sparkle
         public void Hint()
         {
-            if (!_mew.Empty) { Spoke(); Play(_mew.Next(), 0.6f, 0f, Random.Range(1.08f, 1.16f)); }
-            Play(_sparkle.Next(), 0.24f, 0.05f, 1f, 0.15f);
+            if (!_mew.Empty && MaySpeak()) { Play(_mew.Next(), 0.28f, 0f, Random.Range(1.08f, 1.16f)); }
+            Play(_sparkle.Next(), 0.1f, 0.05f, 1f, 0.15f);
         }
-        public void Whoosh() => Play(_whoosh.Next(), 0.3f, 0.06f);
-        public void Toggle(bool on) => Play(on ? _toggleOn.Next() : _toggleOff.Next(), 0.45f, 0f);
+        public void Whoosh() => Play(_whoosh.Next(), 0.13f, 0.06f);
+        public void Toggle(bool on) => Play(on ? _toggleOn.Next() : _toggleOff.Next(), 0.28f, 0f);
         // a level starts (from the title or the daily quilt): a happy trill from a cat, and a sparkle
         public void StartGame()
         {
-            if (!_trill.Empty) Play(_trill.Next(), 0.62f, 0f, Random.Range(1f, 1.08f));
-            Play(_sparkle.Next(), 0.2f, 0.04f, 1.1f, 0.2f);
+            if (!_trill.Empty) Play(_trill.Next(), 0.3f, 0f, Random.Range(1f, 1.08f));
+            Play(_sparkle.Next(), 0.1f, 0.04f, 1.1f, 0.2f);
         }
         // a paw-star pops onto the result card: the same little mew each time, a step higher for every star, and a
         // sparkle (no singing)
         public void Star(int index)
         {
             if (index == 0 || _starMew == null) _starMew = _trill.Empty ? _mew.Next() : _trill.Next();
-            if (_starMew != null) Play(_starMew, 0.5f, 0f, 1f + 0.12f * index, 0.04f);
+            if (_starMew != null) Play(_starMew, 0.28f, 0f, 1f + 0.12f * index, 0.04f);
             // the paw is stamped onto the card: a cushion thump with a ringing chime, higher for every paw
-            if (!_uiStamp.Empty) Play(_uiStamp.Pick(index), 0.62f, 0f);
-            else Play(_pop.Next(), 0.28f, 0.04f, 1.15f + 0.12f * index);
-            Play(_sparkle.Next(), 0.18f, 0.06f, 1f + index * 0.1f, 0.05f);
+            if (!_uiStamp.Empty) Play(_uiStamp.Pick(index), 0.34f, 0f);
+            else Play(_pop.Next(), 0.18f, 0.04f, 1.15f + 0.12f * index);
+            Play(_sparkle.Next(), 0.09f, 0.06f, 1f + index * 0.1f, 0.05f);
         }
 
         public void Win() => Win(1);
@@ -474,9 +491,9 @@ namespace Pawtchwork
         {
             if (_winCo != null) StopCoroutine(_winCo);
             _winCo = StartCoroutine(WinRoutine());
-            Play(_sparkle.Next(), 0.32f, 0.05f, 1.1f, 0.1f);
+            Play(_sparkle.Next(), 0.12f, 0.05f, 1.1f, 0.1f);
             Purr(1f);
-            _happyTarget = 0.6f;
+            _happyTarget = 0.35f;
             _happyUntil = Time.unscaledTime + 3.4f;
             _snoreTimer = 4.5f;
         }
@@ -487,7 +504,7 @@ namespace Pawtchwork
             if (_clearJingle != null && SfxGain > 0f)
             {
                 _jingle.clip = _clearJingle;
-                _jingle.volume = 0.62f * Mathf.Max(SfxGain, MusicGain);
+                _jingle.volume = 0.36f * Mathf.Max(SfxGain, MusicGain);
                 _jingle.Play();
                 yield return new WaitForSecondsRealtime(Mathf.Max(0.5f, _clearJingle.length - 0.6f));
             }
@@ -553,7 +570,7 @@ namespace Pawtchwork
             else PlayTrack(Variant(s.time == DayTime.Morning ? "morning" : (s.time == DayTime.Night ? "night" : "afternoon")), 0.45f);
             var spec = AmbSpec.For(s);
             // the beach is meant to be heard: waves and gulls sit higher
-            _ambLevel = s.place == Place.Beach ? 0.5f : (s.Outdoor ? 0.36f : AmbLevel);
+            _ambLevel = s.place == Place.Beach ? 0.28f : (s.Outdoor ? 0.2f : AmbLevel);
             if (spec.Key == _ambKey) return;
             _ambKey = spec.Key;
             StartCoroutine(BuildAmbience(spec));

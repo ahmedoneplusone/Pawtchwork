@@ -9,7 +9,8 @@ namespace Pawtchwork
     // The Memory Box (from the Cat Album) and the keepsakes of a win (Memories.cs):
     //  - Gifts: twenty slots. A found gift shows itself, its name and a little face of the cat that gave it; one not
     //    found yet is a shadow with the level it waits in. A tap says who gave it and where.
-    //  - Letters: an envelope from every cat. Three hearts of friendship open it (a red dot until read); a tap opens
+    //  - Letters: an envelope from every cat. Three hearts of friendship open it (a red dot until read, and those
+    //    come first); a tap opens
     //    the letter on lined paper, signed with the cat's face.
     //  - On a win: the gift flies from the cat that left it to a sticker above the result card ("A gift from Mochi!"),
     //    and a new letter gets its own sticker; tapping one opens the box or the letter. A dot on the album button and
@@ -35,7 +36,27 @@ namespace Pawtchwork
             AnimateModal(_memories, show);
             if (!show) { RefreshNewDots(); return; }
             RefreshMemories();
+            OrderMemories();
             if (_memScroll != null) _memScroll.verticalNormalizedPosition = 1f;
+        }
+
+        // letters waiting to be read come first, above the gifts, so nobody has to go looking for them
+        void OrderMemories()
+        {
+            var naps = Memories.Naps(out _);
+            int unread = 0, open = 0;
+            foreach (var s in _letterSlots)
+            {
+                if (!Memories.LetterOpen(s.coat, naps)) continue;
+                if (SaveData.Letter(s.coat) < 2) s.root.SetSiblingIndex(unread++);
+            }
+            open = unread;
+            foreach (var s in _letterSlots)
+                if (Memories.LetterOpen(s.coat, naps) && SaveData.Letter(s.coat) >= 2) s.root.SetSiblingIndex(open++);
+            var row = _letterCount.transform.parent;
+            var grid = _letterSlots[0].root.parent;
+            if (unread > 0) { row.SetSiblingIndex(0); grid.SetSiblingIndex(1); }
+            else { row.SetAsLastSibling(); grid.SetAsLastSibling(); }
         }
 
         void BuildMemories()
@@ -200,7 +221,7 @@ namespace Pawtchwork
 
         void RefreshMemories()
         {
-            _memInfo.text = "";
+            _memInfo.text = Loc.T("Finish levels to find gifts. Pet your cats and they will write you letters.");
             int found = 0;
             foreach (var s in _giftSlots)
             {
@@ -227,6 +248,7 @@ namespace Pawtchwork
             _letterCount.text = open + " / " + _letterSlots.Count;
             // everything found has now been shown (the dots stay until the box is closed)
             for (int g = 0; g < Memories.Gifts.Length; g++) if (Memories.Found(g)) SaveData.MarkGiftSeen(g);
+            for (int c = 0; c < Memories.Letters.Length; c++) if (Memories.LetterOpen(c, naps)) SaveData.MarkLetterNoticed(c);
         }
 
         void TapGift(int g)

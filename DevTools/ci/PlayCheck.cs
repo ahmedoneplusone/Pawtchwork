@@ -284,6 +284,25 @@ public sealed class PlayCheck : MonoBehaviour
                     break;
                 }
                 case "set": typeof(SaveData).GetProperty(p[1]).SetValue(null, Arg(p[2])); break;
+                case "dump":        // the camera and every cat, for drawing concepts over a real picture
+                {
+                    var cm = Camera.main; var cp = cm.transform.position; var cf = cm.transform.forward; var cu = cm.transform.up;
+                    Say(string.Format(ci, "DUMP cam {0} {1} {2} {3} {4} {5} {6} {7} {8} fov {9}", cp.x, cp.y, cp.z, cf.x, cf.y, cf.z, cu.x, cu.y, cu.z, cm.fieldOfView));
+                    foreach (var cv in G.Cats)
+                    {
+                        var cells = new List<string>(); foreach (var c in cv.BaseCells) cells.Add(c.x + "," + c.y);
+                        var tp = cv.transform.position;
+                        Say(string.Format(ci, "DUMP cat {0} {1} {2} pos {3} {4} {5} yaw {6} scale {7} placed {8} body {9} cells {10}", cv.Def.name.Replace(" ", "_"), cv.Def.coat, cv.Def.shape, tp.x, tp.y, tp.z, cv.transform.eulerAngles.y, cv.transform.lossyScale.x, cv.Placed ? 1 : 0, cv.BodyCount, string.Join(";", cells)));
+                    }
+                    break;
+                }
+                case "hide":        // hide cats: only their wish bubbles stay; hide bubbles: those too
+                    foreach (var cv in G.Cats)
+                    {
+                        if (p[1] == "bubbles") { cv.ShowBubbles(false); continue; }
+                        foreach (var r in cv.GetComponentsInChildren<Renderer>(true)) if (!r.name.StartsWith("Wish") && (r.transform.parent == null || !r.transform.parent.name.StartsWith("Wish"))) r.enabled = false;
+                    }
+                    break;
                 case "lowest":      // how low each part of each cat reaches (the floor is at -0.06)
                     foreach (var cv in GameController.I.Cats)
                     {

@@ -271,6 +271,19 @@ public sealed class PlayCheck : MonoBehaviour
                 case "chapter":     // chapter n near: the map's picture of chapter n, from the level on the screen
                     File.WriteAllBytes(Dir + "/ch_" + p[1] + ".png", G.Snap(2f, 1200, 600, float.Parse(p[2], System.Globalization.CultureInfo.InvariantCulture)).EncodeToPNG());
                     break;
+                case "walls":       // walls from to: the previews of the Wallpapers page (size 800 1350 first)
+                    for (int k = int.Parse(p[1]); k <= int.Parse(p[2]); k++)
+                    {
+                        int wl = GameController.WallLevel(k);
+                        Call(G, "OpenWallpaper", new object[] { wl, Setting.ForIndex(wl) });
+                        yield return W(3f);
+                        foreach (var cv in G.Cats) cv.PopDream();
+                        yield return new WaitForEndOfFrame();
+                        Call(G, "FrameCamera", new object[] { true, true });
+                        var wt = (Texture2D)Call(G, "RenderView", 800, 1350);
+                        File.WriteAllBytes(Dir + "/wall_" + k + ".png", wt.EncodeToPNG());
+                    }
+                    break;
                 case "state":
                 {
                     int on = 0; foreach (var cv in G.Cats) if (cv.Placed) on++;

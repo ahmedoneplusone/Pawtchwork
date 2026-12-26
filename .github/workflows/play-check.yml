@@ -16,8 +16,8 @@ permissions:
   contents: read
 
 concurrency:
-  # a quick look ([few]) need not wait for a long check
-  group: play-check${{ contains(github.event.head_commit.message, '[few]') && '-few' || '' }}
+  # a quick look ([few]) need not wait for a long check, nor a full check for the one before it
+  group: play-check${{ contains(github.event.head_commit.message, '[few]') && '-few' || contains(github.event.head_commit.message, '[full]') && github.sha || '' }}
   cancel-in-progress: false
 
 jobs:

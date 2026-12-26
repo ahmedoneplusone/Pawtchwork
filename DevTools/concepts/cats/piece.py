@@ -4,7 +4,7 @@ from mathutils import Matrix,Vector
 A=sys.argv[sys.argv.index('--')+1:]; DUMP,OUTF,SCALE,SPP,ASLEEP=A[0],A[1],float(A[2]),int(A[3]),A[4]
 src=open('/tmp/cats/cats.py').read(); wear=open('/tmp/cats/wear.py').read()
 i0=src.index("HZ=1.22"); iB=src.index("# ---------------------------------------------------------------- body"); iW=src.index("build(bodyf,"); iT=src.index("exec(open('/tmp/cats/wear.py')")
-HEADSRC=src[i0:iB].replace("bpy.ops.wm.read_factory_settings(use_empty=True)\n",""); BODYDEF=src[iB:iW]
+HEADSRC=src[i0:iB].replace("'#ffffff',.42),tail","'#ffffff',.42),tail").replace(".42),tail='curl'",".25),tail='curl'").replace("whisk=('#ffffff',.62)","whisk=('#ffffff',.32)").replace("(s*(x+wl+.12)","(s*(x+wl+.07)").replace("bpy.ops.wm.read_factory_settings(use_empty=True)\n",""); BODYDEF=src[iB:iW]
 SLEEP='''
 def eye(s):
     e=c['eye']; R=e['r']*1.0; pts=[]
@@ -16,7 +16,7 @@ def sy_(x,z): return float(front(skull,np.array([x]),np.array([z]))[0])
 for s in(1,-1): eye(s)
 '''
 bpy.ops.wm.read_factory_settings(use_empty=True)
-HS=.86; BR=.362
+HS=.69; BR=.330
 _obj=kit.obj
 def thick(v,f,col,mt,name='o',line=.013): return _obj(v,f,col,mt,name,line*(2.7 if line>=.009 else 1.5) if line>0 else 0)
 kit.obj=thick; obj=thick
@@ -36,7 +36,7 @@ def cat(who,cells,pos,yaw,sc,sleep):
         a=h.index("def eye(s):"); b=h.index("# ---------------------------------------------------------------- nose"); h=h[:a]+SLEEP+h[b:]
         h=h.replace("m=c['mouth']\n","m={'scream':'w','derp':'derp','yawn':'yawn','snag':'snag','smirk':'smirk'}.get(c['mouth'],c['mouth'])\n",1)
     if who=='bean' and sleep: h=h.replace("spiky=.8","spiky=.35")
-    exec(h+"\n"+BODYDEF,ns); exec(wear,ns); z0=float(ns['z0']); CZ=ns['CZ']; c=ns['c']; col=ns['col']; tailcol=None
+    exec(h+"\n"+BODYDEF,ns); hd_=set(bpy.data.objects); exec(wear,ns); wr=[o for o in bpy.data.objects if o not in hd_]; z0=float(ns['z0']); CZ=ns['CZ']; c=ns['c']; col=ns['col']; tailcol=None
     new=[o for o in bpy.data.objects if o not in before]; keep=[]
     for o in new:
         if o.type!='MESH': bpy.data.objects.remove(o); continue
@@ -44,13 +44,15 @@ def cat(who,cells,pos,yaw,sc,sleep):
         if (m[2]<CZ-.16 and not o.name.startswith('scarf')) or o.name.startswith(('cape','jumper','mug','pillow','arms','bib')): bpy.data.objects.remove(o); continue
         if (m[2]<CZ+.075 or o.name.startswith('scarf')) and v[:,2].max()<z0-.25:           # round the neck: wide enough for the long body
             k=1.32; v=v.copy(); v[:,0]*=k; v[:,1]=(v[:,1]+.02)*k-.02; v[:,2]+=.02
+        if o in wr and who!='pepper' and v[:,2].max()>z0+ns['H']+.13 and v[:,2].min()>z0+ns['H']*.55:      # tall hats sit smaller and lower on a lying cat
+            b_=np.array([.03,-.10,z0+ns['H']*.93],F); v=b_+(v-b_)*.62
         # face up, ears away from the body
         w=np.stack([v[:,0],v[:,2]-z0,-v[:,1]],-1)*HS; w[:,2]+=.44; o.data.vertices.foreach_set('co',w.ravel().astype(F)); o.data.update(); keep.append(o)
     # the body follows its cells; the head sits on the first
     C=np.array(cells,float); d0=C[1]-C[0]; ang=math.atan2(d0[0],-d0[1]) if len(C)>1 else 0   # the head's down is towards the body
     R0=np.array([[math.cos(ang),-math.sin(ang)],[math.sin(ang),math.cos(ang)]]); 
     for o in keep:
-        n=len(o.data.vertices); v=np.empty(n*3,F); o.data.vertices.foreach_get('co',v); v=v.reshape(-1,3); v[:,:2]=v[:,:2]@R0.T.astype(F)+(C[0]+(-d0)*.02).astype(F); o.data.vertices.foreach_set('co',v.ravel()); o.data.update()
+        n=len(o.data.vertices); v=np.empty(n*3,F); o.data.vertices.foreach_get('co',v); v=v.reshape(-1,3); v[:,:2]=v[:,:2]@R0.T.astype(F)+(C[0]+d0*.07).astype(F); o.data.vertices.foreach_set('co',v.ravel()); o.data.update()
     longtail=len(C)>=3 and who!='mochi'; bc=C[:-1] if longtail else C; path=smoothpath(np.vstack([C[0]+d0*.22,bc[1:]]),-.02 if longtail else -.06); seg=np.linalg.norm(np.diff(path,axis=0),axis=1); cum=np.concatenate([[0],np.cumsum(seg)]); L=cum[-1]; bw=1.08 if who=='nutmeg' else .92 if who=='noodle' else 1.
     def near(P):
         best=np.full(P.shape[:-1],9.,F); S_=np.zeros(P.shape[:-1],F); U=np.zeros(P.shape[:-1],F)

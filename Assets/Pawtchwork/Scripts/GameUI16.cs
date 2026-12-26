@@ -65,7 +65,7 @@ namespace Pawtchwork
             title.textWrappingMode = TextWrappingModes.NoWrap;
 
             // your stars (they unlock the furniture)
-            var stars = UiKit.Chip(_homeBar, "Stars", "star", Palette.Hex("#F0B232"), "0", out _homeStars, 96, Color.white);
+            var stars = UiKit.Chip(_homeBar, "Stars", "paw", Palette.Hex("#FF8FB1"), "0", out _homeStars, 96, Color.white);
             UiKit.Place(stars, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -44), new Vector2(190, 96));
 
             // along the bottom: the Memory Box, Decorate, the rosettes
@@ -169,7 +169,7 @@ namespace Pawtchwork
                     // what it takes: the stars, under a little lock
                     var lockIc = UiKit.Image(cell, "Lock", UiKit.Line, UiKit.Icon("lock"));
                     UiKit.Place(lockIc.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0, -92), new Vector2(64, 64));
-                    var need = UiKit.Chip(cell, "Need", "star", Palette.Hex("#F0B232"), it.stars.ToString(), out var needText, 54, Palette.Hex("#FFF4D8"));
+                    var need = UiKit.Chip(cell, "Need", "paw", Palette.Hex("#FF8FB1"), it.stars.ToString(), out var needText, 54, Palette.Hex("#FFF4D8"));
                     UiKit.Place(need, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0, 24), new Vector2(150, 54));
                     needText.color = UiKit.Line;
                 }

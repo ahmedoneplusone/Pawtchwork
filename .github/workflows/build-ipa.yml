@@ -38,8 +38,13 @@ jobs:
         run: |
           sh DevTools/ci/prepare.sh
           set +e
-          unity-editor -batchmode -nographics -buildTarget iOS -projectPath "$GITHUB_WORKSPACE" -executeMethod CiBuild.Ios -logFile "$RUNNER_TEMP/unity.log"
-          rc=$?
+          # Unity is now and then killed a moment after it starts (137), before it has read the project: try again
+          for try in 1 2 3; do
+            unity-editor -batchmode -nographics -buildTarget iOS -projectPath "$GITHUB_WORKSPACE" -executeMethod CiBuild.Ios -logFile "$RUNNER_TEMP/unity.log"
+            rc=$?
+            test $rc -eq 137 || break
+            echo "Unity was killed at its start, try $try"; sleep 20
+          done
           grep -E "error CS|\[CI\]|\[PawBuild\]|Scripts have compiler errors|Error building" "$RUNNER_TEMP/unity.log" | sort -u | head -40
           test $rc -eq 0 || tail -n 80 "$RUNNER_TEMP/unity.log"
           ls Builds/iOS/Pawtchwork

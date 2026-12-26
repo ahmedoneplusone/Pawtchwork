@@ -31,6 +31,8 @@ namespace Pawtchwork.EditorTools
 
             if (!proj.ContainsFileByProjectPath(EntPath)) proj.AddFile(EntPath, EntPath);
             proj.SetBuildProperty(main, "CODE_SIGN_ENTITLEMENTS", EntPath);
+            // the daily reminder (Plugins/iOS/PawNotify.mm)
+            proj.AddFrameworkToProject(proj.GetUnityFrameworkTargetGuid(), "UserNotifications.framework", false);
             proj.WriteToFile(projPath);
             UnityEngine.Debug.Log("[PawICloudBuild] iCloud key-value entitlement added: " + EntPath);
         }

@@ -41,7 +41,11 @@ jobs:
         if: always()
         run: git -c safe.directory='*' diff -- Packages/packages-lock.json; echo; git -c safe.directory='*' status --short | grep -v CiOnly | head -20
       - name: Fonts and a picture tool
-        run: apt-get update -qq && apt-get install -y -qq imagemagick fonts-noto-core fonts-noto-cjk fontconfig > /dev/null; mkdir -p ~/.fonts; find /usr/share/fonts -regex '.*Noto\(SansDevanagari\|SansBengali\|SansThai\|SansArabic\|NaskhArabic\|NastaliqUrdu\)-\(Regular\|Bold\).ttf' -exec cp {} ~/.fonts/ \; ; fc-cache -f; fc-list : file family | grep -i -E 'devanagari|bengali|thai|arabic|nastaliq' | head -40
+        run: |
+          apt-get update -qq && apt-get install -y -qq imagemagick fonts-noto-core fonts-noto-cjk fontconfig > /dev/null
+          mkdir -p ~/.fonts
+          for f in SansDevanagari SansBengali SansThai SansArabic NaskhArabic NastaliqUrdu; do find /usr/share/fonts -name "Noto$f-Regular.ttf" -exec cp {} ~/.fonts/ \; ; done
+          ls ~/.fonts; fc-cache -f; fc-list : file family | grep -i -E 'devanagari|bengali|thai|arabic|nastaliq' | sort | head -30
       - name: Play the ads check
         run: |
           mkdir -p /tmp/shots; set +e

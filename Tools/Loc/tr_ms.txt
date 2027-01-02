@@ -117,20 +117,6 @@ Lampu tidur! Ia menerangi petaknya dan empat petak di sekelilingnya. Itu dikira 
 Kucing yang suka gelap mahu jauh dari lampu tidur.
 Kucing ini membawa bebola benang. Ia dikira sebagai benang untuk semua kucing lain.
 Selendang panjang perlukan dua petak. Seperti semua mainan, ia tidak dikira sebagai kucing.
-Semua tahap
-{0} lagi tahap dalam {1} bab
-Semua kucing dan mainan
-Tiada iklan. Tiada pemasa. Bayar sekali.
-Bab 1 dan Tahap Harian kekal percuma.
-Buka semuanya
-Pulihkan pembelian
-Bukan sekarang
-Buka semua tahap
-Semua tahap dibuka
-Terima kasih! Semua tahap sudah dibuka.
-Versi ujian: tiada kedai disambungkan, jadi ini percuma.
-Kedai tidak tersedia sekarang.
-Tiada apa untuk dipulihkan.
 Tidur Pertama
 Benang dan Stoking
 Buka Lipatan
@@ -168,7 +154,7 @@ Permainan oleh {0}
 Fon
 Privasi
 Dibuat dengan kasih sayang untuk kucing dan orang yang menyayangi mereka.
-Nyatto tiada iklan dan tiada penjejakan, dan tidak mengumpul sebarang maklumat peribadi. Kemajuan anda disimpan pada peranti anda dan, jika anda menggunakannya, dalam sandaran iCloud atau Google anda sendiri.
+Nyatto percuma dan memaparkan iklan daripada Google AdMob. Kami hanya meminta iklan yang sesuai untuk semua peringkat umur, dan iklan tidak pernah dipilih berdasarkan minat anda. Untuk memaparkan iklan, Google menerima butiran teknikal seperti alamat IP dan jenis peranti anda. Permainan ini sendiri tidak mengumpul sebarang maklumat peribadi. Kemajuan anda disimpan pada peranti anda dan, jika anda menggunakannya, dalam sandaran iCloud atau Google anda sendiri.
 Kertas dinding
 Habiskan bab {0}
 Simpan

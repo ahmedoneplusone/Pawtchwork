@@ -5,7 +5,6 @@ using Pawtchwork;
 string[] a = System.IO.File.ReadAllText(@"D:\Unity\_pawtools\arg.txt").Trim().Split(',');
 int coat = int.Parse(a[0]); var toy = (ToyKind)System.Enum.Parse(typeof(ToyKind), a[1]); int idx = int.Parse(a[2]);
 string shape = a.Length > 3 ? a[3] : "L3"; int tx = a.Length > 4 ? int.Parse(a[4]) : 1, tz = a.Length > 5 ? int.Parse(a[5]) : 1;
-SaveData.FullGame = true;
 var who = Cast.All[coat];
 who.eyeSize = Mathf.Max(who.eyeSize, 1.5f); who.sparkle = 1f; who.lid = 0f; who.lidTilt = 0f; who.lowerLid = 0f; who.pupil = Mathf.Max(who.pupil, 1.05f); who.blush = 1.3f;
 who.restL = new Vector2(0f, 0.04f); who.restR = new Vector2(0f, 0.04f); who.brow = 0f;

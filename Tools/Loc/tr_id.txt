@@ -117,20 +117,6 @@ Lampu tidur! Ia menerangi kotaknya dan empat kotak di sekitarnya. Itu dihitung s
 Kucing yang suka gelap ingin jauh dari lampu tidur.
 Kucing ini membawa bola benang. Itu dihitung sebagai benang bagi semua kucing lain.
 Syal panjang butuh dua kotak. Seperti semua mainan, ia tidak dihitung sebagai kucing.
-Semua level
-{0} level lagi dalam {1} bab
-Semua kucing dan mainan
-Tanpa iklan. Tanpa waktu. Bayar sekali.
-Bab 1 dan Level Harian tetap gratis.
-Buka semuanya
-Pulihkan pembelian
-Nanti saja
-Buka semua level
-Semua level terbuka
-Terima kasih! Semua level sudah terbuka.
-Versi uji: tidak ada toko yang terhubung, jadi ini gratis.
-Toko sedang tidak tersedia.
-Tidak ada yang dipulihkan.
 Tidur Siang Pertama
 Benang dan Kaus Kaki
 Buka Lipatannya
@@ -168,7 +154,7 @@ Game oleh {0}
 Font
 Privasi
 Dibuat dengan cinta untuk kucing dan orang-orang yang menyayanginya.
-Nyatto tidak punya iklan dan pelacakan, dan tidak mengumpulkan informasi pribadi apa pun. Progresmu disimpan di perangkatmu dan, jika kamu memakainya, di cadangan iCloud atau Google milikmu.
+Nyatto gratis dan menampilkan iklan dari Google AdMob. Kami hanya meminta iklan yang cocok untuk segala usia, dan iklan tidak pernah dipilih berdasarkan minatmu. Untuk menampilkan iklan, Google menerima data teknis seperti alamat IP dan jenis perangkatmu. Gamenya sendiri tidak mengumpulkan informasi pribadi apa pun. Progresmu disimpan di perangkatmu dan, jika kamu memakainya, di cadangan iCloud atau Google milikmu.
 Wallpaper
 Selesaikan bab {0}
 Simpan

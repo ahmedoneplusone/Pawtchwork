@@ -21,7 +21,6 @@ public sealed class PlayCheck : MonoBehaviour
     {
         Directory.CreateDirectory(Dir);
         PlayerPrefs.DeleteAll();
-        SaveData.FullGame = true;
         Application.logMessageReceived += (m, st, t) =>
         {
             if (t == LogType.Log || t == LogType.Warning) return;
@@ -182,7 +181,6 @@ public sealed class PlayCheck : MonoBehaviour
         yield return Open("t06_daily", "ShowDaily");
         yield return Open("t07_show", "ShowCatShow");
         yield return Open("t08_studio", "ShowStudio");
-        yield return Open("t09_unlock", "ShowUnlock");
         Call(U, "ShowLetter", 0); yield return W(1.4f); yield return Shot("t10_letter"); U.CloseOpenPanel(); yield return W(0.8f);
 
         // every place at its different hours
@@ -416,6 +414,111 @@ public sealed class PlayCheck : MonoBehaviour
         void OnAudioFilterRead(float[] d, int channels) { if (On) lock (Data) Data.AddRange(d); }
     }
 
+    // ---------------------------------------------------------------- the ad after a finished level, with a pretend one
+    sealed class FakeAd : Ads.IProvider
+    {
+        public bool ready = true, opens = true, breaks; public float lasts = 1f;
+        public int shows, tooEarly;
+        public bool Ready => ready;
+        public void Tick() { }
+        public void Show(System.Action opened, System.Action closed)
+        {
+            shows++;
+            if (G.Current != GameController.State.Won || CardUp || Time.realtimeSinceStartup - _wonAt < 2.5f) tooEarly++;
+            if (breaks) throw new System.Exception("a pretend ad that breaks");
+            if (opens) _me.StartCoroutine(Run(opened, closed));      // else: an ad that never comes up
+        }
+        IEnumerator Run(System.Action opened, System.Action closed)
+        {
+            yield return W(0.2f); opened();
+            yield return W(lasts); closed();
+        }
+    }
+    static PlayCheck _me;
+    static float _wonAt;
+    static bool CardUp => ((RectTransform)typeof(GameUI).GetField("_win", Any).GetValue(U)).gameObject.activeSelf;
+    static void Expect(bool ok, string what) { if (ok) { Say("ads: " + what); return; } _errors++; Say("ERROR ads: NOT TRUE: " + what); }
+
+    // plays a level to its win card; how many ads it brought
+    IEnumerator Finish(FakeAd ad, int level, string what, int want)
+    {
+        int before = ad != null ? ad.shows : 0;
+        yield return Level(level);
+        if (ad != null && ad.shows != before) Expect(false, what + ": no ad at the start of the level");
+        for (int h = 0; h < 60 && G.Current == GameController.State.Playing; h++) { G.Hint(); G.Hint(); yield return W(0.15f); }
+        float end = Time.realtimeSinceStartup + 6f;
+        while (G.Current == GameController.State.Playing && Time.realtimeSinceStartup < end) yield return null;
+        _wonAt = Time.realtimeSinceStartup;
+        while (!CardUp && Time.realtimeSinceStartup - _wonAt < 20f) yield return null;
+        int got = ad != null ? ad.shows - before : 0;
+        Expect(G.Current == GameController.State.Won && CardUp && got == want && (ad == null || ad.tooEarly == 0),
+            what + ": " + got + " ad(s), win card after " + (Time.realtimeSinceStartup - _wonAt).ToString("0.0") + " s" + (ad != null && ad.tooEarly > 0 ? ", TOO EARLY" : ""));
+    }
+
+    IEnumerator Back(UnityEngine.InputSystem.Keyboard kb)
+    {
+        UnityEngine.InputSystem.InputSystem.QueueStateEvent(kb, new UnityEngine.InputSystem.LowLevel.KeyboardState(UnityEngine.InputSystem.Key.Escape)); yield return null; yield return null;
+        UnityEngine.InputSystem.InputSystem.QueueStateEvent(kb, new UnityEngine.InputSystem.LowLevel.KeyboardState()); yield return W(1.5f);
+    }
+
+    IEnumerator AdsCheck()
+    {
+        _me = this;
+        SaveData.ResetProgress(); SaveData.OwnAsked = true;
+        Expect(Ads.Provider == null, "none outside a phone");
+        yield return Finish(null, 0, "no ads set up, 1-1", 0);
+
+        var ad = new FakeAd(); Ads.Provider = ad;
+        yield return Finish(ad, 0, "1-1, the first level", 1);
+        int n = ad.shows;
+        G.NextLevel(); yield return W(3f);
+        Expect(ad.shows == n && G.Level.id == "1-2" && G.Current == GameController.State.Playing, "Next level goes straight on to 1-2");
+        G.RestartLevel(); yield return W(3f); Expect(ad.shows == n && G.Current == GameController.State.Playing, "none on Start over");
+        yield return Level(11);
+        for (int h = 0; h < 12 && !G.CanSkip; h++) { G.Hint(); yield return W(0.5f); }
+        G.SkipLevel(); yield return W(3f); Expect(ad.shows == n && G.LevelIndex == 12 && G.Current == GameController.State.Playing, "none on Skip for now");
+        yield return Finish(ad, 1, "1-2", 1);
+        n = ad.shows; G.RestartLevel(); yield return W(3f); Expect(ad.shows == n && G.Current == GameController.State.Playing, "none on Again");
+        yield return Finish(ad, GameController.DailyBase, "a Daily Level", 1);
+        yield return Finish(ad, 2000, "a Cat Show", 1);
+
+        // the back button waits while an ad is up, and works again on the win card
+        // (the cloud's window never has the focus)
+        UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior = UnityEngine.InputSystem.InputSettings.BackgroundBehavior.IgnoreFocus;
+        var kb = UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>();
+        ad.lasts = 4f; n = ad.shows;
+        yield return Level(2);
+        for (int h = 0; h < 60 && G.Current == GameController.State.Playing; h++) { G.Hint(); G.Hint(); yield return W(0.15f); }
+        _wonAt = Time.realtimeSinceStartup;
+        while (ad.shows == n && Time.realtimeSinceStartup - _wonAt < 15f) yield return null;
+        yield return W(0.5f); yield return Back(kb);
+        bool stayed = G.Current == GameController.State.Won && !CardUp;
+        while (!CardUp && Time.realtimeSinceStartup - _wonAt < 30f) yield return null;
+        yield return W(1f); yield return Back(kb);
+        bool works = G.Current == GameController.State.LevelSelect;
+        if (works) Expect(stayed, "the back button waits for the ad, then opens the map"); else Say("ads: the back button could not be pressed here");
+        ad.lasts = 1f;
+
+        // whatever goes wrong with an ad, the win card comes
+        ad.ready = false; yield return Finish(ad, 3, "none waiting", 0);
+        ad.ready = true; ad.breaks = true; yield return Finish(ad, 4, "an ad that breaks", 1);
+        ad.breaks = false; ad.opens = false; yield return Finish(ad, 5, "an ad that never comes up", 1);
+        ad.opens = true;
+
+        // no lock after the first chapter
+        for (int i = 0; i < 9; i++) SaveData.MarkDone(LevelData.All[i].id);
+        yield return Finish(ad, 9, "1-10, the end of the first chapter", 1);
+        G.NextLevel(); yield return W(3f);
+        Expect(G.Level.id == "2-1" && G.Current == GameController.State.Playing && SaveData.IsUnlocked(10), "chapter 2 starts right after 1-10");
+        yield return Finish(ad, LevelData.All.Length - 1, LevelData.All[LevelData.All.Length - 1].id + ", the last level", 1);
+
+        Expect(AdTiming.RetryAfter(1) == 15f && AdTiming.RetryAfter(3) == 60f && AdTiming.RetryAfter(20) == 600f, "asks again after 15 s, 60 s, at most 10 minutes");
+        var now = new System.DateTime(2027, 1, 2, 12, 0, 0);
+        Expect(AdTiming.Fresh(now.AddMinutes(-54), now) && !AdTiming.Fresh(now.AddMinutes(-56), now) && !AdTiming.Fresh(now.AddMinutes(5), now), "an ad is good for 55 minutes");
+        Ads.Provider = null;
+        SaveData.ResetProgress();
+    }
+
     static Vector2 _hand;
     static int CountPlaced() { int n = 0; if (G.Cats != null) foreach (var c in G.Cats) if (c.Placed) n++; return n; }
 
@@ -454,6 +557,13 @@ public sealed class PlayCheck : MonoBehaviour
             yield break;
         }
 
+        if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-ads") >= 0)
+        {
+            yield return Size(540, 960); yield return AdsCheck();
+            Say("DONE errors " + _errors + " overlaps " + _overlaps);
+            Application.Quit(0);
+            yield break;
+        }
         if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-tour") >= 0) { yield return Tour(); yield break; }
         if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-concept") >= 0) { yield return Concept(); yield break; }
 
@@ -514,6 +624,9 @@ public sealed class PlayCheck : MonoBehaviour
         Check("studio"); yield return Shot("46_studio");
         G.LeaveStudio(); yield return W(2.5f);
         G.GoHome(); yield return W(10f); yield return Shot("47_cat_home"); G.LeaveHome(); yield return W(2.5f);
+
+        // the ads, and no lock after chapter 1
+        yield return Size(540, 960); yield return AdsCheck(); yield return Size(1080, 1920);
 
         // the recordings
         Say("mews " + Resources.LoadAll<AudioClip>("Audio/Cat").Length + " cat clips load");

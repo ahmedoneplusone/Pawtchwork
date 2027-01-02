@@ -9,7 +9,7 @@ namespace Pawtchwork
 {
     // Settings comforts:
     //  - music and sound volume sliders (in Settings and the pause card), saved when let go;
-    //  - About: version, who made it, the fonts' licence and what the game does with your data (nothing);
+    //  - About: version, who made it, the fonts' licence and what happens with your data (the ads' share of it included);
     //  - Larger text: every label 15% bigger (labels made later are caught by a scan once a second);
     //  - Left-handed: the level's buttons, title card, tip, Helping Paws badge and cat strip change sides.
     public sealed partial class GameUI
@@ -23,7 +23,7 @@ namespace Pawtchwork
         bool _handedNow;
 
         const string AboutLove = "Made with love for cats and the people who love them.";
-        const string PrivacyText = "Nyatto has no ads and no tracking, and collects no personal information. Your progress is saved on your device and, if you use them, in your own iCloud or Google backup.";
+        const string PrivacyText = "Nyatto is free and shows ads from Google AdMob. We only ask for ads that suit all ages, and they are never picked from your interests. To show an ad, Google receives technical details such as your IP address and device type. The game itself collects no personal information. Your progress is saved on your device and, if you use them, in your own iCloud or Google backup.";
 
         // ------------------------------------------------------------------ volume sliders
         void AddSlider(RectTransform card, float y, string label, string icon, Func<float> get, Action<float> set)
@@ -129,9 +129,9 @@ namespace Pawtchwork
             var privH = UiKit.Label(card, "PrivacyTitle", "Privacy", 46, UiKit.Line, true);
             UiKit.Place(privH.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, y), new Vector2(740, 64));
             y -= 70f;
-            var priv = UiKit.Label(card, "Privacy", PrivacyText, 32, UiKit.Line, false);
+            var priv = UiKit.Label(card, "Privacy", PrivacyText, 32, UiKit.Line, false, TextAlignmentOptions.Top);
             priv.enableAutoSizing = true; priv.fontSizeMin = 22; priv.fontSizeMax = 32;
-            UiKit.Place(priv.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, y), new Vector2(740, 230));
+            UiKit.Place(priv.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, y), new Vector2(740, 450));
             _aboutFonts = UiKit.Label(card, "Fonts", "", 26, Palette.InkSoft, false);
             UiKit.Place(_aboutFonts.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 170), new Vector2(760, 76));
             var close = UiKit.Button(card, "Close", "Back", Palette.UiButton, new Vector2(360, 104), 46);

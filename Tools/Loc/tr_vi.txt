@@ -117,20 +117,6 @@ Bạn bè phải chạm nhau. Ôm đồ chơi thì không tính.
 Mèo thích bóng tối muốn tránh xa đèn ngủ.
 Chú mèo này mang một cuộn len. Nó được tính là cuộn len cho mọi chú mèo khác.
 Khăn quàng dài chiếm hai ô. Như mọi đồ chơi, nó không được tính là mèo.
-Tất cả các màn
-Thêm {0} màn trong {1} chương
-Mọi chú mèo và món đồ chơi
-Không quảng cáo. Không tính giờ. Trả một lần.
-Chương 1 và Màn hôm nay vẫn miễn phí.
-Mở khóa tất cả
-Khôi phục giao dịch mua
-Để sau
-Mở khóa tất cả các màn
-Đã mở khóa tất cả các màn
-Cảm ơn bạn! Mọi màn đã mở.
-Bản thử nghiệm: chưa kết nối cửa hàng nên miễn phí.
-Cửa hàng hiện không khả dụng.
-Không có gì để khôi phục.
 Giấc ngủ đầu tiên
 Len và tất
 Mở ra vui vẻ
@@ -168,7 +154,7 @@ Một trò chơi của {0}
 Phông chữ
 Quyền riêng tư
 Làm bằng cả tấm lòng cho những chú mèo và những người yêu mèo.
-Nyatto không có quảng cáo, không theo dõi và không thu thập thông tin cá nhân nào. Tiến trình của bạn được lưu trên thiết bị và, nếu bạn dùng, trong bản sao lưu iCloud hoặc Google của chính bạn.
+Nyatto miễn phí và hiển thị quảng cáo từ Google AdMob. Chúng tôi chỉ yêu cầu quảng cáo phù hợp với mọi lứa tuổi, và quảng cáo không bao giờ được chọn theo sở thích của bạn. Để hiển thị quảng cáo, Google nhận các thông tin kỹ thuật như địa chỉ IP và loại thiết bị của bạn. Bản thân trò chơi không thu thập thông tin cá nhân nào. Tiến trình của bạn được lưu trên thiết bị và, nếu bạn dùng, trong bản sao lưu iCloud hoặc Google của chính bạn.
 Hình nền
 Hoàn thành chương {0}
 Lưu

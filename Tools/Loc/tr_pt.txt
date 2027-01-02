@@ -117,20 +117,6 @@ Uma luzinha! Ela ilumina o próprio quadrado e os quatro ao redor. Isso conta co
 Gatos que gostam do escuro querem ficar longe da luzinha.
 Este gato carrega um novelo. Ele conta como novelo para todos os outros gatos.
 Um cachecol comprido ocupa dois quadrados. Como todo brinquedo, não conta como o gato.
-Todos os níveis
-Mais {0} níveis em {1} capítulos
-Todos os gatos e brinquedos
-Sem anúncios. Sem pressa. Pague uma vez.
-O capítulo 1 e o Nível do dia continuam grátis.
-Desbloquear tudo
-Restaurar compra
-Agora não
-Desbloquear todos os níveis
-Todos os níveis desbloqueados
-Obrigado! Todos os níveis estão abertos.
-Versão de teste: não há loja conectada, então é grátis.
-A loja não está disponível agora.
-Nada para restaurar.
 Primeiras sonecas
 Lã e meias
 Desdobre a diversão
@@ -168,7 +154,7 @@ Um jogo de {0}
 Fontes
 Privacidade
 Feito com carinho para os gatos e para quem os ama.
-Nyatto não tem anúncios nem rastreamento e não coleta nenhuma informação pessoal. Seu progresso fica salvo no seu aparelho e, se você usar, no seu próprio backup do iCloud ou do Google.
+Nyatto é grátis e mostra anúncios do Google AdMob. Só pedimos anúncios adequados para todas as idades, e eles nunca são escolhidos pelos seus interesses. Para mostrar um anúncio, o Google recebe dados técnicos, como o seu endereço IP e o tipo de aparelho. O jogo em si não coleta nenhuma informação pessoal. Seu progresso fica salvo no seu aparelho e, se você usar, no seu próprio backup do iCloud ou do Google.
 Papéis de parede
 Termine o capítulo {0}
 Salvar

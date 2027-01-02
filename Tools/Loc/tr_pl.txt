@@ -117,20 +117,6 @@ Lampka nocna! Oświetla swoje pole i cztery wokół. To liczy się jako ciepłe 
 Koty, które lubią ciemność, chcą być z dala od lampki nocnej.
 Ten kot niesie kłębek wełny. Liczy się on jako kłębek dla wszystkich innych kotów.
 Długi szalik zajmuje dwa pola. Jak każda zabawka, nie liczy się jako kot.
-Wszystkie poziomy
-Jeszcze {0} poziomów w {1} rozdziałach
-Wszystkie koty i zabawki
-Bez reklam. Bez limitu czasu. Płacisz raz.
-Rozdział 1 i Poziom dnia pozostają darmowe.
-Odblokuj wszystko
-Przywróć zakup
-Nie teraz
-Odblokuj wszystkie poziomy
-Wszystkie poziomy odblokowane
-Dziękujemy! Wszystkie poziomy są otwarte.
-Wersja testowa: sklep nie jest podłączony, więc to nic nie kosztuje.
-Sklep jest teraz niedostępny.
-Nie ma czego przywracać.
 Pierwsze drzemki
 Włóczka i skarpetki
 Rozłóż i baw się
@@ -168,7 +154,7 @@ Gra od {0}
 Czcionki
 Prywatność
 Zrobione z miłością dla kotów i ludzi, którzy je kochają.
-Nyatto nie ma reklam ani śledzenia i nie zbiera żadnych danych osobowych. Twoje postępy są zapisywane na urządzeniu oraz, jeśli z nich korzystasz, w Twojej własnej kopii iCloud lub Google.
+Nyatto jest darmowe i wyświetla reklamy z Google AdMob. Prosimy tylko o reklamy odpowiednie dla każdego wieku i nigdy nie są one dobierane według Twoich zainteresowań. Aby można było wyświetlić reklamę, Google otrzymuje dane techniczne, takie jak Twój adres IP i typ urządzenia. Sama gra nie zbiera żadnych danych osobowych. Twoje postępy są zapisywane na urządzeniu oraz, jeśli z nich korzystasz, w Twojej własnej kopii iCloud lub Google.
 Tapety
 Ukończ rozdział {0}
 Zapisz

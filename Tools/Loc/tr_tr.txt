@@ -117,20 +117,6 @@ Gece lambası! Kendi karesini ve çevresindeki dört kareyi aydınlatır. Bu, s�
 Karanlığı seven kediler gece lambasından uzak durmak ister.
 Bu kedi bir yün yumağı taşıyor. Diğer tüm kediler için yumak sayılır.
 Uzun atkı iki kare kaplar. Her oyuncak gibi o da kedi sayılmaz.
-Tüm seviyeler
-{1} bölümde {0} seviye daha
-Bütün kediler ve oyuncaklar
-Reklam yok. Süre yok. Bir kez öde.
-1. bölüm ve Günün Seviyesi ücretsiz kalır.
-Hepsini aç
-Satın almayı geri yükle
-Şimdi değil
-Tüm seviyeleri aç
-Tüm seviyeler açıldı
-Teşekkürler! Bütün seviyeler açık.
-Test sürümü: mağaza bağlı değil, bu yüzden ücretsiz.
-Mağaza şu anda kullanılamıyor.
-Geri yüklenecek bir şey yok.
 İlk Şekerlemeler
 Yün ve Çoraplar
 Aç ve Eğlen
@@ -168,7 +154,7 @@ Hakkında
 Yazı tipleri
 Gizlilik
 Kediler ve onları sevenler için sevgiyle yapıldı.
-Nyatto'da reklam ve izleme yoktur, hiçbir kişisel bilgi toplanmaz. İlerlemen cihazında ve kullanıyorsan kendi iCloud veya Google yedeğinde saklanır.
+Nyatto ücretsizdir ve Google AdMob reklamları gösterir. Yalnızca her yaşa uygun reklamlar isteriz ve reklamlar asla ilgi alanlarına göre seçilmez. Reklam gösterilebilmesi için Google, IP adresin ve cihaz türün gibi teknik bilgileri alır. Oyunun kendisi hiçbir kişisel bilgi toplamaz. İlerlemen cihazında ve kullanıyorsan kendi iCloud veya Google yedeğinde saklanır.
 Duvar kağıtları
 {0}. bölümü bitir
 Kaydet

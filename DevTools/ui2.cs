@@ -7,9 +7,6 @@ string r = a;
 if (a.StartsWith("lang:")) { Loc.Choose(a.Substring(5)); r += " -> " + Loc.Current.code; GameUI.I.SendMessage("RefreshTitle", SendMessageOptions.DontRequireReceiver); }
 else if (a == "langs") GameUI.I.SendMessage("ShowLanguages", true);
 else if (a == "daily") GameUI.I.ShowDaily(true);
-else if (a == "unlock") GameUI.I.ShowUnlock(true);
-else if (a == "buy") Shop.Buy((ok, m) => { });
-else if (a.StartsWith("own:")) { SaveData.FullGame = a == "own:1"; }
 else if (a.StartsWith("level:")) GameController.I.StartLevel(int.Parse(a.Substring(6)));
 else if (a == "title") GameController.I.GoToTitle();
 else if (a == "settings") GameUI.I.ShowSettings(true);
@@ -31,7 +28,7 @@ else if (a == "showclose") GameUI.I.ShowCatShow(false);
 else if (a == "showplay") GameController.I.StartShow();
 else if (a.StartsWith("showfake:")) { int w0 = GameController.ShowWeek(System.DateTime.Now); var st = a.Substring(9).Split(','); for (int i = 0; i < st.Length; i++) SaveData.MarkShow(w0 - 1 - i, int.Parse(st[i])); r += " marked " + st.Length; }
 else if (a == "showreset") { int w0 = GameController.ShowWeek(System.DateTime.Now); for (int i = 0; i <= w0; i++) PlayerPrefs.DeleteKey("paw.show." + i); }
-else if (a == "closeall") { GameUI.I.ShowSettings(false); GameUI.I.ShowDaily(false); GameUI.I.ShowUnlock(false); GameUI.I.ShowOwnCat(false); GameUI.I.ShowCatShow(false); }
+else if (a == "closeall") { GameUI.I.ShowSettings(false); GameUI.I.ShowDaily(false); GameUI.I.ShowOwnCat(false); GameUI.I.ShowCatShow(false); }
 else if (a == "map" || a == "mapend" || a == "maptop")
 {
     GameController.I.GoToLevelSelect();

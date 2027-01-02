@@ -1,0 +1,199 @@
+size 1080 2340
+wait 2
+set OwnAsked true
+lang en
+wait 0.6
+ui ShowSettings true
+wait 2
+shot set_en
+ui ShowAbout true
+wait 2.2
+shot about_en
+ui ShowAbout false
+wait 0.5
+ui ShowSettings false
+wait 0.5
+lang ar
+wait 0.6
+ui ShowSettings true
+wait 2
+shot set_ar
+ui ShowAbout true
+wait 2.2
+shot about_ar
+ui ShowAbout false
+wait 0.5
+ui ShowSettings false
+wait 0.5
+lang es
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_es
+ui ShowAbout false
+wait 0.5
+lang pt
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_pt
+ui ShowAbout false
+wait 0.5
+lang fr
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_fr
+ui ShowAbout false
+wait 0.5
+lang de
+wait 0.6
+ui ShowSettings true
+wait 2
+shot set_de
+ui ShowAbout true
+wait 2.2
+shot about_de
+ui ShowAbout false
+wait 0.5
+ui ShowSettings false
+wait 0.5
+lang it
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_it
+ui ShowAbout false
+wait 0.5
+lang ru
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_ru
+ui ShowAbout false
+wait 0.5
+lang tr
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_tr
+ui ShowAbout false
+wait 0.5
+lang pl
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_pl
+ui ShowAbout false
+wait 0.5
+lang zh-Hans
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_zh-Hans
+ui ShowAbout false
+wait 0.5
+lang zh-Hant
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_zh-Hant
+ui ShowAbout false
+wait 0.5
+lang ja
+wait 0.6
+ui ShowSettings true
+wait 2
+shot set_ja
+ui ShowAbout true
+wait 2.2
+shot about_ja
+ui ShowAbout false
+wait 0.5
+ui ShowSettings false
+wait 0.5
+lang ko
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_ko
+ui ShowAbout false
+wait 0.5
+lang hi
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_hi
+ui ShowAbout false
+wait 0.5
+lang bn
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_bn
+ui ShowAbout false
+wait 0.5
+lang ur
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_ur
+ui ShowAbout false
+wait 0.5
+lang id
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_id
+ui ShowAbout false
+wait 0.5
+lang ms
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_ms
+ui ShowAbout false
+wait 0.5
+lang vi
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_vi
+ui ShowAbout false
+wait 0.5
+lang th
+wait 0.6
+ui ShowAbout true
+wait 2.2
+shot about_th
+ui ShowAbout false
+wait 0.5
+prog 10
+lang en
+g GoToLevelSelect
+wait 9
+shot map_en
+lv 2-1
+wait 7
+shot level21_en
+win
+wait 4
+shot asleep_en
+wait 9
+shot win_en
+g GoToTitle
+wait 5
+lang ar
+g GoToLevelSelect
+wait 9
+shot map_ar
+lv 2-1
+wait 7
+shot level21_ar
+win
+wait 4
+shot asleep_ar
+wait 9
+shot win_ar
+g GoToTitle
+wait 5

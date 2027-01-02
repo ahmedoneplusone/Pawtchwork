@@ -35,7 +35,7 @@ namespace Pawtchwork
         bool AnyPanelOpen() =>
             (_settings != null && _settings.gameObject.activeSelf) || (_album != null && _album.gameObject.activeSelf) ||
             (_memories != null && _memories.gameObject.activeSelf) || (_walls != null && _walls.gameObject.activeSelf) ||
-            (_daily != null && _daily.gameObject.activeSelf) || (_unlock != null && _unlock.gameObject.activeSelf) ||
+            (_daily != null && _daily.gameObject.activeSelf) ||
             (_show != null && _show.gameObject.activeSelf) || (_studio != null && _studio.gameObject.activeSelf) ||
             (_decor != null && _decor.gameObject.activeSelf);
 

@@ -14,7 +14,7 @@ namespace Pawtchwork
         }
 
         // Android's back button: close the panel that is open over the title or the map (album, daily, settings,
-        // languages, unlock) instead of leaving the screen; false when nothing was open
+        // languages) instead of leaving the screen; false when nothing was open
         public bool CloseOpenPanel()
         {
             if (_langs != null && _langs.gameObject.activeSelf) { ShowLanguages(false); return true; }
@@ -29,7 +29,6 @@ namespace Pawtchwork
             if (_daily != null && _daily.gameObject.activeSelf) { ShowDaily(false); return true; }
             if (_show != null && _show.gameObject.activeSelf) { ShowCatShow(false); return true; }
             if (_studio != null && _studio.gameObject.activeSelf) { ShowStudio(false); return true; }
-            if (_unlock != null && _unlock.gameObject.activeSelf) { ShowUnlock(false); return true; }
             if (_settings != null && _settings.gameObject.activeSelf) { ShowSettings(false); return true; }
             return false;
         }

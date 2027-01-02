@@ -82,6 +82,7 @@ namespace Pawtchwork
         void Start()
         {
             ShowTitle(true);
+            Ads.Start();            // one ad after each finished level (Ads.cs)
         }
 
         void BuildWorld()
@@ -181,8 +182,6 @@ namespace Pawtchwork
 
         public void StartLevel(int index)
         {
-            // past the free chapter the unlock screen comes first
-            if (!Shop.CanPlay(index)) { GameUI.I.ShowUnlock(true); return; }
             GameAudio.I?.Whoosh();
             GameUI.I.Transition(() =>
             {
@@ -626,6 +625,7 @@ namespace Pawtchwork
 
         void Update()
         {
+            Ads.Tick();
             if (Screen.width != _laidOutFor.x || Screen.height != _laidOutFor.y) Relayout();
             if (_introT < 1f) { _introT = Mathf.Min(1f, _introT + Time.unscaledDeltaTime / 1.7f); if (!_orbit) ApplyCamera(_camYaw); }
             Glints();
@@ -685,7 +685,7 @@ namespace Pawtchwork
                 case State.Playing: Pause(); break;
                 case State.Paused: Resume(); break;
                 case State.LevelSelect: if (!GameUI.I.CloseOpenPanel()) GoToTitle(); break;
-                case State.Won: if (!GameUI.I.CloseOpenPanel()) GoToLevelSelect(); break;
+                case State.Won: if (!Ads.Up && !GameUI.I.CloseOpenPanel()) GoToLevelSelect(); break;
                 case State.Title:
                     if (_wallView) LeaveWallpaper();
                     else if (_homeView) { if (!GameUI.I.CloseOpenPanel()) LeaveHome(); }

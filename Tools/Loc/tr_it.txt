@@ -117,20 +117,6 @@ Una lucina! Illumina la sua casella e le quattro intorno. Conta come posto caldo
 I gatti che amano il buio vogliono stare lontani dalla lucina.
 Questo gatto porta un gomitolo. Conta come gomitolo per tutti gli altri gatti.
 Una sciarpa lunga occupa due caselle. Come ogni giocattolo, non conta come il gatto.
-Tutti i livelli
-Altri {0} livelli in {1} capitoli
-Tutti i gatti e i giocattoli
-Niente pubblicità. Niente timer. Paghi una volta.
-Il capitolo 1 e il Livello del giorno restano gratis.
-Sblocca tutto
-Ripristina acquisto
-Non ora
-Sblocca tutti i livelli
-Tutti i livelli sbloccati
-Grazie! Tutti i livelli sono aperti.
-Versione di prova: nessuno store collegato, quindi è gratis.
-Lo store non è disponibile in questo momento.
-Niente da ripristinare.
 Primi pisolini
 Lana e calzini
 Apri e divertiti
@@ -168,7 +154,7 @@ Un gioco di {0}
 Caratteri
 Privacy
 Fatto con amore per i gatti e per chi li ama.
-Nyatto non ha pubblicità né tracciamento e non raccoglie dati personali. I tuoi progressi vengono salvati sul dispositivo e, se li usi, nel tuo backup iCloud o Google.
+Nyatto è gratis e mostra annunci di Google AdMob. Chiediamo solo annunci adatti a tutte le età, mai scelti in base ai tuoi interessi. Per mostrare un annuncio, Google riceve dati tecnici, come il tuo indirizzo IP e il tipo di dispositivo. Il gioco in sé non raccoglie dati personali. I tuoi progressi vengono salvati sul dispositivo e, se li usi, nel tuo backup iCloud o Google.
 Sfondi
 Finisci il capitolo {0}
 Salva

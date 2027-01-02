@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Pawtchwork
 {
     // A quiet win: the buttons, names and wishes go away, the camera moves in on the mat, the light goes down and the
-    // cats fall asleep one after another; then a photo of it drops onto the win card.
+    // cats fall asleep one after another; then the ad, if there is one (Ads.cs), and a photo of the nap drops onto the win card.
     public sealed partial class GameController
     {
         bool _winView;
@@ -39,6 +39,7 @@ namespace Pawtchwork
             yield return new WaitForSeconds(1.25f);
             foreach (var cv in _cats) cv.SleepyZ();
             yield return new WaitForSeconds(0.35f);
+            yield return Ads.AfterLevel();
             var photo = WinPhoto();
             GameUI.I.Flash();
             GameAudio.I?.Pop();

@@ -382,15 +382,11 @@ namespace Pawtchwork
             return card;
         }
 
-        RectTransform _settingsCard;
-        float _settingsTall;
         void BuildSettings()
         {
             int rows = Notify.Supported ? 8 : 7;
             const float top = -112f, step = 116f;
-            var card = Modal("Settings", "Settings", Sky, 112f + rows * step + 452f, out _settings);
-            _settingsCard = card; _settingsTall = card.sizeDelta.y;
-            BuildUnlockRow(card, 316);
+            var card = Modal("Settings", "Settings", Sky, 112f + rows * step + 326f, out _settings);
             AddSlider(card, top, "Music", "music", () => SaveData.MusicVol, v => SaveData.MusicVol = v);
             AddSlider(card, top - step, "Sounds", "sound", () => SaveData.SfxVol, v => SaveData.SfxVol = v);
             AddToggle(card, top - 2 * step, "Haptics", "vibrate", () => SaveData.Haptics, v => SaveData.Haptics = v);

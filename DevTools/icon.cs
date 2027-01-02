@@ -25,7 +25,6 @@ if (p[0] == "setup")
     var extra = new CatDef { name = "x", coat = (coat + 5) % 14, shape = "M1", solAnchor = new Vector2Int(2, 2), solRot = 0, wishes = new Wish[0] };
     var def = new LevelDef { id = LevelData.All[idx].id, title = "", tip = "", chapter = LevelData.All[idx].chapter, paws = 0, rows = small ? new[] { ".s", ".." } : new[] { ".ss", "..s", "..." }, cats = new[] { hero } };
     LevelData.All[idx] = def;
-    SaveData.FullGame = true;
     Time.timeScale = 1f;
     gc.StartLevel(idx);
     r += " started " + def.id;

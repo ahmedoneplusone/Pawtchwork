@@ -200,13 +200,6 @@ namespace Pawtchwork
             PlayerPrefs.SetInt(Prefix + "letter." + coat, state);
             PlayerPrefs.Save();
         }
-        // "calm cats": fewer big moves and sparkles, for players who want less motion
-        // the one-time purchase; it is not part of "progress" and survives Reset progress
-#if UNITY_EDITOR
-        public static bool FullGame { get => true; set => SetBool("full", value); }      // the editor owns the whole game
-#else
-        public static bool FullGame { get => GetBool("full", false); set => SetBool("full", value); }
-#endif
         // the "Calm cats" switch is gone: cats always move normally (an old saved "on" is ignored)
         public static bool Calm { get => false; set { } }
 

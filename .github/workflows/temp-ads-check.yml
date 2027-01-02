@@ -1,0 +1,184 @@
+name: TEMP ads check
+# side branch only: never merged into unity-source. Makes no IPA or APK for anyone: nothing is kept.
+on:
+  push:
+    branches: [claude/ads-only]
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container:
+      image: unityci/editor:ubuntu-6000.6.8f1-ios-4
+      options: --shm-size=2g
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: Library
+          key: library-6000.6.8f1-${{ github.sha }}
+          restore-keys: library-6000.6.8f1-
+      - name: Sign in to Unity
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: sh DevTools/ci/signin.sh
+      - name: Build the test copy
+        run: |
+          sh DevTools/ci/prepare.sh play
+          set +e
+          for try in 1 2 3; do
+            unity-editor -batchmode -nographics -projectPath "$GITHUB_WORKSPACE" -executeMethod CiBuild.Linux -logFile "$RUNNER_TEMP/unity.log"
+            rc=$?
+            test $rc -eq 137 || break
+            echo "Unity was killed at its start, try $try"; sleep 20
+          done
+          grep -E "error CS|\[CI\]|Scripts have compiler errors|Error building|An error occurred while resolving" "$RUNNER_TEMP/unity.log" | sort -u | head -40
+          test $rc -eq 0 || tail -n 80 "$RUNNER_TEMP/unity.log"
+          exit $rc
+      - name: The lock file Unity wrote
+        if: always()
+        run: git -c safe.directory='*' diff -- Packages/packages-lock.json; echo; git -c safe.directory='*' status --short | grep -v CiOnly | head -20
+      - name: Fonts and a picture tool
+        run: apt-get update -qq && apt-get install -y -qq imagemagick fonts-noto-core fonts-noto-cjk > /dev/null
+      - name: Play the ads check
+        run: |
+          mkdir -p /tmp/shots; set +e
+          timeout 1500 xvfb-run -a -s "-screen 0 2200x2400x24 +extension GLX" Builds/Linux/Nyatto.x86_64 -force-glcore -screen-fullscreen 0 -screen-width 540 -screen-height 960 -logFile /tmp/shots/player.log -ads
+          echo "player exit $?"; cat /tmp/shots/report.txt; cp /tmp/shots/report.txt /tmp/ads-report.txt
+      - name: Pictures of the changed screens
+        if: always()
+        run: |
+          set +e
+          timeout 1500 xvfb-run -a -s "-screen 0 2200x2400x24 +extension GLX" Builds/Linux/Nyatto.x86_64 -force-glcore -screen-fullscreen 0 -screen-width 1080 -screen-height 2340 -logFile /tmp/shots/player2.log -script "$GITHUB_WORKSPACE/.github/temp-shots.txt"
+          echo "player exit $?"; cat /tmp/shots/report.txt
+          cd /tmp/shots; for f in *.png; do convert "$f" -resize 540x -quality 72 "${f%.png}.jpg"; done; ls -la *.jpg | awk '{print $5,$9}'
+      - name: Print the pictures
+        if: always()
+        run: cd /tmp/shots; for f in *.jpg; do echo "IMG $f"; base64 -w 4000 "$f"; echo "END $f"; done
+      - name: Result
+        run: grep -q "^DONE errors 0" /tmp/ads-report.txt
+
+  ios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container:
+      image: unityci/editor:ubuntu-6000.6.8f1-ios-4
+      options: --shm-size=2g
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: Library
+          key: library-ios-6000.6.8f1-${{ github.sha }}
+          restore-keys: |
+            library-ios-6000.6.8f1-
+            library-6000.6.8f1-
+      - name: Sign in to Unity
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: sh DevTools/ci/signin.sh
+      - name: Export the Xcode project
+        run: |
+          sh DevTools/ci/prepare.sh
+          set +e
+          for try in 1 2 3; do
+            unity-editor -batchmode -nographics -buildTarget iOS -projectPath "$GITHUB_WORKSPACE" -executeMethod CiBuild.Ios -logFile "$RUNNER_TEMP/unity.log"
+            rc=$?
+            test $rc -eq 137 || break
+            echo "Unity was killed at its start, try $try"; sleep 20
+          done
+          grep -E "error CS|\[CI\]|\[PawBuild\]|\[PawAdsBuild\]|Scripts have compiler errors|Error building|Exception|Cocoapods|pod " "$RUNNER_TEMP/unity.log" | sort -u | head -60
+          test $rc -eq 0 || tail -n 80 "$RUNNER_TEMP/unity.log"
+          cd Builds/iOS/Pawtchwork; ls; cat Podfile 2>/dev/null
+          grep -n -A1 'GADApplicationIdentifier\|NSUserTracking\|GADIsAdManager' Info.plist; grep -c 'skadnetwork' Info.plist
+          grep -n 'XCRemoteSwiftPackageReference\|minimumVersion\|exactVersion\|repositoryURL' Unity-iPhone.xcodeproj/project.pbxproj | head -20
+          find . -name '*.entitlements' -o -name 'PrivacyInfo.xcprivacy' | head
+          exit $rc
+      - run: tar -C Builds/iOS -czf /tmp/xcode.tgz Pawtchwork && ls -la /tmp/xcode.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xcode-check
+          path: /tmp/xcode.tgz
+          retention-days: 1
+          compression-level: 0
+
+  xcode:
+    needs: ios
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: xcode-check
+      - name: Compile it (no signing, no IPA, nothing kept)
+        run: |
+          mkdir proj && tar -xzf xcode.tgz -C proj && rm xcode.tgz
+          XC=$(ls -d /Applications/Xcode_*.app | grep -E 'Xcode_[0-9.]+\.app$' | sort -t_ -k2 -V | tail -1)
+          sudo xcode-select -s "$XC/Contents/Developer"; xcodebuild -version
+          cd proj/Pawtchwork
+          find . -name "*.sh" -exec chmod +x {} +
+          test -d Il2CppOutputProject/IL2CPP/build && chmod -R +x Il2CppOutputProject/IL2CPP/build
+          set +e
+          xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            COMPILER_INDEX_STORE_ENABLE=NO build > xcodebuild.log 2>&1
+          rc=$?
+          grep -E "error:|\*\* BUILD|Resolved source packages" -A4 xcodebuild.log | head -60
+          test $rc -eq 0 || tail -n 60 xcodebuild.log
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          for k in CFBundleShortVersionString CFBundleVersion MinimumOSVersion GADApplicationIdentifier NSUserTrackingUsageDescription; do echo "$k $(/usr/libexec/PlistBuddy -c "Print $k" "$APP/Info.plist" 2>&1)"; done
+          du -sh "$APP"; find "$APP" -name '*.xcprivacy' -o -name '*.bundle' | head -20
+          M="$APP/Data/Managed/Metadata/global-metadata.dat"; for s in AdMobAds AfterLevel IStore ShowUnlock "Pay once" "full_game"; do echo "$s $(grep -c -a "$s" "$M")"; done
+          exit $rc
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    container:
+      image: unityci/editor:ubuntu-6000.6.8f1-android-4
+      options: --shm-size=2g
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sign in to Unity
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: sh DevTools/ci/signin.sh
+      - name: Build it for Android (debug key, nothing kept)
+        run: |
+          df -h / | tail -1
+          # this image has no iPhone module: these two only touch iPhone exports
+          rm Assets/Pawtchwork/Scripts/Editor/PawICloudBuild.cs Assets/Pawtchwork/Scripts/Editor/PawShareBuild.cs
+          mkdir -p Assets/CiOnly/Editor
+          cat > Assets/CiOnly/Editor/CiAndroid.cs <<'C'
+          using UnityEditor; using UnityEngine;
+          public static class CiAndroid
+          {
+              public static void Apk()
+              {
+                  string msg = Pawtchwork.EditorTools.PawSetup.BuildAndroid();
+                  Debug.Log("[CI] version " + PlayerSettings.bundleVersion + " (" + PlayerSettings.Android.bundleVersionCode + ") " + msg);
+                  EditorApplication.Exit(msg.Contains("Succeeded") ? 0 : 1);
+              }
+          }
+          C
+          set +e
+          for try in 1 2 3; do
+            unity-editor -batchmode -nographics -buildTarget Android -projectPath "$GITHUB_WORKSPACE" -executeMethod CiAndroid.Apk -logFile "$RUNNER_TEMP/unity.log"
+            rc=$?
+            test $rc -eq 137 || break
+            echo "Unity was killed at its start, try $try"; sleep 20
+          done
+          grep -E "error CS|\[CI\]|\[PawBuild\]|\[PawAdsBuild\]|Scripts have compiler errors|Error building|Exception|FAILURE|What went wrong" "$RUNNER_TEMP/unity.log" | sort -u | head -60
+          test $rc -eq 0 || tail -n 120 "$RUNNER_TEMP/unity.log"
+          APK=Builds/Android/Pawtchwork.apk; ls -la $APK
+          A=$(find / -name aapt2 -type f 2>/dev/null | head -1); echo "aapt2 $A"
+          "$A" dump badging $APK | grep -E "^package|sdkVersion|targetSdk|uses-permission|native-code|application-label:"
+          "$A" dump xmltree --file AndroidManifest.xml $APK | grep -A2 'ads.APPLICATION_ID'
+          unzip -l $APK | grep '\.so' | head -20
+          df -h / | tail -1
+          exit $rc

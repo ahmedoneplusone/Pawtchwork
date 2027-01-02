@@ -117,20 +117,6 @@ Los amigos deben tocarse. Abrazar el juguete no cuenta.
 Los gatos que prefieren la oscuridad quieren estar lejos de la lamparita.
 Este gato lleva un ovillo. Cuenta como ovillo para todos los demás gatos.
 Una bufanda larga ocupa dos casillas. Como todo juguete, no cuenta como el gato.
-Todos los niveles
-{0} niveles más en {1} capítulos
-Todos los gatos y juguetes
-Sin anuncios. Sin prisas. Un solo pago.
-El capítulo 1 y el Nivel del día siguen gratis.
-Desbloquear todo
-Restaurar compra
-Ahora no
-Desbloquear todos los niveles
-Todos los niveles desbloqueados
-¡Gracias! Todos los niveles están abiertos.
-Versión de prueba: no hay tienda conectada, así que es gratis.
-La tienda no está disponible ahora.
-No hay nada que restaurar.
 Primeras siestas
 Lana y calcetines
 Despliega la diversión
@@ -168,7 +154,7 @@ Un juego de {0}
 Fuentes
 Privacidad
 Hecho con cariño para los gatos y quienes los quieren.
-Nyatto no tiene anuncios ni rastreo, y no recoge ningún dato personal. Tu progreso se guarda en tu dispositivo y, si los usas, en tu propia copia de iCloud o de Google.
+Nyatto es gratis y muestra anuncios de Google AdMob. Solo pedimos anuncios aptos para todas las edades, y nunca se eligen según tus intereses. Para mostrar un anuncio, Google recibe datos técnicos, como tu dirección IP y el tipo de dispositivo. El juego en sí no recoge ningún dato personal. Tu progreso se guarda en tu dispositivo y, si los usas, en tu propia copia de iCloud o de Google.
 Fondos de pantalla
 Termina el capítulo {0}
 Guardar

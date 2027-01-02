@@ -117,20 +117,6 @@ Une veilleuse ! Elle éclaire sa case et les quatre autour. Cela compte comme un
 Les chats qui aiment le noir veulent rester loin de la veilleuse.
 Ce chat porte une pelote. Elle compte comme pelote pour tous les autres chats.
 Une longue écharpe prend deux cases. Comme tout jouet, elle ne compte pas comme le chat.
-Tous les niveaux
-{0} niveaux de plus en {1} chapitres
-Tous les chats et tous les jouets
-Sans pub. Sans chrono. Un seul paiement.
-Le chapitre 1 et le Niveau du jour restent gratuits.
-Tout débloquer
-Restaurer l'achat
-Pas maintenant
-Débloquer tous les niveaux
-Tous les niveaux débloqués
-Merci ! Tous les niveaux sont ouverts.
-Version de test : aucune boutique connectée, c'est donc gratuit.
-La boutique n'est pas disponible pour le moment.
-Rien à restaurer.
 Premières siestes
 Pelotes et chaussettes
 Déplie et amuse-toi
@@ -168,7 +154,7 @@ Un jeu de {0}
 Polices
 Confidentialité
 Fait avec amour pour les chats et ceux qui les aiment.
-Nyatto n'a ni publicité ni pistage, et ne collecte aucune donnée personnelle. Votre progression est enregistrée sur votre appareil et, si vous les utilisez, dans votre propre sauvegarde iCloud ou Google.
+Nyatto est gratuit et affiche des publicités de Google AdMob. Nous demandons uniquement des publicités adaptées à tous les âges, et elles ne sont jamais choisies selon vos centres d'intérêt. Pour afficher une publicité, Google reçoit des données techniques, comme votre adresse IP et le type d'appareil. Le jeu lui-même ne collecte aucune donnée personnelle. Votre progression est enregistrée sur votre appareil et, si vous les utilisez, dans votre propre sauvegarde iCloud ou Google.
 Fonds d'écran
 Termine le chapitre {0}
 Enregistrer

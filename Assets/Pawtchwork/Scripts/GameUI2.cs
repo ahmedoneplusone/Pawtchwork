@@ -60,7 +60,6 @@ namespace Pawtchwork
             if (_map != null) _map.gameObject.SetActive(false);
             if (_daily != null) _daily.gameObject.SetActive(false);
             if (_langs != null) _langs.gameObject.SetActive(false);
-            if (_unlock != null) _unlock.gameObject.SetActive(false);
             if (_album != null) _album.gameObject.SetActive(false);
             if (_catPage != null) _catPage.gameObject.SetActive(false);
             if (_walls != null) _walls.gameObject.SetActive(false);

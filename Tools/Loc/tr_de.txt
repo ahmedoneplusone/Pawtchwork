@@ -117,20 +117,6 @@ Ein Nachtlicht! Es beleuchtet sein Feld und die vier darum. Das zählt als warme
 Katzen, die es dunkel mögen, wollen vom Nachtlicht wegbleiben.
 Diese Katze trägt ein Wollknäuel. Es zählt für alle anderen Katzen als Wollknäuel.
 Ein langer Schal braucht zwei Felder. Wie jedes Spielzeug zählt er nicht als Katze.
-Alle Level
-{0} weitere Level in {1} Kapiteln
-Alle Katzen und Spielzeuge
-Keine Werbung. Keine Timer. Einmal zahlen.
-Kapitel 1 und das Tageslevel bleiben gratis.
-Alles freischalten
-Kauf wiederherstellen
-Nicht jetzt
-Alle Level freischalten
-Alle Level freigeschaltet
-Danke! Alle Level sind offen.
-Testversion: Kein Store verbunden, daher gratis.
-Der Store ist gerade nicht verfügbar.
-Nichts wiederherzustellen.
 Erste Nickerchen
 Wolle und Socken
 Auffalten und los
@@ -168,7 +154,7 @@ Ein Spiel von {0}
 Schriften
 Datenschutz
 Mit Liebe gemacht für Katzen und alle, die sie lieben.
-Nyatto hat keine Werbung und kein Tracking und sammelt keine persönlichen Daten. Dein Fortschritt wird auf deinem Gerät gespeichert und, wenn du sie nutzt, in deiner eigenen iCloud- oder Google-Sicherung.
+Nyatto ist kostenlos und zeigt Werbung von Google AdMob. Wir fordern nur Werbung an, die für jedes Alter geeignet ist, und sie wird nie nach deinen Interessen ausgewählt. Damit eine Anzeige erscheinen kann, erhält Google technische Daten wie deine IP-Adresse und den Gerätetyp. Das Spiel selbst sammelt keine persönlichen Daten. Dein Fortschritt wird auf deinem Gerät gespeichert und, wenn du sie nutzt, in deiner eigenen iCloud- oder Google-Sicherung.
 Hintergründe
 Beende Kapitel {0}
 Speichern

@@ -9,7 +9,7 @@ namespace Pawtchwork
 {
     // Settings comforts:
     //  - music and sound volume sliders (in Settings and the pause card), saved when let go;
-    //  - About: version, who made it, the fonts' licence and what the game does with your data (nothing);
+    //  - About: version, who made it, the fonts' licence and what happens with your data (the ads' share of it included);
     //  - Larger text: every label 15% bigger (labels made later are caught by a scan once a second);
     //  - Left-handed: the level's buttons, title card, tip, Helping Paws badge and cat strip change sides.
     public sealed partial class GameUI

@@ -483,6 +483,8 @@ public sealed class PlayCheck : MonoBehaviour
         yield return Finish(ad, 2000, "a Cat Show", 1);
 
         // the back button waits while an ad is up, and works again on the win card
+        // (the cloud's window never has the focus)
+        UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior = UnityEngine.InputSystem.InputSettings.BackgroundBehavior.IgnoreFocus;
         var kb = UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>();
         ad.lasts = 4f; n = ad.shows;
         yield return Level(2);

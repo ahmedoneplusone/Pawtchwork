@@ -60,7 +60,7 @@ namespace Pawtchwork
             try { Provider.Show(() => opened = true, () => over = true); }
             catch (Exception e) { Debug.LogWarning("[Ads] failed: " + e.Message); over = true; }
             // the phone stops the game under an ad, so a touch that reaches the game means that the ad is gone
-            for (float t = 0f; !over && !(opened ? Tapped : t > GiveUp); t += Mathf.Min(Time.unscaledDeltaTime, 0.1f)) yield return null;
+            for (float t = 0f; !over && !(opened ? Tapped : t > GiveUp); t += Mathf.Min(Time.unscaledDeltaTime, 0.5f)) yield return null;
             Up = false;
             if (opened) yield return new WaitForSecondsRealtime(0.4f);      // the sleeping cats again, then the photo
         }
